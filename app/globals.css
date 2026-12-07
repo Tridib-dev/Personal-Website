@@ -3,6 +3,13 @@
 
 
 @theme {
+
+  --color-tundra: var(--c-tundra);
+  --color-ink: var(--c-ink);
+  --color-stone: var(--c-stone);
+  --color-alps: var(--c-alps);
+  --color-sun: var(--c-sun);
+
   --color-alps: #E22424;
   --color-sun: #F2D079;
   --color-summit: #4C5F6B;

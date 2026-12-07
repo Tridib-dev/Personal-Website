@@ -25,7 +25,9 @@ export default function Home() {
           </p>
 
           <pre className="font-mono text-small text-stone col-span-full lg:col-start-8 lg:col-span-5">
-            {`const create = () => { return <Dream />;};`}
+            {`const create = () => {
+              return <Dream />;
+            };`}
           </pre>
         </div>
       </SectionWrapper>

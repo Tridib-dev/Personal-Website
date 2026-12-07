@@ -33,7 +33,9 @@ export default function GridOverlay() {
                 {Array.from({length : 12}).map((_,i)=> (
                     <div 
                         key={i}
-                        className={`h-full bg-alps/10 ${i >= 4 ? 'hidden md:block' : ''} ${i >= 8 ? 'md:hidden lg:block' : ''}`}
+                        className={`h-full bg-alps/10 ${
+                            i < 4 ? "" : i < 8 ? "hidden md:block" : "hidden lg:block"
+                        }`}
                     />
                 ))}  
             </div>
