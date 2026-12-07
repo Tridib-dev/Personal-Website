@@ -1,26 +1,115 @@
 @import "tailwindcss";
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --c-alps: #E22424;
+  --c-sun: #F2D079;
+  --c-summit: #4C5F6B;
+  --c-tundra: #EFEBEA;
+
+  --c-ink: #20201D;
+  --c-stone: #77746E;
+  --c-rule: #D9D3C9;
+  --c-paper: #F8F6F1;
+  --c-moss: #315A2B;
+
+  --cols: 4;
+  --gutter: 16px;
+  --margin: 20px;
+  --section-y: clamp(4rem, 8vw, 9rem);
+
+  --ease-editorial: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-base: 500ms;
+  --dur-slow: 900ms;
+
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
+@media (min-width : 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --cols : 8;
+    --gutter: 20px;
+    --margin : 32px;
+  }
+}
+@media (min-width : 1024px) {
+  :root {
+    --cols : 12;
+    --gutter: 24px;
+    --margin : 48px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    background: var(--c-tundra);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-tundra text-ink font font-sans text-body antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--c-sun);
+    color: var(--c-ink);
+  }
+
+  ::focus-visible {
+    outline: 2px solid var(--c-alps);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }
+
+@layer components {
+  .grid-editorial {
+    display: grid;
+    grid-template-columns:  repeat(var(--cols) ,  minmax(0,1fr));
+    column-gap: var(--gutter);
+    padding-inline: var(--margin);
+    max-width : 1440px;
+    margin-inline: auto;
+  }
+
+  .label {
+    @apply font-sans text-label uppercase font-medium text-stone;
+  }
+
+  .divider {
+    border-top : 1px solid var(--c-rule)
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url('/textures/grain.png');
+    opacity: 0.08;
+    mix-blend-mode: multiply;
+  }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  * , *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  } 
+}
+
+
+
+
+
+
+
+
