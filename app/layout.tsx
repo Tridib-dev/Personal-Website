@@ -20,7 +20,7 @@ const manrope = Manrope({
 const plex = IBM_Plex_Mono({
   subsets : ["latin"],
   weight : ["400" , "500"],
-  variable : '--font-mono',
+  variable : '--font-mono-plex',
   display : "swap",
 });
 

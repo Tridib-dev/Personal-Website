@@ -1,28 +1,56 @@
 @import "tailwindcss";
-@tailwind utilities;
+
+
+
+@theme {
+  --color-alps: #E22424;
+  --color-sun: #F2D079;
+  --color-summit: #4C5F6B;
+  --color-tundra: #EFEBEA;
+
+  --color-ink: #20201D;
+  --color-stone: #77746E;
+  --color-rule: #D9D3C9;
+  --color-paper: #F8F6F1;
+  --color-moss: #315A2B;  
+
+
+  --text-label: clamp(0.6875rem, 0.66rem + 0.1vw, 0.75rem);
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.14em;
+  --text-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --text-small--line-height: 1.6;
+  --text-body: clamp(0.9375rem, 0.91rem + 0.15vw, 1.0625rem);
+  --text-body--line-height: 1.65;
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+  --text-h3: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --text-h3--line-height: 1.15;
+  --text-h2: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
+  --text-h2--line-height: 0.95;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h1: clamp(3.5rem, 2rem + 7vw, 9rem);
+  --text-h1--line-height: 0.9;
+  --text-h1--letter-spacing: -0.03em;
+
+
+  --ease-editorial: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-mono: var(--font-mono-plex), ui-monospace, monospace;
+}
+
 
 :root {
-  --c-alps: #E22424;
-  --c-sun: #F2D079;
-  --c-summit: #4C5F6B;
-  --c-tundra: #EFEBEA;
-
-  --c-ink: #20201D;
-  --c-stone: #77746E;
-  --c-rule: #D9D3C9;
-  --c-paper: #F8F6F1;
-  --c-moss: #315A2B;
 
   --cols: 4;
   --gutter: 16px;
   --margin: 20px;
   --section-y: clamp(4rem, 8vw, 9rem);
-
-  --ease-editorial: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 200ms;
-  --dur-base: 500ms;
-  --dur-slow: 900ms;
 
 }
 
@@ -42,73 +70,80 @@
   }
 }
 
-@layer base {
-  html {
-    background: var(--c-tundra);
-    -webkit-text-size-adjust: 100%;
-  }
+*,
+::before,
+::after {
+  border-color: var(--color-rule);
+} 
 
-  body {
-    @apply bg-tundra text-ink font font-sans text-body antialiased;
-    text-rendering: optimizeLegibility;
-  }
 
-  ::selection {
-    background: var(--c-sun);
-    color: var(--c-ink);
-  }
-
-  ::focus-visible {
-    outline: 2px solid var(--c-alps);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
+html {
+  background: var(--color-tundra);
+  -webkit-text-size-adjust: 100%;
 }
 
-@layer components {
-  .grid-editorial {
-    display: grid;
-    grid-template-columns:  repeat(var(--cols) ,  minmax(0,1fr));
-    column-gap: var(--gutter);
-    padding-inline: var(--margin);
-    max-width : 1440px;
-    margin-inline: auto;
-  }
+body {
+  background: var(--color-tundra);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { 
+  background: var(--color-sun); 
+  color: var(--color-ink); 
+}
 
-  .label {
-    @apply font-sans text-label uppercase font-medium text-stone;
-  }
+:focus-visible { 
+  outline: 2px solid var(--color-alps); 
+  outline-offset: 3px; 
+  border-radius: 2px; 
+}
 
-  .divider {
-    border-top : 1px solid var(--c-rule)
-  }
 
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+
+@utility py-section { padding-block: var(--section-y); }
+
+@utility grid-editorial {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-inline: var(--margin);
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+@utility label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-stone);
+}
+
+@utility hairline { border-top: 1px solid var(--color-rule); }
+
+@utility grain {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute; inset: 0; pointer-events: none;
     background-image: url('/textures/grain.png');
-    opacity: 0.08;
-    mix-blend-mode: multiply;
+    opacity: 0.08; mix-blend-mode: multiply;
   }
-
 }
-
 
 @media (prefers-reduced-motion: reduce) {
-  * , *::before,
-  *::after {
+  *, ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  } 
+  }
 }
-
-
-
-
 
 
 

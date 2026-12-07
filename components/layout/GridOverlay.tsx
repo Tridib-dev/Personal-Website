@@ -6,14 +6,21 @@ import { useEffect , useState } from "react";
 export default function GridOverlay() {
     const [on , setOn] = useState(false);
     useEffect(() => {
-        const h = (e : KeyboardEvent) => {
-            if(e.key.toLowerCase() === "g" && !(e.target as HTMLElement).matches('input,textarea')) {
-                setOn((v) => !v)
+        const handleKeyDown = (event: KeyboardEvent) => {
+            const target = event.target;
+
+            if (
+            event.key.toLowerCase() === "g" &&
+            target instanceof HTMLElement &&
+            !target.matches("input, textarea")
+            ) {
+            setOn((visible) => !visible);
             }
-            window.addEventListener('keydown',h);
-            return () => window.removeEventListener('keydown',h);
-        }
-    },[]);
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, []);
 
     if(!on) return null;
 
