@@ -1,4 +1,6 @@
 import SectionWrapper from "@/components/layout/SectionWrapper";
+import Navigation from "@/components/layout/Navigation"
+
 
 const SWATCHES = [
   { name: 'Tundra', hex: '#EFEBEA', cls: 'bg-tundra text-ink border' },
@@ -11,6 +13,7 @@ const SWATCHES = [
 export default function Home() {
   return (
     <main>
+      <Navigation />
       <SectionWrapper>
         <div className="grid-editorial gap-y-10">
           <p className="label col-span-full ">
