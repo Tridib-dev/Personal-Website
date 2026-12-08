@@ -42,6 +42,7 @@ export default function AboutSection() {
     useEffect(() => {
         if(prefersReducedMotion())  return;
         const { gsap } = regGsap();
+        const reveal = root.current?.querySelector<HTMLElement>("[data-reveal]");
         
         const ctx = gsap.context(() => {
             gsap.fromTo(
@@ -59,20 +60,22 @@ export default function AboutSection() {
                 },
             );
 
-            gsap.fromTo(
-                '[data-reveal]',
-                { clipPath : 'inset(0 0 100% 0)' },
-                {
-                    clipPath : "inset( 0 0 0% 0)",
-                    duration : 1.2,
-                    ease : "power2.out",
-                    scrollTrigger : {
-                        trigger : "[data-reveal]",
-                        start : "top 80%",
-                        once : true,
-                    }, 
-                },
-            );
+            if (reveal) {
+                gsap.fromTo(
+                    reveal,
+                    { clipPath : 'inset(0 0 100% 0)' },
+                    {
+                        clipPath : "inset(0 0 0% 0)",
+                        duration : 1.2,
+                        ease : "power2.out",
+                        scrollTrigger : {
+                            trigger : reveal,
+                            start : "top 80%",
+                            once : true,
+                        },
+                    },
+                );
+            }
         },root);
 
         return () => ctx.revert();
@@ -84,8 +87,8 @@ export default function AboutSection() {
             ref={root}
             className="relative overflow-hidden bg-tundra py-section"
         >
-            <div className="absolute inset-y-[-10%] inset-x-0" aria-hidden>
-                <Placeholder label="Landscape Painting" aria-hidden className="h-full w-full" />
+            <div className="absolute inset-y-[-10%] inset-x-0" aria-hidden data-bg>
+                <Placeholder label="Landscape Painting" className="h-full w-full" />
             </div>
 
             <div className="grid-editorial relative">
@@ -97,7 +100,7 @@ export default function AboutSection() {
                         </h2>
                         
                         
-                        <div className="col-span-4 md:col-span-4 md:col-start-3 lg:col-span-4 lg:col-start-5 lg:row-span-3 lg:row-start-2 " >
+                        <div data-reveal className="col-span-4 md:col-span-4 md:col-start-3 lg:col-span-4 lg:col-start-5 lg:row-span-3 lg:row-start-2">
                             <Placeholder label="Portrait b/w" className="aspect-3/4 w-full lg:h-full lg:aspect-auto" />
                         </div>
 
