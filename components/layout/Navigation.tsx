@@ -49,20 +49,21 @@ export default function Navigation() {
             }
         >
             <div className="grid-editorial h-16 items-center lg:h-20">
-                <a href="#home" className="col-span-2 font-serif text-xl lg:col-span-3">
+                <a href="#home" className="col-span-2 font-serif text-xl lg:col-span-3 ">
                     Tridib Dey
                 </a>
 
                 <nav 
                     aria-label="Primary"
-                    className="hidden justify-center gap-10 lg:col-span-6 lg:flex"
+                    className="hidden justify-center gap-10 lg:col-span-6 lg:flex "
                 >
                     {LINKS.map(({ id , label }) => (
                         <a 
                             key={id}
                             href={`#${id}`}
                             aria-current={ active === id ? "true" : undefined }
-                            className={`relative py-2  font-medium transition-all duration-200 ${
+                            className={`relative py-2  font-medium transition-all duration-200 ${ 
+                                id === "skills" || id === "contact" ? "text-tundra" : "text-ink"} ${
                                 active === id ? "text-lg" : "text-small"
                             }`}
                         >

@@ -72,8 +72,8 @@ export default function HeroSection (){
 
 
             <div className="grid-editorial relative z-20  min-h-screen grid-rows-[1fr_auto]  gap-y-8 pt-28 pb-10">
-                <div className="col-span-full self-start lg:col-span-3 lg:mt-[10vh]">
-                    <h2 className="font-serif text-h2">FRONT END</h2>
+                <div className="col-span-full self-start lg:col-span-3 lg:mt-[10vh] whitespace-nowrapn">
+                    <h2 className="font-serif text-h2">FRONT&#8209;END</h2>
                     <pre className="mt-6 font-mono text-small text-stone">
                         {`
                         import React from "react";
