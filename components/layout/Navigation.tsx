@@ -62,17 +62,12 @@ export default function Navigation() {
                             key={id}
                             href={`#${id}`}
                             aria-current={ active === id ? "true" : undefined }
-                            className="relative py-2 text-small font-medium"
+                            className={`relative py-2  font-medium transition-all duration-200 ${
+                                active === id ? "text-lg" : "text-small"
+                            }`}
                         >
                             {label}
-                            {active === id && (
-                                <motion.span
-                                    layoutId="nav-underline"
-                                    className="absolute inset-x-0 -bottom-0.54 h-px bg-alps"
-                                    transition={{ duration : 0.5 , ease : [0.65, 0, 0.35, 1] }}
-                                />
-                            )}
-
+                            
                         </a>
                     ))}
                 </nav>
