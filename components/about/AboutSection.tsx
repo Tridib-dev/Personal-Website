@@ -1,4 +1,10 @@
+"use client";
+
+import { regGsap } from "@/lib/gsap";
 import Placeholder from "../ui/PlaceHolder";
+import { useEffect , useRef } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
+
 
 const BLOCKS = [
     {
@@ -31,25 +37,67 @@ const BLOCKS = [
 ]
 
 export default function AboutSection() {
+    const root = useRef<HTMLElement>(null);
+    
+    useEffect(() => {
+        if(prefersReducedMotion())  return;
+        const { gsap } = regGsap();
+        
+        const ctx = gsap.context(() => {
+            gsap.fromTo(
+                '[data-bg]',
+                { yPercent : -8 },
+                {
+                    yPercent : 8,
+                    ease : 'none',
+                    scrollTrigger :  {
+                        trigger : root.current,
+                        start : 'top bottom',
+                        end : 'bottom top',
+                        scrub : true,
+                    },
+                },
+            );
+
+            gsap.fromTo(
+                '[data-reveal]',
+                { clipPath : 'inset(0 0 100% 0)' },
+                {
+                    clipPath : "inset( 0 0 0% 0)",
+                    duration : 1.2,
+                    ease : "power2.out",
+                    scrollTrigger : {
+                        trigger : "[data-reveal]",
+                        start : "top 80%",
+                        once : true,
+                    }, 
+                },
+            );
+        },root);
+
+        return () => ctx.revert();
+    },[]);
+
     return (
         <section
             id="about"
+            ref={root}
             className="relative overflow-hidden bg-tundra py-section"
         >
-            <div className="absolute -inset-y-[10%] inset-x-0" aria-hidden>
+            <div className="absolute inset-y-[-10%] inset-x-0" aria-hidden>
                 <Placeholder label="Landscape Painting" aria-hidden className="h-full w-full" />
             </div>
 
             <div className="grid-editorial relative">
                 <div className="col-span-full bg-paper px-6 py-10 lg:px-12 lg:py-14">
-                    <div className="grid grid-cols-4 gap-x-6 gap-y-10 md:grid-cols-8 lg:grid-cols-12 lg:gird-rows-4 lg:gap-y-0 lg:min-h-160">
+                    <div className="grid grid-cols-4 gap-x-6 gap-y-10 md:grid-cols-8 lg:grid-cols-12 lg:grid-rows-4 lg:gap-y-0 lg:min-h-160">
 
                         <h2 className="col-span-full font-serif text-h2 text-moss lg:col-start-1 lg:col-span-7 lg:row-start-1">
                             About Me
                         </h2>
                         
                         
-                        <div className="col-span-4 md:col-span-4 md:col-start-3 lg:col-span-4 lg:col-start-5 lg:row-span-3 lg:row-start-2">
+                        <div className="col-span-4 md:col-span-4 md:col-start-3 lg:col-span-4 lg:col-start-5 lg:row-span-3 lg:row-start-2 " >
                             <Placeholder label="Portrait b/w" className="aspect-3/4 w-full lg:h-full lg:aspect-auto" />
                         </div>
 
