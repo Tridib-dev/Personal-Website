@@ -14,6 +14,7 @@ import Placeholder from "../ui/PlaceHolder";
 import { useEffect , useRef } from "react";
 import { regGsap } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
+import { VscVscode } from "react-icons/vsc";
 
 
 
@@ -53,7 +54,7 @@ const COLLECTIONS : {
   },
   {
     id: '03',
-    title: 'AI / Machine learning',
+    title: 'AI / ML',
     skills: [
       { name: 'Python', Icon: SiPython },
       { name: 'NumPy', Icon: SiNumpy },
@@ -72,6 +73,7 @@ const COLLECTIONS : {
       { name: 'Linux', Icon: SiLinux },
       { name: 'Figma', Icon: SiFigma },
       { name: 'Docker', Icon: SiDocker },
+      { name :"VS code" , Icon : VscVscode },
     ],
     place: 'lg:col-start-8 lg:col-span-5 lg:row-start-4',
   },           

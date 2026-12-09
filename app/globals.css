@@ -146,6 +146,29 @@ body {
   }
 }
 
+@utility frame-wood {
+  background:
+    repeating-linear-gradient(92deg, transparent 0 6px, rgba(0,0,0,0.06) 6px 7px, rgba(255,255,255,0.04) 7px 13px),
+    linear-gradient(135deg, #a98a5c 0%, #7d5f3a 45%, #5e4528 100%);
+
+  box-shadow:
+
+    inset 1px 1px 0 rgba(255,235,200,0.35),
+    inset -1px -1px 0 rgba(0,0,0,0.35),
+    0 24px 36px -22px rgba(0,0,0,0.6);
+  
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow:   inset 1px 1px 0 rgba(255,235,200,0.35), inset -1px -1px 0 rgba(0,0,0,0.35), 0 36px 44px -20px rgba(0,0,0,0.7);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

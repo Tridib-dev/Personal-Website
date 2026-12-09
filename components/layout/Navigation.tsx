@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useState , useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const LINKS = [
     {id : "home" , label: "[Home]"},
@@ -62,9 +61,8 @@ export default function Navigation() {
                             key={id}
                             href={`#${id}`}
                             aria-current={ active === id ? "true" : undefined }
-                            className={`relative py-2  font-medium transition-all duration-200 ${ 
-                                id === "skills" || id === "contact" ? "text-tundra" : "text-ink"} ${
-                                active === id ? "text-lg" : "text-small"
+                            className={`relative py-2 font-medium transition-all duration-200 hover:text-alps ${
+                                active === id ? "text-lg text-alps" : "text-small text-ink"
                             }`}
                         >
                             {label}
