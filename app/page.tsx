@@ -3,6 +3,7 @@ import Navigation from "@/components/layout/Navigation"
 import HeroSection from "@/components/hero/HeroSection";
 import AboutSection from "@/components/about/AboutSection";
 import WorkSection from "@/components/work/WorkSection";
+import SkillsSection from "@/components/skills/SkillSection";
 
 
 const SWATCHES = [
@@ -20,6 +21,7 @@ export default function Home() {
       <HeroSection />
       <AboutSection />
       <WorkSection />
+      <SkillsSection />
       <SectionWrapper id="about">
         <div className="grid-editorial gap-y-10">
           <p className="label col-span-full ">
