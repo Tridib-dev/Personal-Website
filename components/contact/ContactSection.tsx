@@ -7,7 +7,7 @@ type Socials = {
 };
 
 
-const SOCIALS : Socials[] = [
+export const SOCIALS : Socials[] = [
     {
         label : "Github",
         href : "",
