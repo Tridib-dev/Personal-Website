@@ -4,11 +4,11 @@
 import type { IconType } from "react-icons";
 import {
   SiReact, SiNextdotjs, SiTypescript, SiTailwindcss,
-  SiPostgresql, SiPython, SiPytorch, SiNumpy,
+  SiPostgresql, SiPython, SiNumpy,
   SiGit, SiLinux, SiFigma,SiNodedotjs, SiMongodb,
-  SiFastapi,SiLangchain ,SiLanggraph,
+  SiFastapi,SiLangchain ,SiLanggraph,SiGsap,
   SiPandas,
-  SiDocker
+  SiDocker,
 } from 'react-icons/si';
 import Placeholder from "../ui/PlaceHolder";
 import { useEffect , useRef } from "react";
@@ -36,6 +36,7 @@ const COLLECTIONS : {
       { name: 'Next.js', Icon: SiNextdotjs },
       { name: 'TypeScript', Icon: SiTypescript },
       { name: 'Tailwind', Icon: SiTailwindcss },
+      { name: 'GSAP', Icon: SiGsap },
     ],
     place: 'lg:col-start-6 lg:col-span-5 lg:row-start-1',
   },
@@ -220,7 +221,7 @@ export default function SkillsSection() {
                         </ul>
 
                         <div data-art className="absolute -right-4 -top-6 hidden w-24 lg:block">
-                            <Placeholder label="painting" className="aspect-[4/5] w-full" />
+                            <Placeholder label="painting" className="aspect-4/5 w-full" />
                         </div>
                     </div>
                     ))}
