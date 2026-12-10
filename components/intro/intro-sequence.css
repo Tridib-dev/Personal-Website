@@ -1,0 +1,117 @@
+.intro-sequence {
+    position : fixed;
+    inset: 0;
+    z-index:99999;
+    overflow:  hidden;
+    pointer-events: auto;
+    isolation: isolate;
+}
+
+.intro-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #fbfaf9;
+}
+
+.intro-world {
+    position: absolute;
+    inset: 0;
+    z-index: 2; 
+    overflow: hidden;
+    background: #101010;
+    clip-path: inset(0%);
+    will-change: clip-path, opacity;
+}
+
+.intro-asset {
+    position: absolute;
+    height: auto;
+    max-width: 24vw;
+    object-fit: contain;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.2);
+    transform-origin: center;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform, opacity;
+}
+
+
+.intro-signature {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 50%;
+    width: min(82vw, 760px);
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    color: #f4f0e8 ;
+    will-change: transform, opacity, color;
+}
+
+.intro-signature .signature-animation {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.intro-signature .signature-animation__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.intro-skip{
+    position: absolute;
+    z-index: 4;
+    right: 28px;
+    bottom: 26px;
+
+    border: 1px solid rgb(255 255 255 / 25%);
+    border-radius: 999px;
+    padding: 9px 15px;
+
+    background: rgb(255 255 255 / 5%);
+    color: rgb(255 255 255 / 75%);
+
+    font-size: 12px;
+    letter-spacing: 0.04em;
+
+    cursor: pointer;
+}
+
+
+.intro-skip:hover {
+    color : white;
+    border-color: rgb(255 255 255 / 65%);
+}
+
+html.intro-running {
+    overflow: hidden !important;
+}
+
+
+
+@media (max-width : 640px) {
+    .intro-signature {
+        width: 88vw;
+    }
+
+    .intro-asset {
+        max-width: 32vw;
+    }
+
+    .intro-skip {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-sequence {
+        display: none;
+    }
+}
