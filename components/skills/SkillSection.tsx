@@ -129,8 +129,8 @@ export default function SkillsSection() {
                 ).fromTo(
                     icons,
                     {
-                        x : hasBust ? fromBust("x") : 0,
-                        y : hasBust ? fromBust("y") : 20,
+                        x : 0,
+                        y : 20,
                         opacity : 0,
                         scale : 0.4,
                     } ,
@@ -139,21 +139,12 @@ export default function SkillsSection() {
                         y : 0,
                         opacity : 1,
                         scale : 1,
-                        duration : 1.1,
+                        duration : 0.7,
                         ease : "power3.out",
-                        stagger : 0.12,
+                        stagger : 0.08,
                     },
                     "-=0.2",
-                ).call(() => {
-                    gsap.to(icons, {
-                        y: '+=6',
-                        duration: 2.2,
-                        ease: 'sine.inOut',
-                        yoyo: true,
-                        repeat: -1,
-                        stagger: { each: 0.2, from: 'random' },
-                    });
-                });
+                )
             });
 
 
@@ -213,7 +204,7 @@ export default function SkillsSection() {
 
                         <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-6">
                             {c.skills.map(({ name, Icon }) => (
-                                <li key={name} data-icon className="flex w-16 flex-col items-center gap-2 text-center text-moss">
+                                <li key={name} data-icon className="flex w-16 flex-col items-center gap-2 text-center text-moss transition-transform duration-300 hover:-translate-y-1">
                                     {Icon 
                                         ? <Icon className="h-8 w-8" aria-hidden /> 
                                         : <span className="h-8" />}

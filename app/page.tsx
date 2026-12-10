@@ -1,4 +1,3 @@
-import SectionWrapper from "@/components/layout/SectionWrapper";
 import Navigation from "@/components/layout/Navigation"
 import HeroSection from "@/components/hero/HeroSection";
 import AboutSection from "@/components/about/AboutSection";
@@ -8,12 +7,6 @@ import ContactSection from "@/components/contact/ContactSection";
 import Footer from "@/components/footer/Footer";
 
 
-const SWATCHES = [
-  { name: 'Tundra', hex: '#EFEBEA', cls: 'bg-tundra text-ink border' },
-  { name: 'Summit', hex: '#4C5F6B', cls: 'bg-summit text-tundra' },
-  { name: 'Sun Valley', hex: '#F2D079', cls: 'bg-sun text-ink' },
-  { name: 'Swiss Alps', hex: '#E22424', cls: 'bg-alps text-paper' },
-];
 
 
 export default function Home() {
