@@ -1,12 +1,14 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import "./signature-animation.css";
 
 type SignatureAnimationProps = {
-  className?: string;
+  className ?: string;
   autoplay?: boolean;
+  showReplay?: boolean;
+  onComplete?: () => void;
 };
 
 
@@ -199,19 +201,30 @@ const CONTINUOUS = new Set([
 
 //  from here again i  wrote  the code myself
 
+
+
 export default function SignatureAnimation({
   className = "",
   autoplay = true,
+  showReplay = true,
+  onComplete,
 }: SignatureAnimationProps) {
   const root = useRef<HTMLDivElement>(null);
   const timeline = useRef<gsap.core.Timeline | null>(null);
-
+  const onCompleteRef = useRef(onComplete);
+  
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  },[onComplete]);
   useLayoutEffect(() => {
     if (!root.current) return;
 
     const ctx = gsap.context(() => {
       const paths = gsap.utils.toArray<SVGPathElement>("[data-stroke]", root.current);
-      const tl = gsap.timeline({ paused: true });
+      const tl = gsap.timeline({ 
+        paused: true,
+        onComplete: () => onCompleteRef.current?.(), 
+      });
 
       paths.forEach((path) => {
         const id = path.dataset.stroke as string;
@@ -252,9 +265,7 @@ export default function SignatureAnimation({
 
       timeline.current = tl;
 
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) tl.progress(1).pause();
-      else if (autoplay) tl.play(0);
+      if (autoplay) tl.play(0);
     }, root);
 
     return () => {
@@ -276,7 +287,7 @@ export default function SignatureAnimation({
       >
         <g
           fill="none"
-          stroke="#F4F0E8"
+          stroke="currentColor"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
@@ -294,14 +305,16 @@ export default function SignatureAnimation({
 
 
 
-      <button
-        type="button"
-        className="signature-animation__replay"
-        onClick={() => timeline.current?.restart()}
-        aria-label="Replay signature animation"
-      >
-        Replay signature ↻
-      </button>
+      {showReplay && (
+        <button
+          type="button"
+          className="signature-animation__replay"
+          onClick={() => timeline.current?.restart()}
+          aria-label="Replay signature animation"
+        >
+          Replay signature ↻
+        </button>
+      )}
       
     </div>
   );
