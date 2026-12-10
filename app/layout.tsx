@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, IBM_Plex_Mono, Lora, Manrope } from "next/font/google";
 import "./globals.css";
 import GridOverlay from "@/components/layout/GridOverlay";
+import IntroSequence from "@/components/intro/IntroSequence";
 
 
 const lora = Lora({
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${lora.variable} ${manrope.variable} ${plex.variable}`}>
       <body>
         {children}
+        <IntroSequence />
         {process.env.NODE_ENV === "development" && <GridOverlay />}
       </body>
     </html>

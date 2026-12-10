@@ -92,6 +92,9 @@ html.intro-running {
     overflow: hidden !important;
 }
 
+html.intro-running [data-intro-logo-target] {
+    visibility: hidden;
+}
 
 
 @media (max-width : 640px) {
@@ -106,6 +109,10 @@ html.intro-running {
     .intro-skip {
         right: 16px;
         bottom: 16px;
+    }
+
+    .intro-asset[data-intro-mobile-hidden="true"] {
+        display: none;
     }
 }
 

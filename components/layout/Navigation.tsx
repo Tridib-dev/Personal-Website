@@ -47,8 +47,8 @@ export default function Navigation() {
                 }`
             }
         >
-            <div className="grid-editorial h-16 items-center lg:h-20">
-                <a href="#home" className="col-span-2 font-serif text-xl lg:col-span-3 ">
+            <div  className="grid-editorial h-16 items-center lg:h-20">
+                <a data-intro-logo-target  href="#home" className="col-span-2 font-serif text-xl lg:col-span-3 ">
                     Tridib Dey
                 </a>
 
