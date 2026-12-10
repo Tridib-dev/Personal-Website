@@ -44,7 +44,7 @@
     z-index: 3;
     left: 50%;
     top: 50%;
-    width: min(82vw, 760px);
+    width: min(50vw, 420px);
     transform: translate(-50%, -50%);
     transform-origin: center center;
     color: #f4f0e8 ;
@@ -63,14 +63,18 @@
     display: block;
 }
 
-.intro-skip{
+.intro-skip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
     position: absolute;
     z-index: 4;
+    top: 26px;
     right: 28px;
-    bottom: 26px;
 
     border: 1px solid rgb(255 255 255 / 25%);
-    border-radius: 999px;
+    border-radius: 8px;
     padding: 9px 15px;
 
     background: rgb(255 255 255 / 5%);
@@ -78,7 +82,6 @@
 
     font-size: 12px;
     letter-spacing: 0.04em;
-
     cursor: pointer;
 }
 
@@ -99,7 +102,7 @@ html.intro-running [data-intro-logo-target] {
 
 @media (max-width : 640px) {
     .intro-signature {
-        width: 88vw;
+        width: 65vw;
     }
 
     .intro-asset {

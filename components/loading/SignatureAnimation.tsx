@@ -226,7 +226,7 @@ export default function SignatureAnimation({
         onComplete: () => onCompleteRef.current?.(), 
       });
 
-      paths.forEach((path) => {
+      paths.forEach((path, index) => {
         const id = path.dataset.stroke as string;
         const length = path.getTotalLength();
         const isDot = id.endsWith("-dot");
@@ -239,11 +239,15 @@ export default function SignatureAnimation({
         });
 
         const isWord = id.startsWith("word-");
+        const wordProgress = index / Math.max(WORD_CHUNKS.length - 1, 1);
+        const wordSpeed = 260 + wordProgress * 390; // ramps from 260 to 650
+
         const duration = isDot
-          ? 0.12
+          ? 0.09
           : isWord
-            ? length / SPEED.word
+            ? length / wordSpeed
             : Math.max(0.1, length / (SPEED[id] ?? DEFAULT_SPEED));
+            
         const gap = isWord
           ? id === "word-0"
             ? PAUSE_BEFORE.word
@@ -256,7 +260,11 @@ export default function SignatureAnimation({
         tl.to(path, {
           strokeDashoffset: 0,
           duration,
-          ease: isDot ? "power2.out" : isWord ? "none" : EASE[id] ?? "sine.inOut",
+          ease: isDot
+            ? "power2.out"
+            : isWord
+              ? "sine.in"
+              : EASE[id] ?? "sine.inOut",
         });
       });
 

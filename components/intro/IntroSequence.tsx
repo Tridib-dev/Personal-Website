@@ -97,22 +97,12 @@ export default function IntroSequence() {
 
         const width = window.innerWidth;
         const height = window.innerHeight;
-        const padding = 38;
+        const padding = 12;
 
         const top = Math.max(0, signatureRect.top - padding) / height * 100;
         const right = Math.max(0, width - signatureRect.right - padding) / width * 100;
         const bottom = Math.max(0, height - signatureRect.bottom - padding) / height * 100;
         const left = Math.max(0, signatureRect.left - padding) / width * 100;
-
-        const dx =
-            targetRect.left + targetRect.width / 2 -
-            (signatureRect.left + signatureRect.width / 2);
-
-        const dy =
-            targetRect.top + targetRect.height / 2 -
-            (signatureRect.top + signatureRect.height / 2);
-
-        const scale = targetRect.width / signatureRect.width;
 
         const isMobile = window.matchMedia("(max-width: 640px)").matches;
 
@@ -139,7 +129,7 @@ export default function IntroSequence() {
                 autoAlpha: 1,
                 scale: 1,
                 rotation: asset.rotation,
-                duration: 0.48,
+                duration: 0.2,
                 ease: "back.out(1.6)",
             },
             asset.delay
@@ -150,9 +140,9 @@ export default function IntroSequence() {
         tl.to(
             world.current,
             {
-            clipPath: `inset(${top}% ${right}% ${bottom}% ${left}% round 10px)`,
-            duration: 0.9,
-            ease: "power3.inOut",
+                clipPath: `inset(${top}% ${right}% ${bottom}% ${left}% round 10px)`,
+                duration: 0.9,
+                ease: "power3.inOut",
             },
             ">+=0.25"
         );
@@ -161,9 +151,9 @@ export default function IntroSequence() {
         tl.to(
             signature.current,
             {
-            color: "#171717",
-            duration: 0.4,
-            ease: "power1.inOut",
+                color: "#171717",
+                duration: 0.4,
+                ease: "power1.inOut",
             },
             "<+=0.35"
         );
@@ -172,33 +162,20 @@ export default function IntroSequence() {
         tl.to(
             world.current,
             {
-            autoAlpha: 0,
-            duration: 0.3,
-            ease: "power1.out",
+                autoAlpha: 0,
+                duration: 0.3,
+                ease: "power1.out",
             },
             ">+=0.1"
-        );
-
-        // Move signature to the actual navbar logo.
-        tl.to(
-            signature.current,
-            {
-            x: dx,
-            y: dy,
-            scale,
-            duration: 0.85,
-            ease: "power3.inOut",
-            },
-            ">"
         );
 
         // Reveal the website.
         tl.to(
             cover.current,
             {
-            autoAlpha: 0,
-            duration: 0.8,
-            ease: "power2.inOut",
+                autoAlpha: 0,
+                duration: 0.8,
+                ease: "power2.inOut",
             },
             "<+=0.15"
         );
@@ -206,10 +183,10 @@ export default function IntroSequence() {
         tl.to(
             signature.current,
             {
-            autoAlpha: 0,
-            duration: 0.18,
+                autoAlpha: 0,
+                duration: 0.18,
             },
-            ">-=0.05"
+            "<"
         );
 
     }, [assets, finishIntro]);

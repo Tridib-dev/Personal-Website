@@ -15,6 +15,11 @@
   overflow: visible;
 }
 
+.signature-animation__svg [data-stroke] {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .signature-animation__replay {
   appearance: none;
   border: 1px solid rgb(244 240 232 / 24%);
