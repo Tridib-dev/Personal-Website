@@ -59,10 +59,12 @@ export default function IntroSequence() {
         finished.current = true;
         document.documentElement.classList.remove("intro-running");
 
-        gsap.set(
-            document.querySelector("[data-intro-logo-target]"),
-            {autoAlpha : 1},
+        const logoTarget = document.querySelector<HTMLElement>(
+            "[data-intro-logo-target]"
         );
+        if (logoTarget) {
+            gsap.set(logoTarget, { autoAlpha: 1 });
+        }
 
         setVisible(false);
 
