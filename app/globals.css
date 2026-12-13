@@ -169,6 +169,14 @@ body {
   }
 }
 
+@utility light-beams {
+  background : 
+    linear-gradient(115deg,
+      transparent 0 16%, rgba(255,250,235,0.6) 20% , transparent 27%,
+      transparent 40%, rgba(255,250,235,0.4) 44% , transparent 50%,),
+    linear-gradient(0deg, rgba(242 ,208,121,0.16), transparent 70%);
+}
+
 
 
 .signature-stage {

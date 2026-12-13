@@ -93,7 +93,6 @@ export default function IntroSequence() {
         if (!target) return;
 
         const signatureRect = signature.current.getBoundingClientRect();
-        const targetRect = target.getBoundingClientRect();
 
         const width = window.innerWidth;
         const height = window.innerHeight;
