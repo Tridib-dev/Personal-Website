@@ -11,8 +11,8 @@ import {
   SiDocker,
 } from 'react-icons/si';
 import Placeholder from "../ui/PlaceHolder";
-import { useEffect , useRef } from "react";
-import { regGsap } from "@/lib/gsap";
+import { useRef } from "react";
+import { gsap , useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
 import { VscVscode } from "react-icons/vsc";
 
@@ -83,95 +83,81 @@ export default function SkillsSection() {
 
     const root = useRef<HTMLElement>(null);
 
-    useEffect(() => {
-        if(prefersReducedMotion()) return;
-        const { gsap } = regGsap();
-        
-        const ctx = gsap.context(() => {
-            const bust = root.current!.querySelector<HTMLElement>('[data-bust]')!;
-            const hasBust = bust.offsetParent !== null;
-            const fromBust = (axis : "x" | "y") => (_i : number , el : HTMLElement) => {
-                const b = bust.getBoundingClientRect()
-                const r = el.getBoundingClientRect();
-                return axis === "x"
-                    ?   b.left + b.width / 2 - (r.left + r.width / 2)
-                    :   b.top + b.height / 2 - (r.top + r.height / 2);  
-            };
+    useGSAP(() => {
 
-            gsap.fromTo(
-                bust,
-                { opacity: 0, scale: 0.96 },
+        if (prefersReducedMotion()) return;
+
+        const bust = root.current!.querySelector<HTMLElement>('[data-bust]')!;
+
+        gsap.fromTo(
+            bust,
+            { opacity: 0, scale: 0.96 },
+            {
+                opacity: 1,
+                scale: 1,
+                duration: 1.4,
+                ease: 'power2.out',
+                scrollTrigger: { trigger: root.current, start: 'top 70%', once: true },
+            }    
+        );
+
+
+        gsap.utils.toArray<HTMLElement>('[data-panel]').forEach((panel) => {
+            const icons = panel.querySelectorAll<HTMLElement>("[data-icon]");
+            const tl = gsap.timeline({
+                scrollTrigger : {
+                    trigger : panel,
+                    start : "top 80%",
+                    toggleActions: 'play none none none',
+                    invalidateOnRefresh : true,
+                },
+            });
+
+            tl.fromTo(
+                panel,
+                { clipPath: 'inset(0 100% 0 0)' },
+                { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'power2.out', clearProps: 'clipPath' },
+            ).fromTo(
+                icons,
                 {
-                    opacity: 1,
-                    scale: 1,
-                    duration: 1.4,
-                    ease: 'power2.out',
-                    scrollTrigger: { trigger: root.current, start: 'top 70%', once: true },
+                    x : 0,
+                    y : 20,
+                    opacity : 0,
+                    scale : 0.4,
+                } ,
+                {
+                    x : 0,
+                    y : 0,
+                    opacity : 1,
+                    scale : 1,
+                    duration : 0.7,
+                    ease : "power3.out",
+                    stagger : 0.08,
+                },
+                "-=0.2",
+            )
+        });
+
+
+        gsap.utils.toArray<HTMLElement>('[data-art]').forEach((el) => {
+            gsap.fromTo(
+                el,
+                { y: 24 },
+                {
+                    y: -24,
+                    ease: 'none',
+                    scrollTrigger: { 
+                        trigger: el, 
+                        start: 'top bottom', 
+                        end: 'bottom top', 
+                        scrub: true 
+                    },
                 }
             );
+        });
 
 
-            gsap.utils.toArray<HTMLElement>('[data-panel]').forEach((panel) => {
-                const icons = panel.querySelectorAll<HTMLElement>("[data-icon]");
-                const tl = gsap.timeline({
-                    scrollTrigger : {
-                        trigger : panel,
-                        start : "top 80%",
-                        once : true,
-                        invalidateOnRefresh : true,
-                    },
-                });
-
-                tl.fromTo(
-                    panel,
-                    { clipPath: 'inset(0 100% 0 0)' },
-                    { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'power2.out', clearProps: 'clipPath' },
-                ).fromTo(
-                    icons,
-                    {
-                        x : 0,
-                        y : 20,
-                        opacity : 0,
-                        scale : 0.4,
-                    } ,
-                    {
-                        x : 0,
-                        y : 0,
-                        opacity : 1,
-                        scale : 1,
-                        duration : 0.7,
-                        ease : "power3.out",
-                        stagger : 0.08,
-                    },
-                    "-=0.2",
-                )
-            });
-
-
-            gsap.utils.toArray<HTMLElement>('[data-art]').forEach((el) => {
-                gsap.fromTo(
-                    el,
-                    { y: 24 },
-                    {
-                        y: -24,
-                        ease: 'none',
-                        scrollTrigger: { 
-                            trigger: el, 
-                            start: 'top bottom', 
-                            end: 'bottom top', 
-                            scrub: true 
-                        },
-                    }
-                );
-            });
-
-
-        },root);
-
-        
-
-        return () => ctx.revert();
-    },[]);
+    },{scope : root});
 
     return(
         <section id="skills" ref={root} className="relative overflow-hidden bg-paper py-section">
@@ -204,7 +190,7 @@ export default function SkillsSection() {
 
                         <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-6">
                             {c.skills.map(({ name, Icon }) => (
-                                <li key={name} data-icon className="flex w-16 flex-col items-center gap-2 text-center text-moss transition-transform duration-300 hover:-translate-y-1">
+                                <li key={name} data-icon className="flex w-16 flex-col items-center gap-2 text-center text-moss transition-[translate] duration-300 hover:-translate-y-1">
                                     {Icon 
                                         ? <Icon className="h-8 w-8" aria-hidden /> 
                                         : <span className="h-8" />}

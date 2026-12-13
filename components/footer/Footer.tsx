@@ -135,7 +135,7 @@ export default function Footer() {
         <div className="grid-editorial relative z-10 items-start gap-y-10 pt-12 lg:gap-y-0">
             <div className="col-span-full lg:col-span-5">
                 <div data-fade className="w-52.5 [--signature-color:#20201D]">
-                    <SignatureAnimation autoplay={seen} showReplay={false} />
+                    <SignatureAnimation className="signature-animation--ink" autoplay={seen} showReplay={false} />
                 </div>
                 <h2 data-fade className="mt-4 font-serif text-h3">Stay in touch.</h2>
                 <p data-fade className="mt-1 font-serif italic text-stone">
@@ -159,33 +159,27 @@ export default function Footer() {
             </div>
 
       
-            <div
-                data-fade
-                className="col-span-full lg:col-span-3 lg:col-start-6 lg:flex lg:flex-col lg:justify-center lg:self-stretch lg:border-l lg:border-ink/40 lg:pl-8"
-            >
-                <p className="label">Contact</p>
-                <a
-                    href="mailto:tridib.deylabs@gmail.com"
-                    className="mt-2 block break-all font-serif text-lead underline-offset-4 hover:underline"
-                >
-                    tridib.deylabs@gmail.com
-                </a>
-            </div>
 
       
-            <div data-hang className="col-span-full w-[70%] justify-self-center lg:col-span-3 lg:col-start-10 lg:w-auto">
-                <div className="shadow-[0_26px_36px_-20px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-out hover:-translate-y-2 hover:scale-[1.03]">
+            <div data-hang className="col-span-full w-[90%] justify-self-center lg:col-span-6 lg:col-start-7 lg:w-[min(100%,24.375rem)] lg:justify-self-end">
+                <div className="shadow-[2px_3px_4px_rgba(0,0,0,0.3),10px_16px_24px_-6px_rgba(0,0,0,0.4),26px_40px_56px_-14px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out hover:-translate-y-2 hover:scale-[1.03]">
                     <Image
                         src="/illustrations/cat-painting.webp"
                         alt="Oil painting of a cat resting on a red cushion"
                         width={700}
                         height={560}
-                        sizes="(min-width: 1024px) 260px, 70vw"
+                        sizes="(min-width: 1024px) 390px, 90vw"
                         className="block h-auto w-full"
                     />
                 </div>
-                <div className="mx-auto mt-4 w-[85%] border border-ink/20 bg-sun px-3 py-2 text-center shadow-[0_6px_14px_-8px_rgba(0,0,0,0.5)]">
-                    <p className="font-serif text-small italic">Ideas, in their purest form.</p>
+                <div className="plate-brass relative mx-auto mt-4 w-fit px-6 py-2 text-center">
+                    <span aria-hidden className="plate-screw left-1.5 top-1.5" />
+                    <span aria-hidden className="plate-screw right-1.5 top-1.5" />
+                    <span aria-hidden className="plate-screw bottom-1.5 left-1.5" />
+                    <span aria-hidden className="plate-screw bottom-1.5 right-1.5" />
+                    <p className="engraved whitespace-nowrap font-serif text-body font-semibold">
+                        Fineshyyyt :)
+                    </p>
                 </div>
             </div>
 

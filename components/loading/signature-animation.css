@@ -8,6 +8,10 @@
   color: #f8f8f8e0;
 }
 
+.signature-animation--ink {
+  color: #20201D;
+}
+
 .signature-animation__svg {
   display: block;
   width: 100%;

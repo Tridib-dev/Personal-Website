@@ -169,6 +169,49 @@ body {
   }
 }
 
+@utility plate-brass {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.12) 0 1px, rgba(0,0,0,0.05) 1px 3px),
+    linear-gradient(145deg, #f6e2a0 0%, #d9b45e 38%, #b88f3f 62%, #ead08a 100%);
+
+  border: 1px solid #8a6a2c;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    inset 0 -1px 0 rgba(90,60,10,0.5),
+    0 1px 1px rgba(0,0,0,0.35),
+    0 12px 18px -8px rgba(0,0,0,0.55);
+
+}
+
+
+@utility plate-screw {
+  position: absolute;
+  width : 6px;
+  height : 9px;
+  border-radius : 9999px;
+  background : radial-gradient(circle at 35% 30%, #fff3cc 0%, #b4893a 55%, #6d5220 100%);
+  box-shadow : 0 1px 1px tgba(0,0,0,0.4);
+  
+  &::after {
+    content : "";
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    top: 50%;
+    height : 1px;
+    background: rgba(60,40,10,0.7);
+    transform: rotate(35deg); 
+
+  }
+}
+
+@utility engraved {
+  color: #4a3510;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.55), 0 -1px 0 rgba(90,60,10,0.35);
+}
+
+
 @utility light-beams {
   background : 
     linear-gradient(115deg,
