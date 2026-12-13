@@ -55,40 +55,40 @@ export default function Footer() {
         const { gsap } = regGsap();
 
         const ctx = gsap.context(() => {
-            const dist = (el : HTMLElement) => 
-                Math.hypot(
-                    Number(el.dataset.c) - (C-1) / 2,
-                    (R - 1 - Number(el.dataset.r)) * 2,
-                );
-            const cells = gsap.utils.toArray<HTMLElement>('[data-cell]').sort((a,b) => dist(a) - dist(b));
+            const cells = gsap.utils.toArray<HTMLElement>('[data-cell]');
 
             const tl = gsap.timeline({
                 scrollTrigger: {
-                    trigger : root.current,
-                    start : 'top 75%',
-                    once : true,
-                    onEnter : () => setSeen(true),
-                }, 
+                    trigger: root.current,
+                    start: 'top 75%',
+                    once: true,
+                    onEnter: () => setSeen(true),
+                },
             });
 
             tl.fromTo(
                 cells,
+                { scale: 0, opacity: 0, transformOrigin: '50% 100%' },
                 {
-                    scale : 0,
-                    opacity : 0,
-                    transformOrigin : '50% 100%',
-                },
-                {
-                    scale : 1,
-                    opacity : 1,
-                    duration : 0.6,
-                    ease : 'power2.out',
-                    stagger : 0.03, 
+                    scale: 1,
+                    opacity: 1,
+                    duration: 0.6,
+                    ease: 'power2.out',
+                    delay: (_i, el) => Number((el as HTMLElement).dataset.d),
                 },
             ).fromTo(
                 '[data-fade]',
-                { y: 16, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.1 },
+                { 
+                    y: 16, 
+                    opacity: 0 
+                },
+                { 
+                    y: 0, 
+                    opacity: 1, 
+                    duration: 0.8, 
+                    ease: 'power3.out', 
+                    stagger: 0.1 
+                },
                 0.2,
             ).fromTo(
                 '[data-hang]',
@@ -122,13 +122,12 @@ export default function Footer() {
             className="pointer-events-none absolute inset-x-0 bottom-0 grid"
             style={{ gridTemplateColumns: `repeat(${C}, 1fr)` }}
         >
-            {CELLS.map(({ key, r, c, filled }) => (
+            {CELLS.map(({ key, filled, tone, d }) => (
                 <div
                     key={key}
                     data-cell={filled ? '' : undefined}
-                    data-r={r}
-                    data-c={c}
-                    className={`aspect-square ${filled ? 'bg-summit/25' : ''}`}
+                    data-d={filled ? d.toFixed(2) : undefined}
+                    className={`aspect-square ${filled ? tone : ''}`}
                 />
             ))}
         </div>
