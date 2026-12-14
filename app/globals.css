@@ -49,6 +49,8 @@
   --font-serif: var(--font-lora), Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-mono: var(--font-mono-plex), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), 'Segoe Script', cursive;
+  --font-typed: var(--font-special), 'Courier New', monospace;
 }
 
 
