@@ -1,7 +1,9 @@
 import type { ComponentPropsWithoutRef } from 'react';
 import Figure from './Figure';
 import Callout from './Callout';
-
+import { Photo } from './Photo';
+import Note from './Note';
+import Label from './Label';
 
 const col = 'col-span-full lg:col-span-7 lg:col-start-3';
 
@@ -9,9 +11,14 @@ const col = 'col-span-full lg:col-span-7 lg:col-start-3';
 export const mdxComponents = {
     Figure,
     Callout,
+    Photo,
+    Note,
+    Label,
     
-    h2: (props: ComponentPropsWithoutRef<'h2'>) => (
-        <h2 {...props} className={`${col} mt-16 font-serif text-h3 text-moss`} />
+    h2: ({ children , ...props }: ComponentPropsWithoutRef<'h2'>) => (
+        <h2 {...props} className={`${col} mt-20 font-serif text-h3 text-moss`}>
+            <span className='scribble'>{children}</span>
+        </h2>
     ),
     
     h3: (props: ComponentPropsWithoutRef<'h3'>) => (
@@ -33,17 +40,21 @@ export const mdxComponents = {
     blockquote: (props: ComponentPropsWithoutRef<'blockquote'>) => (
         <blockquote
             {...props}
-            className={`${col} my-8 border-l-2 border-moss pl-5 font-serif text-lead italic [&_p]:mt-0`}
+            className={`${col} my-14 -rotate-1 font-hand text-4xl leading-tight text-moss [&_p]:m-0 [&_p]:inline [&_p]:text-[length:inherit] [&_p]:box-decoration-clone [&_p]:bg-[linear-gradient(transparent_58%,rgba(242,208,121,0.75)_58%)]`}
         />
     ),
 
-    hr: () => <hr className="col-span-full my-14 border-rule" />,
+    hr: () => <hr className="col-span-full my-16 border-dashed border-stone/40" />,
     
     pre: (props: ComponentPropsWithoutRef<'pre'>) => (
         <pre
             {...props}
             className={`${col} my-8 overflow-x-auto bg-ink p-5 font-mono text-small text-paper [&>code]:bg-transparent [&>code]:p-0`}
         />
+    ),
+
+    small: (props: ComponentPropsWithoutRef<'small'>) => (
+        <small {...props} className={`${col} -mt-6 block font-hand text-2xl text-stone`} />
     ),
 
     code: (props: ComponentPropsWithoutRef<'code'>) => (

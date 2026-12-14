@@ -47,31 +47,35 @@ export default function PostHeader({ post } : { post : PostMeta }) {
     
     }
 
-    if(v === "split") {
+    if (v === 'split') {
         return (
-            <header className="grid-editorial items-end gap-y-8 pt-28 pb-12">
+            <header className="grid-editorial items-center gap-y-12 pt-28 pb-16">
                 <div className="col-span-full lg:col-span-5">
-                    <h1 className="font-serif text-h2 text-moss">
-                        {post.title}
-                    </h1>
-                    <p className="mt-4 max-w-[40ch] text-lead">
-                        {post.description}
-                    </p>
-                    <div className="mt-6">
+                    <p className="font-typed text-small uppercase tracking-[0.18em] text-stone">Field notes</p>
+                    <h1 className="mt-3 font-serif text-h2 text-moss">{post.title}</h1>
+                    <p className="mt-5 max-w-[22ch] font-hand text-4xl leading-snug">{post.description}</p>
+                    <div className="mt-6 font-typed text-stone">
                         <Byline post={post} />
                     </div>
                 </div>
 
-                <div className="relative col-span-full aspect-4/3 lg:col-span-6 lg:col-start-7">
-                    <Image
-                        src={post.cover!}
-                        alt={post.coverAlt}
-                        fill
-                        priority
-                        sizes="(min-width: 1024px) 50vw, 100vw"
-                        className="object-cover"
-                    />
-                </div>
+                <figure className="relative col-span-full lg:col-span-6 lg:col-start-7" style={{ rotate: '2deg' }}>
+                    <div className="relative bg-paper p-3 pb-12 shadow-[0_1px_2px_rgba(0,0,0,0.25),0_20px_30px_-12px_rgba(0,0,0,0.45)]">
+                        <div className="relative aspect-4/3">
+                            <Image
+                                src={post.cover!}
+                                alt={post.coverAlt}
+                                fill
+                                priority
+                                sizes="(min-width: 1024px) 50vw, 100vw"
+                                className="object-cover"
+                            />
+                        </div>
+                        <span aria-hidden className="tape absolute -left-6 top-2 h-6 w-24 -rotate-45" />
+                        <span aria-hidden className="tape absolute -right-6 top-2 h-6 w-24 rotate-45" />
+                        <p className="absolute bottom-3 left-5 font-hand text-2xl text-stone">{post.coverAlt}</p>
+                    </div>
+                </figure>
             </header>
         );
     }

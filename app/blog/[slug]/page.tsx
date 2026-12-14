@@ -34,7 +34,7 @@ export default async function PostPage({ params } : Props) {
     return (
         <article>
             <PostHeader post={post.meta} />
-            <div className="grid-editorial pb-section">
+            <div className="grid-editorial items-start pb-section">
                 <MDXRemote source={post.content} components={mdxComponents} />
             </div>
         </article>

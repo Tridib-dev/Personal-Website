@@ -7,17 +7,23 @@ tags:
   - Engineering
 hero: "split"
 cover: "/blog/hello-world/cover.webp"
-coverAlt: "A photograph of my workspace"
+coverAlt: "a painted view of the countryside"
 ---
 
 
+<Label>FIELD NOTES / 001 · BUILDING · 8 MIN READ</Label>
+
 *A field note about noticing a problem, following the curiosity, and slowly turning an idea into something real.*
 
-**FIELD NOTES / 001** · BUILDING · 8 MIN READ
-
-![A quiet desk with a notebook and writing materials](https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85)
-
-<minimal>FIG. 01 — Every project starts somewhere. Replace this image with your own project photograph when testing locally.</minimal>
+<Photo
+  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85"
+  alt="A quiet desk with a notebook and writing materials"
+  caption="fig. 01 — every project starts somewhere"
+  place="wide"
+  tilt={-1.5}
+  hold="tape"
+  curl
+/>
 
 ---
 
@@ -35,9 +41,18 @@ The first version was messy. That was useful. It gave me something real to react
 
 A product starts to become real when its decisions become visible.
 
-![A notebook and a workspace](https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1600&q=85)
+<Note place="left" tilt={-3} hold="pin" className="lg:mt-16">
+what does someone need to understand first?
+</Note>
 
-<small>FIG. 02 — The space between an idea and its first working version.</small>
+<Photo
+  src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1600&q=85"
+  alt="A notebook and a workspace"
+  caption="fig. 02 — the space between an idea and its first version"
+  place="right"
+  tilt={2.5}
+  hold="corners"
+/>
 
 I began thinking about the experience in smaller pieces:
 
@@ -74,9 +89,14 @@ That sentence became a useful test for design decisions. If a screen needed a pa
 
 Some parts of a project are easier to understand when they are seen rather than described.
 
-![A person working at a desk](https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85)
-
-<small>FIG. 03 — The workbench: code, experiments, and many small iterations.</small>
+<Photo
+  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85"
+  alt="A person working at a desk"
+  caption="fig. 03 — the workbench: code, experiments, and many small iterations"
+  place="center"
+  tilt={1}
+  hold="pin"
+/>
 
 This is where a visual essay can break out of the normal reading column. A screenshot, diagram, or sequence of images can take up more space when the story needs it.
 
@@ -95,4 +115,6 @@ Some decisions become part of the product. Others teach you what not to do next 
 
 ---
 
-*This is a sample article for testing the current MDX pipeline. It deliberately uses ordinary Markdown: frontmatter, headings, paragraphs, images, captions, blockquotes, lists, links, and a fenced code block. No custom React components or extra MDX imports are required.*
+<Note place="center" tilt={1.5} hold="none">
+thanks for reading. more field notes soon.
+</Note>
