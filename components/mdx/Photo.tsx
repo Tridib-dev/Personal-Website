@@ -29,7 +29,7 @@ export async function Photo({
 } : Props) {
 
     return (
-        <figure style={{ rotate : '${tilt}deg'}} className={`${PLACE[place]} my-12 ${className}`}>
+        <figure style={{ rotate : '${tilt}deg'}} className={`${PLACE[place]} my-6 ${className}`}>
             <div className="relative">
                 {curl && (
                     <>

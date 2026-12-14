@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { PostMeta } from "@/lib/posts";
+import { CalendarDays, Clock3, Code2, Tag, type LucideIcon } from "lucide-react";
 
 function formatDate(iso : string) {
     const d = new Date(iso);
@@ -10,9 +11,42 @@ function formatDate(iso : string) {
 
 function Byline({ post } : { post : PostMeta }) {
     return (
-        <p className="text-small">
-            {formatDate(post.date)} - {post.readingMinutes} min read
-        </p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-current sm:text-base">
+            <span className="inline-flex items-center gap-2">
+                <CalendarDays aria-hidden="true" size={17} strokeWidth={1.8} />
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+            </span>
+            <span className="inline-flex items-center gap-2">
+                <Clock3 aria-hidden="true" size={17} strokeWidth={1.8} />
+                <span>{post.readingMinutes} min read</span>
+            </span>
+        </div>
+    );
+}
+
+const tagIcons: Record<string, LucideIcon> = {
+    lobby: CalendarDays,
+    engineering: Code2,
+};
+
+function PostTags({ tags } : { tags : string[] }) {
+    if (tags.length === 0) return null;
+
+    return (
+        <ul aria-label="Post topics" className="flex flex-wrap gap-2">
+            {tags.map((tag) => {
+                const Icon = tagIcons[tag.toLowerCase()] ?? Tag;
+
+                return (
+                    <li key={tag}>
+                        <span className="inline-flex items-center gap-2 rounded-lg border border-moss/20 bg-paper/85 px-3 py-1.5 text-sm font-medium text-moss shadow-sm">
+                            <Icon aria-hidden="true" size={16} strokeWidth={1.8} />
+                            {tag}
+                        </span>
+                    </li>
+                );
+            })}
+        </ul>
     );
 }
 
@@ -35,6 +69,7 @@ export default function PostHeader({ post } : { post : PostMeta }) {
                 <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink/80 via-ink/20 to-transparent" />
 
                 <div className="grid-editorial relative w-full pb-12">
+                    <PostTags tags={post.tags} />
                     <h1 className="col-span-full font-pixel-square text-h2 lg:col-span-9">
                         {post.title}
                     </h1>
@@ -52,9 +87,10 @@ export default function PostHeader({ post } : { post : PostMeta }) {
             <header className="grid-editorial items-center gap-y-12 pt-28 pb-16">
                 <div className="col-span-full lg:col-span-5">
                     <p className="font-pixel-square text-small uppercase tracking-[0.18em] text-stone">Field notes</p>
+                    <PostTags tags={post.tags} />
                     <h1 className="mt-3 font-pixel-square text-h2 text-moss">{post.title}</h1>
                     <p className="mt-5 max-w-[22ch] font-blog-slab text-lead leading-snug">{post.description}</p>
-                    <div className="mt-6 font-blog-sans text-stone">
+                    <div className="mt-6 space-y-4 font-blog-sans text-ink/80">
                         <Byline post={post} />
                     </div>
                 </div>
@@ -83,23 +119,14 @@ export default function PostHeader({ post } : { post : PostMeta }) {
 
     return (
         <header className="grid-editorial pt-32 pb-10">
+            <PostTags tags={post.tags} />
             <h1 className="col-span-full font-pixel-square text-h2 text-moss lg:col-span-9">
                 {post.title}
             </h1>
             <p className="col-span-full mt-5 max-w-[48ch] font-blog-slab text-lead lg:col-span-7">{post.description}</p>
 
-            <div className="col-span-full mt-5 flex flex-wrap items-center gap-x-4 text-stone">
+            <div className="col-span-full mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-ink/80">
                 <Byline post={post} />
-                <ul className="flex gap-2" >
-                    {post.tags.map((t) => (
-                        <li 
-                            key={t} 
-                            className="font-mono text-small"
-                        >
-                            #{t}
-                        </li>
-                    ))}
-                </ul>
             </div>
         </header>
     );

@@ -26,7 +26,7 @@ export const mdxComponents = {
     ),
     
     p: (props: ComponentPropsWithoutRef<'p'>) => (
-        <p {...props} className={`${col} mt-5 text-body`} />
+        <p {...props} className={`${col} mt-5 text-body ruled-copy`} />
     ),
 
     ul: (props: ComponentPropsWithoutRef<'ul'>) => (
@@ -37,6 +37,10 @@ export const mdxComponents = {
         <ol {...props} className={`${col} mt-5 list-decimal space-y-2 pl-6 text-body marker:text-moss`} />
     ),
 
+    li: (props: ComponentPropsWithoutRef<'li'>) => (
+        <li {...props} className={`ruled-copy ${props.className ?? ''}`} />
+    ),
+
     blockquote: (props: ComponentPropsWithoutRef<'blockquote'>) => (
         <blockquote
             {...props}
@@ -44,7 +48,7 @@ export const mdxComponents = {
         />
     ),
 
-    hr: () => <hr className="col-span-full my-16 border-dashed border-stone/40" />,
+    hr: () => <hr className="col-span-full my-8 border-dashed border-stone/40" />,
     
     pre: (props: ComponentPropsWithoutRef<'pre'>) => (
         <pre

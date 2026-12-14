@@ -212,12 +212,6 @@ body {
   }
 }
 
-@utility paper-desk {
-  background-color : #f1eadb;
-  background-image : 
-    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 240, 0.7), transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.16 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 @utility sticky-note-paper {
   background-color: #f2d079;
@@ -272,7 +266,24 @@ body {
     linear-gradient(0deg, rgba(242 ,208,121,0.16), transparent 70%);
 }
 
+@utility ruled-copy {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(1.65em - 1px),
+    rgba(66, 96, 120, 0.30) calc(1.65em - 1px) 1.65em
+  );
+  background-size: 100% 1.65em;
+}
 
+@utility paper-desk {
+  background-color: #f1e5ce;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 252, 240, 0.58), transparent 68%),
+    url("/effects/paper-grain.webp");
+  background-size: 100% 100%, 384px 384px;
+  background-repeat: no-repeat, repeat;
+  background-blend-mode: normal, hard-light;
+}
 
 .signature-stage {
   width: min(850px, 90vw);
