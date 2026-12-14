@@ -49,10 +49,14 @@
   --font-serif: var(--font-lora), Georgia, serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
   --font-mono: var(--font-mono-plex), ui-monospace, monospace;
-  --font-hand: var(--font-caveat), 'Segoe Script', cursive;
-  --font-typed: var(--font-special), 'Courier New', monospace;
+  --font-blog-sans: var(--font-tiktok-blog), system-ui, sans-serif;
+  --font-blog-slab: var(--font-slab-blog), Georgia, serif;
 }
 
+@utility font-pixel-square {
+  font-family: var(--font-pixel-blog), sans-serif;
+  font-variation-settings: "ELSH" 1;
+}
 
 :root {
 
@@ -215,6 +219,24 @@ body {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.16 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+@utility sticky-note-paper {
+  background-color: #f2d079;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.24), transparent 48%, rgba(111, 76, 17, 0.08));
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.28;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+    background-size: 150px 150px;
+    background-repeat: repeat;
+  }
+}
+
 @utility tape{
   backgound :
     linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent 45%),
@@ -235,16 +257,6 @@ body {
   background: radial-gradient(circle at 35% 30%, #ff9a8a 0%, #e22424 45%, #7a1010 100%);
   box-shadow : 1px 3px 4px rgba(0, 0, 0, 0.4);
 }
-
-@utility scribble{
-  display: inline-block;
-  padding-bottom: 10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='10' viewBox='0 0 200 10'%3E%3Cpath d='M2 6 C 30 1, 55 9, 90 5 S 160 2, 198 6' fill='none' stroke='%23315A2B' stroke-width='2.5' stroke-linecap='round' opacity='0.55'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 100% 10px;
-}
-
 
 @utility engraved {
   color: #4a3510;

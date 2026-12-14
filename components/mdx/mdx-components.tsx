@@ -16,13 +16,13 @@ export const mdxComponents = {
     Label,
     
     h2: ({ children , ...props }: ComponentPropsWithoutRef<'h2'>) => (
-        <h2 {...props} className={`${col} mt-20 font-serif text-h3 text-moss`}>
-            <span className='scribble'>{children}</span>
+        <h2 {...props} className={`${col} mt-20 font-blog-slab text-h3 text-moss`}>
+            {children}
         </h2>
     ),
     
     h3: (props: ComponentPropsWithoutRef<'h3'>) => (
-        <h3 {...props} className={`${col} mt-10 font-serif text-lead font-semibold`} />
+        <h3 {...props} className={`${col} mt-10 font-blog-slab text-lead font-semibold`} />
     ),
     
     p: (props: ComponentPropsWithoutRef<'p'>) => (
@@ -40,7 +40,7 @@ export const mdxComponents = {
     blockquote: (props: ComponentPropsWithoutRef<'blockquote'>) => (
         <blockquote
             {...props}
-            className={`${col} my-14 -rotate-1 font-hand text-4xl leading-tight text-moss [&_p]:m-0 [&_p]:inline [&_p]:text-[length:inherit] [&_p]:box-decoration-clone [&_p]:bg-[linear-gradient(transparent_58%,rgba(242,208,121,0.75)_58%)]`}
+            className={`${col} my-14 font-blog-slab text-lead italic leading-tight text-moss [&_p]:m-0 [&_p]:inline [&_p]:text-[length:inherit] [&_p]:box-decoration-clone [&_p]:bg-[linear-gradient(transparent_58%,rgba(242,208,121,0.75)_58%)]`}
         />
     ),
 
@@ -54,7 +54,7 @@ export const mdxComponents = {
     ),
 
     small: (props: ComponentPropsWithoutRef<'small'>) => (
-        <small {...props} className={`${col} -mt-6 block font-hand text-2xl text-stone`} />
+        <small {...props} className={`${col} -mt-6 block font-blog-sans text-small text-stone`} />
     ),
 
     code: (props: ComponentPropsWithoutRef<'code'>) => (

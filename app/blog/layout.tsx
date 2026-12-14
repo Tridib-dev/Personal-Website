@@ -1,24 +1,31 @@
-import { Caveat, Special_Elite } from "next/font/google"; 
+import { Geist_Pixel, Roboto_Slab, TikTok_Sans } from "next/font/google";
 import React from "react";
 
-const caveat = Caveat({ 
-    subsets: ['latin'], 
-    variable: '--font-caveat', 
-    display: 'swap' 
+const tiktok = TikTok_Sans({
+    weight: "variable",
+    subsets: ["latin"],
+    variable: "--font-tiktok-blog",
+    display: "swap",
 });
 
-
-const special = Special_Elite({ 
-    subsets: ['latin'], 
-    weight: '400', 
-    variable: '--font-special', 
-    display: 'swap' 
+const slab = Roboto_Slab({
+    weight: "variable",
+    subsets: ["latin"],
+    variable: "--font-slab-blog",
+    display: "swap",
 });
 
+const pixel = Geist_Pixel({
+    weight: "variable",
+    subsets: ["latin"],
+    axes: ["ELSH"],
+    variable: "--font-pixel-blog",
+    display: "swap",
+});
 
 export default function BlogLayout({ children } : { children : React.ReactNode}) {
     return (
-        <div className={`${caveat.variable} ${special.variable} paper-desk min-h-screen`}>
+        <div className={` ${tiktok.variable} ${slab.variable} ${pixel.variable} paper-desk min-h-screen font-blog-sans`}>
             {children}
         </div>
     );

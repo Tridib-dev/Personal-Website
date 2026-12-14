@@ -77,7 +77,7 @@ export async function Photo({
                 </div>
             </div>
 
-            {caption && <figcaption className="mt-4 font-hand text-2xl loading-snug text-stone">{caption}</figcaption>}
+            {caption && <figcaption className="mt-4 font-blog-sans text-small text-stone">{caption}</figcaption>}
         </figure>
     );
 }
