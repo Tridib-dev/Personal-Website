@@ -69,7 +69,9 @@ export default function PostHeader({ post } : { post : PostMeta }) {
                 <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink/80 via-ink/20 to-transparent" />
 
                 <div className="grid-editorial relative w-full pb-12">
-                    <PostTags tags={post.tags} />
+                    <div className="pb-2 pt-2">
+                        <PostTags tags={post.tags} />
+                    </div>
                     <h1 className="col-span-full font-pixel-square text-h2 lg:col-span-9">
                         {post.title}
                     </h1>
@@ -87,7 +89,9 @@ export default function PostHeader({ post } : { post : PostMeta }) {
             <header className="grid-editorial items-center gap-y-12 pt-28 pb-16">
                 <div className="col-span-full lg:col-span-5">
                     <p className="font-pixel-square text-small uppercase tracking-[0.18em] text-stone">Field notes</p>
-                    <PostTags tags={post.tags} />
+                    <div className="mt-3">
+                        <PostTags tags={post.tags} />
+                    </div>
                     <h1 className="mt-3 font-pixel-square text-h2 text-moss">{post.title}</h1>
                     <p className="mt-5 max-w-[22ch] font-blog-slab text-lead leading-snug">{post.description}</p>
                     <div className="mt-6 space-y-4 font-blog-sans text-ink/80">
@@ -106,9 +110,15 @@ export default function PostHeader({ post } : { post : PostMeta }) {
                                 sizes="(min-width: 1024px) 50vw, 100vw"
                                 className="object-cover"
                             />
+                            <span
+                                aria-hidden
+                                className="tape absolute left-3 top-3 z-10 h-12 w-36 -translate-x-1/2 -translate-y-1/2 -rotate-45"
+                            />
+                            <span
+                                aria-hidden
+                                className="tape absolute -bottom-5 -right-1 z-10 h-12 w-34 translate-x-1/2 translate-y-1/2 -rotate-45"
+                            />
                         </div>
-                        <span aria-hidden className="tape absolute -left-6 top-2 h-6 w-24 -rotate-45" />
-                        <span aria-hidden className="tape absolute -right-6 top-2 h-6 w-24 rotate-45" />
                         <p className="absolute bottom-3 left-5 font-blog-sans text-small text-stone">{post.coverAlt}</p>
                     </div>
                 </figure>
