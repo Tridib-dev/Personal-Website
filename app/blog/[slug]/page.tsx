@@ -3,6 +3,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPosts, getPost } from "@/lib/posts";
 import PostHeader from '@/components/blog/PostHeader';
 import { mdxComponents } from '@/components/mdx/mdx-components';
+import { Suspense } from "react";
 
 type Props = {
     params : Promise<{ slug : string}>
@@ -25,18 +26,49 @@ export async function generateMetaData({ params } : Props) {
     } : {};
 }
 
+function PostSkeleton() {
+    return (
+        <article aria-busy='true' aria-label="Loading Blog Post">
+            <div className="grid-editorial animate-pulse">
+                <div className="col-span-full py-section">
+                    <div className="h-3 w-24 rounded bg-stone/20" />
+                    <div className="mt-6 h-10 max-w-2xl rounded bg-stone/20" />
+                    <div className="mt-4 h-4 max-w-md rounded bg-stone/20" />
+                </div>
 
-export default async function PostPage({ params } : Props) {
+                <div className="col-span-full space-y-4 pb-section">
+                    <div className="h-4 w-full rounded bg-stone/20" />
+                    <div className="h-4 w-11/12 rounded bg-stone/20" />
+                    <div className="h-4 w-10/12 rounded bg-stone/20" />
+                    <div className="mt-8 h-48 w-full rounded bg-stone-20" />
+                </div>
+            </div>
+        </article>
+    );
+}
+
+
+async function PostContent({ params } : Props) {
     const { slug } = await params;
     const post = getPost(slug);
+
     if(!post) notFound();
-    
+
     return (
         <article>
             <PostHeader post={post.meta} />
             <div className="grid-editorial items-start pb-section">
-                <MDXRemote source={post.content} components={mdxComponents} />
+                <MDXRemote source={post.content} components={mdxComponents} />    
             </div>
         </article>
+    );
+}
+
+export default async function PostPage({ params } : Props) {
+    
+    return (
+        <Suspense fallback={<PostSkeleton />}>
+            <PostContent params={params} />    
+        </Suspense>
     );
 }
