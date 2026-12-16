@@ -17,6 +17,7 @@ export type PostMeta = {
     cover: string | null;
     coverAlt: string;
     hero : 'full' | "split" | "minimal";
+    featured : boolean;
 };
 
 
@@ -47,6 +48,7 @@ export function getPost(slug: string){
         cover: data.cover ?? null,
         coverAlt: data.coverAlt ?? '',
         hero: data.hero ?? 'minimal',
+        featured : Boolean(data.featured),
     };
 
     return { meta ,  content };
