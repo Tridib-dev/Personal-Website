@@ -86,7 +86,7 @@ export default function PostHeader({ post } : { post : PostMeta }) {
 
     if (v === 'split') {
         return (
-            <header className="grid-editorial items-center gap-y-12 pt-28 pb-16">
+            <header className="grid-editorial items-center gap-y-12 pt-10 pb-16">
                 <div className="col-span-full lg:col-span-5">
                     <p className="font-pixel-square text-small uppercase tracking-[0.18em] text-stone">Field notes</p>
                     <div className="mt-3">

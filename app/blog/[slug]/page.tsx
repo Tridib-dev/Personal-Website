@@ -63,10 +63,10 @@ async function PostContent({ params } : Props) {
             <nav aria-label="Blog Navigation" className="grid-editorial pt-6">
                 <Link 
                     href={"/blog"}
-                    className="col-span-full inline-flex w-fit items-center gap-2 font-blog-sans text-small font-medium text-stone transition-colors hover:text-moss focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss"
+                    className="col-span-full inline-flex w-fit items-center gap-1 font-blog-sans text-medium font-medium text-stone transition-colors hover:text-alps focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss"
                 >
-                    <ArrowLeft aria-hidden="true" size={16} />
-                    Go Back
+                    <ArrowLeft aria-hidden="true" size={25} strokeWidth={3}/>
+                    <span className="hidden sm:inline">Go Back</span>
                 </Link>
             </nav>
             <PostHeader post={post.meta} />
