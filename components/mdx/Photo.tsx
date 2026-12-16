@@ -61,7 +61,7 @@ export async function Photo({
                     />
 
                     {hold === 'tape' && (
-                        <span aria-hidden className="tape absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-2" />
+                        <span aria-hidden className="tape absolute -top-3 left-1/2 h-12 w-36 -translate-x-1/2 -rotate-2" />
                     )}
 
                     {hold === 'corners' && (
@@ -72,7 +72,13 @@ export async function Photo({
                     )}
 
                     {hold === 'pin' && (
-                        <span aria-hidden className="pin absolute -top-2 left-1/2 -translate-x-1/2" />
+                        <Image
+                            src="/small-stuffs/less-sideways-pin.svg"
+                            alt=""
+                            width={52}
+                            height={44}
+                            className="absolute -top-5 left-1/2 z-20 h-auto w-13 translate-x-[-90%] pin-shadow"
+                        />
                     )}
                 </div>
             </div>

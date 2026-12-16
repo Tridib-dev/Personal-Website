@@ -39,8 +39,8 @@ function PostTags({ tags } : { tags : string[] }) {
 
                 return (
                     <li key={tag}>
-                        <span className="inline-flex items-center gap-2 rounded-lg border border-moss/20 bg-paper/85 px-3 py-1.5 text-sm font-medium text-moss shadow-sm">
-                            <Icon aria-hidden="true" size={16} strokeWidth={1.8} />
+                        <span className="inline-flex items-center gap-2 rounded-lg border border-moss/20 bg-alps px-3 py-1.5 text-sm font-medium text-white shadow-sm">
+                            <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
                             {tag}
                         </span>
                     </li>

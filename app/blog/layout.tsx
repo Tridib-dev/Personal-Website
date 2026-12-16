@@ -1,5 +1,7 @@
+import ScrollToTop from "@/components/blog/ScrollToTop";
 import { Geist_Pixel, Roboto_Slab, TikTok_Sans } from "next/font/google";
 import React from "react";
+
 
 const tiktok = TikTok_Sans({
     weight: "variable",
@@ -27,6 +29,7 @@ export default function BlogLayout({ children } : { children : React.ReactNode})
     return (
         <div className={` ${tiktok.variable} ${slab.variable} ${pixel.variable} paper-desk min-h-screen font-blog-sans`}>
             {children}
+            <ScrollToTop />
         </div>
     );
 }

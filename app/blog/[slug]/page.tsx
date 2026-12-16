@@ -4,6 +4,10 @@ import { getAllPosts, getPost } from "@/lib/posts";
 import PostHeader from '@/components/blog/PostHeader';
 import { mdxComponents } from '@/components/mdx/mdx-components';
 import { Suspense } from "react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+
+
 
 type Props = {
     params : Promise<{ slug : string}>
@@ -56,6 +60,15 @@ async function PostContent({ params } : Props) {
 
     return (
         <article>
+            <nav aria-label="Blog Navigation" className="grid-editorial pt-6">
+                <Link 
+                    href={"/blog"}
+                    className="col-span-full inline-flex w-fit items-center gap-2 font-blog-sans text-small font-medium text-stone transition-colors hover:text-moss focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-moss"
+                >
+                    <ArrowLeft aria-hidden="true" size={16} />
+                    Go Back
+                </Link>
+            </nav>
             <PostHeader post={post.meta} />
             <div className="grid-editorial items-start pb-section">
                 <MDXRemote source={post.content} components={mdxComponents} />    

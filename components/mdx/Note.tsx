@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { PLACE , type Place } from "./place";
 
 export default function Note({
@@ -26,7 +27,13 @@ export default function Note({
                 )}
 
                 {hold === 'pin' && (
-                    <span aria-hidden className="pin absolute -top-2 left-1/2 z-10 -translate-x-1/2" />
+                    <Image
+                        src="/small-stuffs/less-sideways-pin.svg"
+                        alt=""
+                        width={52}
+                        height={44}
+                        className="absolute -top-5 left-1/2 z-20 w-13 h-auto translate-x-[-90%] pin-shadow"
+                    />
                 )}
                 {children}
             </div>

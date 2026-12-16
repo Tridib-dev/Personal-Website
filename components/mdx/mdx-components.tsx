@@ -16,7 +16,7 @@ export const mdxComponents = {
     Label,
     
     h2: ({ children , ...props }: ComponentPropsWithoutRef<'h2'>) => (
-        <h2 {...props} className={`${col} mt-20 font-blog-slab text-h3 text-moss`}>
+        <h2 {...props} className={`${col} mt-20 font-pixel-square text-h3 text-moss`} >
             {children}
         </h2>
     ),
