@@ -109,7 +109,7 @@ export default function BlogHero() {
 
                 </div>
 
-                <div onPointerMove={onMove} className="relative col-span-full aspect-[16/10] lg:col-span-8">
+                <div onPointerMove={onMove} className="relative col-span-full aspect-16/10 lg:col-span-8">
                     {ITEMS.map((it) => (
                         <div
                             key={it.id}
