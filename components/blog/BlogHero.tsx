@@ -71,21 +71,11 @@ export default function BlogHero() {
         { scope : root }, 
     );
 
-    const onMove = (e : React.PointerEvent<HTMLDivElement>) => {
-        if(!movers.current.length) return;
-        const r = e.currentTarget.getBoundingClientRect();
-        const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-        const ny = ((e.clientY - r.top) / e.height - 0.5) * 2;
 
-        movers.current.forEach((m) => {
-            m.x(-nx * m.depth * 12);
-            m.y(-ny * m.depth * 12);
-        });
-    };
 
     return (
-        <section ref={root} className="relative overflow-hidden pb-10">
-            <div className="grid-editorial items-center gap-y-10 pt-6">
+        <section ref={root} className="relative overflow-hidden pb-4">
+            <div className="grid-editorial items-center gap-y-5 pt-4">
                 <div className="col-span-full flex items-center justify-between">
                     <Link href="/" className="font-serif text-xl">
                         Tridib Dey
@@ -95,7 +85,7 @@ export default function BlogHero() {
                     </Link>
                 </div>
 
-                <div className="col-span-full lg:col-span-4 lg:pt-10">
+                <div className="col-span-full lg:col-span-4">
                     <p className="font-serif text-h3 leading-none">The</p>
                     <h1 className="font-serif text-h1 leading-[0.8]">Blog</h1>
                     <p className="mt-6 max-w-[20ch] font-serif text-lead italic">
@@ -109,7 +99,7 @@ export default function BlogHero() {
 
                 </div>
 
-                <div onPointerMove={onMove} className="relative col-span-full aspect-16/10 lg:col-span-8">
+                <div className="relative col-span-full aspect-16/7 lg:col-span-8">
                     {ITEMS.map((it) => (
                         <div
                             key={it.id}
