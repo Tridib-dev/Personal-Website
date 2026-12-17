@@ -62,7 +62,7 @@ export default function BlogHero() {
             timeout = setTimeout(typeNext, 45 + Math.random() * 75);
         };
 
-        timeout = setTimeout(typeNext, 500);
+        timeout = setTimeout(typeNext, 1000);
         return () => clearTimeout(timeout);
     }, []);
 
@@ -129,7 +129,7 @@ export default function BlogHero() {
                             <div data-depth={it.depth}>
                                 {it.kind === 'bubble' ? (
                                     <div className="relative w-max rounded-md bg-ink px-4 py-2 font-mono text-small text-paper">
-                                        {">"} <span ref={typedOutput} />
+                                        {"$"} <span ref={typedOutput} />
                                         <span aria-hidden className="ml-1 inline-block h-3.5 w-2 translate-y-0.5 animate-blink bg-emerald-400" />
                                         <span aria-hidden className="absolute -bottom-1.5 left-6 h-3 w-3 rotate-45 bg-ink " />
                                     </div>
