@@ -1,193 +1,87 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+
 import Image from "next/image";
+import Link from "next/link";
+import { useRef ,  useState } from "react";
 import SignatureAnimation from "../loading/SignatureAnimation";
+import PixelDissolve from "../PixelDissolve";
 import { SOCIALS } from "../contact/ContactSection";
-import { regGsap } from "@/lib/gsap";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
 
 
-const C = 24;
-const R = 4;  
-const P = [0.95, 0.6, 0.32, 0.12]
-const TONES = ['bg-[#8EA9C7]/60', 'bg-[#8EA9C7]/35', 'bg-sun/50'];
+const NAV = [
+    {
+        title : "Site",
+        links : [
+            { label: 'Work', href: '/#work' },
+            { label: 'Skills', href: '/#skills' },
+            { label: 'About', href: '/#about' },
+            { label: 'Blog', href: '/blog' },
+        ],
+    },
+    {
+        title : "ElseWhere",
+        links : SOCIALS.filter((s) => !s.href.startsWith('mailto:')).map((s) => ({
+            label : s.name,
+            href : s.href,
+        })),
 
-
-function seeded(seed: number) {
-    
-  return () => {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-const rand = seeded(7);
-
-const CELLS = Array.from({ length: R * C }, (_, i) => {
-    const r = Math.floor(i / C);
-    const c = i % C;
-
-    const k = R - 1 - r; // 0 = bottom row
-    const filled = (r + c) % 2 === 0 && rand() < P[k];
-    
-    const tone = TONES[Math.floor(rand() * TONES.length)];
-    const d = k * 0.18 + rand() * 0.5; // entrance delay
-    
-    return { key: i, r, c, filled, tone, d };
-});
-
-
-
+    },
+    {
+        title : "Contact",
+        links : [{
+            label : "tridib.deylabs@gmail.com",
+            href : 'mailto:tridib.deylabs@gmail.com',
+        }],
+    },
+];
 
 export default function Footer() {
     const root = useRef<HTMLElement>(null);
     const [seen , setSeen] = useState(false);
 
-
-    useEffect(() => {
-        if(prefersReducedMotion()) return;
-        const { gsap } = regGsap();
-
-        const ctx = gsap.context(() => {
-            const cells = gsap.utils.toArray<HTMLElement>('[data-cell]');
-
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: root.current,
-                    start: 'top 75%',
-                    once: true,
-                    onEnter: () => setSeen(true),
+    useGSAP(
+        () => {
+            if(prefersReducedMotion()) {
+                setSeen(true);
+                return;
+            }
+            gsap.timeline({
+                scrollTrigger : {
+                    trigger : root.current,
+                    start : 'top 85%',
+                    once : true,
+                    onEnter : () => setSeen(true), 
                 },
-            });
-
-            tl.fromTo(
-                cells,
-                { scale: 0, opacity: 0, transformOrigin: '50% 100%' },
-                {
-                    scale: 1,
-                    opacity: 1,
-                    duration: 0.6,
-                    ease: 'power2.out',
-                    delay: (_i, el) => Number((el as HTMLElement).dataset.d),
-                },
-            ).fromTo(
+            }).from(
                 '[data-fade]',
-                { 
-                    y: 16, 
-                    opacity: 0 
+                {
+                    y : 18,
+                    opacity : 0,
+                    duration : 0.8,
+                    ease : "power3.out" ,
+                    stagger : 0.08,
                 },
-                { 
-                    y: 0, 
-                    opacity: 1, 
-                    duration: 0.8, 
-                    ease: 'power3.out', 
-                    stagger: 0.1 
-                },
-                0.2,
-            ).fromTo(
+            ).from(
                 '[data-hang]',
-                { 
-                    y: -40, 
-                    rotate: -3, 
-                    opacity: 0, 
-                    transformOrigin: '50% 0%' 
+                {
+                    y : -36,
+                    rotate : -3,
+                    opacity : 0,
+                    transformOrigin: '50% 0%',
+                    duration : 1.1,
+                    ease :  'power3.out'
                 },
-                { 
-                    y: 0, 
-                    rotate: 0, 
-                    opacity: 1, 
-                    duration: 1.1, 
-                    ease: 'power3.out' 
-                },
-                0.5,
+                0.4,
             );
-        }, root);
-
-        return () => ctx.revert();
-    },[]);
+        },
+        {scope : root},
+    );
 
     return (
-    <footer ref={root} className="relative overflow-hidden bg-tundra text-ink">
-        <div aria-hidden className="light-beams pointer-events-none absolute inset-0" />
+        <footer></footer>
+    )
 
-
-        <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 bottom-0 grid"
-            style={{ gridTemplateColumns: `repeat(${C}, 1fr)` }}
-        >
-            {CELLS.map(({ key, filled, tone, d }) => (
-                <div
-                    key={key}
-                    data-cell={filled ? '' : undefined}
-                    data-d={filled ? d.toFixed(2) : undefined}
-                    className={`aspect-square ${filled ? tone : ''}`}
-                />
-            ))}
-        </div>
-
-        <div className="grid-editorial relative z-10 items-start gap-y-10 pt-12 lg:gap-y-0">
-            <div className="col-span-full lg:col-span-5">
-                <div data-fade className="w-52.5 [--signature-color:#20201D]">
-                    <SignatureAnimation className="signature-animation--ink" autoplay={seen} showReplay={false} />
-                </div>
-                <h2 data-fade className="mt-4 font-serif text-h3">Stay in touch.</h2>
-                <p data-fade className="mt-1 font-serif italic text-stone">
-                    Projects, questions, or just hello.
-                </p>
-                <ul data-fade className="mt-5 flex gap-5">
-                    {SOCIALS.map(({ name, href, Icon }) => (
-                        <li key={name}>
-                            <a
-                                href={href}
-                                aria-label={name}
-                                target={href.startsWith('mailto:') ? undefined : '_blank'}
-                                rel="noopener noreferrer"
-                                className="text-ink transition-colors duration-300 hover:text-moss"
-                            >
-                                <Icon aria-hidden className="h-5 w-5" />
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-            </div>
-
-      
-
-      
-            <div data-hang className="col-span-full w-[90%] justify-self-center lg:col-span-6 lg:col-start-7 lg:w-[min(100%,24.375rem)] lg:justify-self-end">
-                <div className="shadow-[2px_3px_4px_rgba(0,0,0,0.3),10px_16px_24px_-6px_rgba(0,0,0,0.4),26px_40px_56px_-14px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out hover:-translate-y-2 hover:scale-[1.03]">
-                    <Image
-                        src="/illustrations/cat-painting.webp"
-                        alt="Oil painting of a cat resting on a red cushion"
-                        width={700}
-                        height={560}
-                        sizes="(min-width: 1024px) 390px, 90vw"
-                        className="block h-auto w-full"
-                    />
-                </div>
-                <div className="plate-brass relative mx-auto mt-4 w-fit px-6 py-2 text-center">
-                    <span aria-hidden className="plate-screw left-1.5 top-1.5" />
-                    <span aria-hidden className="plate-screw right-1.5 top-1.5" />
-                    <span aria-hidden className="plate-screw bottom-1.5 left-1.5" />
-                    <span aria-hidden className="plate-screw bottom-1.5 right-1.5" />
-                    <p className="engraved whitespace-nowrap font-serif text-body font-semibold">
-                        Fineshyyyt :)
-                    </p>
-                </div>
-            </div>
-
-     
-            <div className="col-span-full mt-10 flex items-center justify-between pb-5 text-small">
-                <p>&copy; 2026 Tridib Dey</p>
-            </div>
-        </div>
-    </footer>
-  );
 }

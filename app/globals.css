@@ -59,6 +59,7 @@
   --font-mono: var(--font-mono-plex), ui-monospace, monospace;
   --font-blog-sans: var(--font-tiktok-blog), system-ui, sans-serif;
   --font-blog-slab: var(--font-slab-blog), Georgia, serif;
+  --font-pixel: var(--font-pixel-blog), sans-serif;
 }
 
 @utility font-pixel-square {
