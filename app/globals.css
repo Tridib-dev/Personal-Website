@@ -102,6 +102,7 @@
 html {
   background: var(--color-tundra);
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
@@ -115,6 +116,15 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+body:has(.home-page) {
+  min-height: 100dvh;
+  background: #e22424;
+}
+
+html:has(.home-page) {
+  background: #e22424;
 }
 ::selection { 
   background: var(--color-sun); 
@@ -336,9 +346,6 @@ body {
 @utility stage-red {
   color : #f8f6f1;
   background-color : #e22424;
-  background-image : 
-    radial-gradient(ellipse at 50% 120%, rgba(90, 0, 0, 0.35), transparent 65%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @utility pixel-grid {
