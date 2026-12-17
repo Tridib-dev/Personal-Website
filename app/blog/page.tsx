@@ -1,8 +1,9 @@
 import BlogHero from "@/components/blog/BlogHero";
 import FeatureCarousel from "@/components/blog/FeaturedCarousel";
+import BlogFooter from "@/components/blog/BlogFooter";
+import Navigation from "@/components/layout/Navigation";
 import { getAllPosts } from "@/lib/posts";
 import type { Metadata } from "next";
-
 
 export const metadata  : Metadata = {
     title : 'Blog',
@@ -15,20 +16,15 @@ export default function BlogPage() {
 
 
     return (
-        <main>
+        <main className="relative isolate flex min-h-dvh flex-col">
+            <Navigation />
             <BlogHero />
-            <section aria-labelledby="featured-heading" className="pb-16">
-                <div className="grid-editorial">
-                    <div className="col-span-full flex items-center gap-4">
-                        <span aria-hidden className="h-3 w-3 bg-alps" />
-
-                        <h2 id="featured-heading" className="font-serif text-h3 italic">
-                            Featured Blog
-                        </h2>
-                    </div>
+            <section aria-labelledby="featured-heading" className="relative z-10 isolate flex-1">
+                <div className="relative z-10">
+                    <FeatureCarousel posts={slides} />
                 </div>
-                <FeatureCarousel posts={slides} />
             </section>
+            <BlogFooter />
         </main> 
     );
 }

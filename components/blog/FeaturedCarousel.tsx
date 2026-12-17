@@ -57,13 +57,13 @@ export default function FeatureCarousel({ posts }: {posts : PostMeta[] }) {
         <div className="relative" role='region' aria-roledescription="carousel" aria-label="Featured posts">
             <ul 
                 ref={list}
-                className="flex snap-x snap-mandatory items-center overflow-x-auto overscroll-x-contain px-[calc(50%-min(41vw,220px))] py-10 scrollbar-none [&::-webkit-scrollbar]:hidden"
+                className="flex snap-x snap-mandatory items-center overflow-x-auto gap-3 overscroll-x-contain px-[calc(50%-min(45vw,250px))] translate-y-15 py-10 scrollbar-none [&::-webkit-scrollbar]:hidden"
             >
                 {posts.map((p,i) => (
                     <li 
                         key={p.slug}
                         data-active={ i === active }
-                        className="group w-[min(82vw,440px)] shrink-0 snap-center transition duration-500 ease-out data-[active=false]:scale-0.82 data-[active=false]:opacity-70  data-[active=false]:grayscale"
+                        className="group w-[min(85vw,500px)] shrink-0 snap-center transition duration-500 ease-out data-[active=true]:-translate-y-5 data-[active=false]:scale-95 data-[active=false]:grayscale"
                     >
                         <Link
                             href={`/blog/${p.slug}`}
@@ -74,7 +74,7 @@ export default function FeatureCarousel({ posts }: {posts : PostMeta[] }) {
                                     go(i);
                                 }
                             }}
-                            className="relative block aspect-5/4 overflow-hidden bg-summit text-paper shadow-[0_2px_3px_rgba(0,0,0,0.25),0_24px_36px_-18px_rgba(0,0,0,0.55)]"
+                            className="relative block aspect-4/3 overflow-hidden bg-summit text-paper shadow-[0_2px_3px_rgba(0,0,0,0.25),0_24px_36px_-18px_rgba(0,0,0,0.55)]"
                         >
                             {p.cover && (
                                 <Image 
@@ -91,8 +91,8 @@ export default function FeatureCarousel({ posts }: {posts : PostMeta[] }) {
                             <div className="absolute inset-0 flex flex-col  justify-between p-6">
                                 <p className="font-typed text-small uppercase tracking-[0.18em]">{p.tags[0] ?? 'Note'} </p>
                                 <div>
-                                    <h3 className="font-serif text-h3 leading-tight">{p.title}</h3>
-                                    <p className="mt-2 hidden max-w-[34ch] text-small text-paper/80 opacity-0 transition-opacity duration-500 group-data-[active=true]:opacity-100 sm:block">
+                                    <h3 className="font-serif text-2xl leading-tight sm:text-3xl">{p.title}</h3>
+                                    <p className="max-h-0 max-w-[34ch] overflow-hidden text-small text-paper/80 opacity-0 transition-all duration-300 group-data-[active=true]:mt-2 group-data-[active=true]:max-h-20 group-data-[active=true]:opacity-100">
                                         {p.description}
                                     </p>
                                     <p className="mt-3 font-typed text-small">
@@ -118,7 +118,7 @@ export default function FeatureCarousel({ posts }: {posts : PostMeta[] }) {
                 aria-label="Previous post"
                 disabled={active === 0}
                 onClick={() => go(active - 1)}
-                className="absolute left-4 top-1/2 hidden h-11 w-11 -translate--y-1/2 place-items-center rounded-full bg-paper text-ink shadow-md transition hover:bg-sun disabled:opacity-30 md:grid"
+                className="absolute left-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-paper text-ink shadow-md transition hover:bg-sun disabled:opacity-30 md:grid"
             >
                 <ArrowLeft size={10} />
             </button>

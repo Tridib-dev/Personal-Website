@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllPosts, getPost } from "@/lib/posts";
 import PostHeader from '@/components/blog/PostHeader';
+import BlogFooter from '@/components/blog/BlogFooter';
 import { mdxComponents } from '@/components/mdx/mdx-components';
 import { Suspense } from "react";
 import Link from "next/link";
@@ -59,7 +60,7 @@ async function PostContent({ params } : Props) {
     if(!post) notFound();
 
     return (
-        <article>
+        <article className="relative z-10">
             <nav aria-label="Blog Navigation" className="grid-editorial pt-6">
                 <Link 
                     href={"/blog"}
@@ -80,8 +81,11 @@ async function PostContent({ params } : Props) {
 export default async function PostPage({ params } : Props) {
     
     return (
-        <Suspense fallback={<PostSkeleton />}>
-            <PostContent params={params} />    
-        </Suspense>
+        <>
+            <Suspense fallback={<PostSkeleton />}>
+                <PostContent params={params} />
+            </Suspense>
+            <BlogFooter />
+        </>
     );
 }

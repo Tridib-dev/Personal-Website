@@ -25,6 +25,13 @@ function seeded(seed : number) {
     }
 }
 
+const BAYER = [
+    0, 8, 2, 10,
+    12, 4, 14, 6,
+    3, 11, 1, 9,
+    15, 7, 13, 5,
+].map((v) => (v + 0.5) / 16);
+
 type Cell = {
     x : number;
     y : number;
@@ -35,8 +42,8 @@ type Cell = {
 
 export default function PixelDissolve ({
     color = '#E22424',
-    cell = 10,
-    rows=16,
+    cell = 12,
+    rows=26,
     seed = 11,
     className = '',
 } : Props) {
@@ -70,19 +77,39 @@ export default function PixelDissolve ({
                 const rand = seeded(seed);
                 const cols = Math.ceil(width / cell);
 
+
+                const reach = Array.from({ length: cols }, (_, c) =>
+                    Math.min(
+                        1,
+                        Math.max(
+                            0.25,
+                            0.55 +
+                                0.22 * Math.sin(c * 0.23 + seed) +
+                                0.14 * Math.sin(c * 0.071 + seed * 2) +
+                                (rand() - 0.5) * 0.18,
+                        ),
+                    ),
+                );
+
                 cells = [];
 
-                for( let r = 0; r < rows ; r++) {
-                    const rowNorm = (r + 1) / rows;
-                    const density = Math.pow(rowNorm , 1.8);
-                    
-                    for ( let c = 0 ; c > cols ; c++ ) {
-                        if(rand() <  density) {
+                for (let r = 0; r < rows; r++) {
+                    const fromBottom = rows - 1 - r;
+
+                    for (let c = 0; c < cols; c++) {
+                        const t = (fromBottom + 0.5) / (rows * reach[c]);
+                        if (t >= 1) continue;
+
+                        const density = Math.pow(1 - t, 0.85);
+                        const threshold =
+                            BAYER[(r % 4) * 4 + (c % 4)] + (rand() - 0.5) * 0.25;
+
+                        if (fromBottom === 0 || threshold < density) {
                             cells.push({
-                                x : c * cell,
-                                y : c * cell,
-                                k : 0.45 + 0.55 * rowNorm,
-                                a : (1- rowNorm) * 0.6 + rand() * 0.4,
+                                x: c * cell,
+                                y: r * cell,
+                                k: 0.55 + 0.45 * (1 - t),
+                                a: t * 0.6 + rand() * 0.3,
                             });
                         }
                     }
@@ -104,24 +131,30 @@ export default function PixelDissolve ({
             };
 
             build();
+            draw();
 
-            if(prefersReducedMotion()) {
-                state.p = 1;
-                draw();
-            } else {
-                draw();
-                gsap.to(state , {
-                    p : 1,
-                    duration : 1.8,
-                    ease : "power2.out",
-                    onUpdate : draw,
-                    scrollTrigger : {
-                        trigger : box,
-                        start : 'top 92%',
-                        once : true,
-                    },
-                });
-            }
+            let played = false;
+            const io = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting && !played) {
+                    played = true;
+
+                    if (prefersReducedMotion()) {
+                        state.p = 1;
+                        draw();
+                    } else {
+                        gsap.to(state, {
+                            p: 1,
+                            duration: 1.8,
+                            ease: "power2.out",
+                            onUpdate: draw,
+                        });
+                    }
+
+                    io.disconnect();
+                }
+            });
+
+            io.observe(box);
 
             const ro =  new ResizeObserver(() => {
                 if(box.clientWidth === width) return;
@@ -130,7 +163,10 @@ export default function PixelDissolve ({
             });
             ro.observe(box);
 
-            return () => ro.disconnect();
+            return () => {
+                io.disconnect();
+                ro.disconnect();
+            };
         },
         {
             scope : wrap,
