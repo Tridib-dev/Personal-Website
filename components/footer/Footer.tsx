@@ -185,7 +185,7 @@ export default function Footer() {
 
      
             <div className="col-span-full mt-10 flex items-center justify-between pb-5 text-small">
-                <p>© {new Date().getFullYear()} Tridib Dey</p>
+                <p>&copy; 2026 Tridib Dey</p>
             </div>
         </div>
     </footer>

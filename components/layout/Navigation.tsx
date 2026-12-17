@@ -1,6 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+
 
 const LINKS = [
     {id : "home" , label: "[Home]"},
@@ -8,10 +10,13 @@ const LINKS = [
     {id : "work" , label: "[Work]"},
     {id : "skills" , label: "[Skills]"},
     {id : "contact" , label: "[Contact]"},
+    {id : "blog" , label: "[Blog]"},
 ];
 
 export default function Navigation() {
-    const[active , setActive] = useState('home');
+    const pathName = usePathname();
+    const isBlogPage = pathName.startsWith("/blog");
+    const [active , setActive] = useState(isBlogPage ? "blog" : "home");
     const [scrolled , setScrolled] = useState(false);
 
     useEffect(() => {
@@ -48,7 +53,7 @@ export default function Navigation() {
             }
         >
             <div  className="grid-editorial h-16 items-center lg:h-20">
-                <a data-intro-logo-target  href="#home" className="col-span-2 font-serif text-xl lg:col-span-3 ">
+                <a data-intro-logo-target href={isBlogPage ? "/#home" : "#home"} className="col-span-2 font-serif text-xl lg:col-span-3 ">
                     Tridib Dey
                 </a>
 
@@ -59,7 +64,13 @@ export default function Navigation() {
                     {LINKS.map(({ id , label }) => (
                         <a 
                             key={id}
-                            href={`#${id}`}
+                            href={
+                                id === "blog"
+                                    ? "/blog"
+                                    : isBlogPage
+                                        ? `/#${id}`
+                                        : `#${id}`
+                            }
                             aria-current={ active === id ? "true" : undefined }
                             className={`relative py-2 font-medium transition-all duration-200 hover:text-alps ${
                                 active === id ? "text-lg text-alps" : "text-small text-ink"
@@ -72,7 +83,7 @@ export default function Navigation() {
                 </nav>
 
                 <a 
-                    href="#contact"
+                    href={isBlogPage ? "/#contact" : "#contact"}
                     className="col-span-2 col-start-3 justify-self-end rounded-full bg-alps px-5 py-2 
                         text-small font-medium text-paper transition-colors duration-300 
                         hover:bg-sun hover:text-ink md:col-start-7 lg:col-span-3 lg:col-start-10"
