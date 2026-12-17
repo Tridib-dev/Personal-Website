@@ -1,0 +1,106 @@
+---
+title: "No BS with music is tolerable "
+description: "A visual field note about building a product."
+date: "2026-12-16"
+tags:
+  - Musical instrument
+  - Telecasster guitar
+  - Pedals
+  - Accoutic guitars
+hero : "split"
+cover: "/blog/blog-4/cover.webp"
+coverAlt: "a painted view of the countryside"
+---
+
+
+## 01 — The beginning
+
+It started with a simple observation: finding interesting events shouldn't be harder than attending them.
+
+I didn't begin with a perfect product plan. I began with a question, a rough idea, and the urge to make something that felt easier to use.
+
+The first version was messy. That was useful. It gave me something real to react to.
+
+> The first version doesn't need to prove that the idea is perfect. It needs to make the idea tangible.
+
+## 02 — From notes to interface
+
+A product starts to become real when its decisions become visible.
+
+<Note place="left" tilt={-1.5} hold="pin" className="lg:mt-16">
+what does someone need to understand first?
+</Note>
+
+<Photo
+  src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1600&q=85"
+  alt="A notebook and a workspace"
+  caption="fig. 02 — the space between an idea and its first version"
+  place="right"
+  tilt={2.5}
+  hold="tape"
+/>
+
+I began thinking about the experience in smaller pieces:
+
+- What does someone need to understand first?
+- What should happen after they register?
+- How can an organizer see what is happening without digging through complicated screens?
+- Which details can wait until later?
+
+These questions shaped the interface more than any single visual reference.
+
+### A small implementation detail
+
+For example, a simple data shape can describe an event before the interface decides how to display it:
+
+```ts
+type Event = {
+  title: string;
+  slug: string;
+  date: string;
+  isFree: boolean;
+  tags: string[];
+};
+```
+
+The important part is not the type itself. It is keeping the underlying information clear so the interface can stay simple.
+
+## 03 — A note to self
+
+> Make complicated things feel effortless.
+
+That sentence became a useful test for design decisions. If a screen needed a paragraph of explanation, perhaps the interaction needed another pass.
+
+## 04 — Show the work
+
+Some parts of a project are easier to understand when they are seen rather than described.
+
+<Photo
+  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=85"
+  alt="A person working at a desk"
+  caption="fig. 03 — the workbench: code, experiments, and many small iterations"
+  place="center"
+  tilt={12}
+  hold="pin"
+/>
+
+This is where a visual essay can break out of the normal reading column. A screenshot, diagram, or sequence of images can take up more space when the story needs it.
+
+For a real project article, this is where I would place:
+
+1. An early sketch or wireframe.
+2. A screenshot of the first working version.
+3. A detail showing an interaction.
+4. A short explanation of what changed and why.
+
+## 05 — What I learned
+
+The most useful lesson was that building a product is not one uninterrupted burst of inspiration. It is a sequence of small decisions, tests, revisions, and compromises.
+
+Some decisions become part of the product. Others teach you what not to do next time.
+
+---
+
+<Note place="center" tilt={1.5} hold="none">
+thanks for reading. more field notes soon.
+</Note>
