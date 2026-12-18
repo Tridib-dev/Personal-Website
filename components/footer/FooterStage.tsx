@@ -109,18 +109,6 @@ export default function FooterStage({ children }: { children: React.ReactNode })
           scrollTrigger: { trigger: el, start: 'top 70%', once: true },
         });
 
-        /* ---------- birds drift at their own speeds ---------- */
-        gsap.utils.toArray<HTMLElement>('[data-bird]', el).forEach((b) => {
-          gsap.fromTo(
-            b,
-            { y: 0 },
-            {
-              y: -Number(b.dataset.speed),
-              ease: 'none',
-              scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom bottom', scrub: true },
-            },
-          );
-        });
       }
 
       return () => {
