@@ -101,7 +101,7 @@ export default function Footer() {
 
                     <div className="grid-editorial mt-8 items-end gap-y-8">
                         <div className="col-span-full lg:col-span-6">
-                            <h2 data-rise className="font-serif text-h3">Stay in touch</h2>
+                            <h2 data-rise className="font-pixel-square text-h3">Stay in touch</h2>
                             <p data-rise className="mt-1 font-serif italic text-paper/80">
                                 Projects , quesstions or just hello
                             </p>
