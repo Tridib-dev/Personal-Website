@@ -369,6 +369,11 @@ html:has(.home-page) {
   overflow: visible;
 }
 
+.art-fill :is(path , rect ,  circle,  ellipse , polygon , polyline) {
+  fill : currentColor !important;
+  stroke: none !important;
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
