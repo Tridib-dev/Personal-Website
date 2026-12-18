@@ -17,8 +17,8 @@ type Player = {
 
 
 const CAT = {
-    side : 22,
-    lift : 84,
+    side : 32,
+    lift : 48,
 };
 
 export default function CatOnTable({
@@ -72,9 +72,10 @@ export default function CatOnTable({
                     <Lottie
                         src="/illustrations/cat.lottie"
                         loop
-                        autoplay={!still.current}
+                        autoplay={false}
                         dotLottieRefCallback={(p) => {
                             player.current = p;
+                            if (!still.current) p?.play();
                         }}
                         style={{
                             width : '100%',
