@@ -25,18 +25,18 @@ export default function FooterStage({ children }: { children: React.ReactNode })
         const shapes = Array.from(swirl.querySelectorAll<SVGGeometryElement>(SHAPES));
         const unit = (swirl.viewBox.baseVal.width || 1000) * 0.004;
         const lineMode = shapes.length > 0 && shapes.every((s) => getComputedStyle(s).fill === 'none');
-        // console.log('swirl mode:', lineMode ? 'line' : 'outline'); // uncomment to check
+        
 
-        const scrub = { trigger: wordmark, start: 'top 80%', end: 'bottom bottom', scrub: 0.8 };
+        const scrub = { trigger: wordmark, start: 'top 60%', end: 'bottom bottom', scrub: 1.2 };
 
         if (lineMode) {
-          // a wider red copy underneath keeps the line visible where it crosses the white letters
-          const halos = shapes.map((s) => {
-            const h = s.cloneNode(true) as SVGGeometryElement;
-            h.setAttribute('data-halo', '');
-            s.before(h);
-            return h;
-          });
+         
+            const halos = shapes.map((s) => {
+                const h = s.cloneNode(true) as SVGGeometryElement;
+                h.setAttribute('data-halo', '');
+                s.before(h);
+                return h;
+            });
 
           halos.forEach((h) => {
             h.style.stroke = RED;

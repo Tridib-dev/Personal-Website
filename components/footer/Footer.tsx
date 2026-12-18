@@ -7,9 +7,9 @@ import FooterStage from "./FooterStage";
 
 
 const SWIRL = {
-    left : -6,
+    left : -25,
     top : 40,
-    width : 112,
+    width : 135,
 };
 
 export default function Footer() {
@@ -22,7 +22,7 @@ export default function Footer() {
         <footer 
             className="stage-red relative"
         >
-            <PixelDissolve cell={7} rows={28} className="absolute inset-x-0 bottom-full z-0 w-full" />
+            <PixelDissolve cell={6} rows={44} className="absolute inset-x-0 bottom-full z-0 w-full" />
 
             <FooterStage>
                 <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden ">
@@ -35,10 +35,10 @@ export default function Footer() {
                     </p>
                 </div>
 
-                <div className="relative z-10 pb-4 pt-12">
+                <div className="relative z-10 pb-12 pt-12">
                     <div className="grid-editorial">
                         <div className="col-span-full flex justify-center">
-                            <div data-wordmark className="relative w-[min(82vw,820px)]">
+                            <div data-wordmark className="relative w-[min(72vw,700px)]">
                                 <svg
                                     data-wordmark-art
                                     aria-hidden
@@ -69,7 +69,7 @@ export default function Footer() {
                         </div>
                     </div>
 
-                    <div className="grid-editorial mt-4 items-end gap-y-8">
+                    <div className="grid-editorial mt-8 items-end gap-y-8">
                         <div className="col-span-full lg:col-span-6">
                             <h2 data-rise className="font-serif text-h3">Stay in touch</h2>
                             <p data-rise className="mt-1 font-serif italic text-paper/80">
@@ -92,7 +92,7 @@ export default function Footer() {
                             </ul>
                         </div>
 
-                        <div className="col-span-full lg:col-span-3 lg:col-start-9">
+                        <div className="col-span-full lg:col-span-3 lg:col-start-10">
                             <CatOnTable className="mx-auto w-[min(48vw,190px)]" >
                                 <svg 
                                     aria-hidden

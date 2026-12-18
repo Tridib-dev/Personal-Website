@@ -13,12 +13,17 @@ const Lottie = dynamic(
 type Player = {
     play : () => void;
     pause : () => void;
+    isLoaded : boolean;
+    setSpeed : (speed : number) => void;
+    addEventListener : (type : 'load', listener : () => void) => void;
 };
 
 
 const CAT = {
-    side : 32,
-    lift : 48,
+    side : 0,
+    lift : 59,
+    size : 1.00,
+    speed : 0.45,
 };
 
 export default function CatOnTable({
@@ -63,9 +68,9 @@ export default function CatOnTable({
                 className="absolute aspect-square"
                 style={{
                     left : `${CAT.side}%`,
-                    right : `${CAT.side}%`,
+                    width : `${CAT.size * 100}%`,
                     bottom : `${CAT.lift}%`,
-                    filter : 'brightness(0) invert(1)',
+                    transform : 'translateX(-50%) brightness(0) invert(1)',
                 }}
             >
                 {near && (
@@ -75,7 +80,14 @@ export default function CatOnTable({
                         autoplay={false}
                         dotLottieRefCallback={(p) => {
                             player.current = p;
-                            if (!still.current) p?.play();
+                            if (p && !still.current) {
+                                p.setSpeed(CAT.speed);
+                                const playWhenReady = () => {
+                                    if (box.current && box.current.getBoundingClientRect().top < window.innerHeight + 200) p.play();
+                                };
+                                if (p.isLoaded) playWhenReady();
+                                else p.addEventListener('load', playWhenReady);
+                            }
                         }}
                         style={{
                             width : '100%',
