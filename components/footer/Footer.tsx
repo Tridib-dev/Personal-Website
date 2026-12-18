@@ -38,11 +38,8 @@ export default function Footer() {
                 <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden ">
                     <span className="absolute inset-x-0 top-[44%] h-px bg-paper/25" />
                     <span className="absolute inset-x-0 bottom-[22%] h-px bg-paper/25" />
-                    <span className="absolute -left-40 top-10 h-130 w-130 rounded-full border border-dashed border-paper/30" />
+                    <span className="absolute -left-40 top-10 h-130 w-130 rounded-full border border-dashed border-paper/30 " />
                     <span className="absolute -right-48 bottom-0 h-115 w-115 rounded-full border border-dashed border-paper/30" />
-                    <p className="absolute -rotate-90 left-[8%] top-[30%] font-mono text-[11px] uppercase tracking-[0.18em] text-paper/70">
-                        Tridib_Dey
-                    </p>
                 </div>
 
                 <div
@@ -68,7 +65,7 @@ export default function Footer() {
                 </div>
 
 
-                <div className="relative z-10 pb-12 pt-12">
+                <div className="relative z-10 pb-25 pt-12">
                     <div className="grid-editorial">
                         <div className="col-span-full flex justify-center">
                             <div data-wordmark className="relative w-[min(72vw,700px)]">
