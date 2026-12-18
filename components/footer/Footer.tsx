@@ -54,7 +54,7 @@ export default function Footer() {
 
     return (
         <footer ref={root} className="stage-red relative ">
-            <PixelDissolve cell={7} rows={44} className="absolute inset-x-0 bottom-full z-0 w-full" />
+            <PixelDissolve cell={7} rows={54} className="absolute inset-x-0 bottom-full z-0 w-full" />
 
             <div className="relative z-10 pt-12">
                 <div className="grid-editorial items-start gap-y-10">
