@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useRef ,  useState } from "react";
 import SignatureAnimation from "../loading/SignatureAnimation";
 import PixelDissolve from "../PixelDissolve";
-import { SOCIALS } from "../contact/ContactSection";
+import { SOCIALS } from "@/lib/socials";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
 
