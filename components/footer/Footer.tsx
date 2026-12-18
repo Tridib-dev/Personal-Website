@@ -4,6 +4,7 @@ import { SOCIALS } from "@/lib/socials";
 import CatOnTable from "./CatOnTable";
 import { readSvg } from "@/lib/readSVG";
 import FooterStage from "./FooterStage";
+import Placeholder from "../ui/PlaceHolder";
 
 
 const SWIRL = {
@@ -11,6 +12,15 @@ const SWIRL = {
     top : 40,
     width : 135,
 };
+
+
+const BIRDS = [
+    { id: "dove-1", x: 9, y: 28, width: 6 },
+    { id: "dove-2", x: 17, y: 18, width: 3 },
+    { id: "dove-3", x: 25, y: 25, width: 3.8 },
+    { id: "dove-4", x: 36, y: 26, width: 4.2 },
+    { id: "dove-5", x: 49, y: 10, width: 5.0 },
+];
 
 export default function Footer() {
     const word = readSvg('text-tridib.svg');
@@ -30,10 +40,33 @@ export default function Footer() {
                     <span className="absolute inset-x-0 bottom-[22%] h-px bg-paper/25" />
                     <span className="absolute -left-40 top-10 h-130 w-130 rounded-full border border-dashed border-paper/30" />
                     <span className="absolute -right-48 bottom-0 h-115 w-115 rounded-full border border-dashed border-paper/30" />
-                    <p className="absolute left-[8%] top-[30%] font-mono text-[11px] uppercase tracking-[0.18em] text-paper/70">
+                    <p className="absolute -rotate-90 left-[8%] top-[30%] font-mono text-[11px] uppercase tracking-[0.18em] text-paper/70">
                         Tridib_Dey
                     </p>
                 </div>
+
+                <div
+                    aria-hidden='true'
+                    className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+                >
+                    {BIRDS.map((b) => (
+                        <div
+                            key={b.id}
+                            className="absolute -translate-x-1/2 -translate-y-1/2"
+                            style={{
+                                left : `${b.x}%`,
+                                top : `${b.y}%`,
+                                width : `${b.width}%`,
+                            }}
+                        >
+                            <Placeholder 
+                                label="dove"
+                                className="aspect-5/4 border-paper/35! bg-paper/55! p-1! text-[8px]! text-black/50!"
+                            />
+                        </div>
+                    ))}
+                </div>
+
 
                 <div className="relative z-10 pb-12 pt-12">
                     <div className="grid-editorial">
