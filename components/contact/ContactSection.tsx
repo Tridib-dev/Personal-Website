@@ -91,7 +91,7 @@ export default function ContactSection() {
 
 
     return (
-        <section ref={root} id="contact" className="relative overflow-hidden bg-summit py-section text-tundra lg:py-16 xl:py-20">
+        <section ref={root} id="contact" className="relative overflow-hidden bg-[linear-gradient(90deg,#29352e_0%,#37312f_58%,#49372f_100%)] py-section text-tundra lg:py-16 xl:py-20">
             
             <div aria-hidden data-wall-bg className="absolute inset-0">
                 <Image 
@@ -100,6 +100,7 @@ export default function ContactSection() {
                     width={1900}
                     height={820}
                     sizes="100vw"
+                    loading="eager"
                     className="absolute inset-x-0 top-0 h-auto w-full max-w-none"
                 />
             </div>
