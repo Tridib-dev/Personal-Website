@@ -1,210 +1,358 @@
-"use client";
+'use client';
 
-
-import type { IconType } from "react-icons";
+import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
+import type { IconType } from 'react-icons';
 import {
-  SiReact, SiNextdotjs, SiTypescript, SiTailwindcss,
-  SiPostgresql, SiPython, SiNumpy,
-  SiGit, SiLinux, SiFigma,SiNodedotjs, SiMongodb,
-  SiFastapi,SiLangchain ,SiLanggraph,SiGsap,
-  SiPandas,
-  SiDocker,
+  SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiGsap,
+  SiPostgresql, SiMongodb, SiFastapi, SiNodedotjs,
+  SiPython, SiNumpy, SiPandas, SiLangchain, SiLanggraph,
+  SiGit, SiLinux, SiFigma, SiDocker,
 } from 'react-icons/si';
-import Placeholder from "../ui/PlaceHolder";
-import { useRef } from "react";
-import { gsap , useGSAP } from "@/lib/gsap";
-import { prefersReducedMotion } from "@/lib/motion";
-import { VscVscode } from "react-icons/vsc";
+import { VscVscode } from 'react-icons/vsc';
+import { gsap, useGSAP } from '@/lib/gsap';
 
+type Skill = { name: string; Icon: IconType; color: string };
 
-
-type Skill = {
-    name : string,
-    Icon?: IconType,
+type Group = {
+  id: string;
+  title: string;
+  x: number; // resting centre, % of the stage width
+  y: number; // resting centre, % of the stage height
+  w: string; // window width on desktop
+  cols: number; // icon columns
+  tilt: number; // resting tilt, degrees
+  sx: number; // stack offset x (px)
+  sy: number; // stack offset y (px)
+  sr: number; // starting rotation (deg)
+  skills: Skill[];
 };
 
-const COLLECTIONS : {
-    id : string;
-    title : string;
-    skills : Skill[];
-    place : string;
-}[] = [
-    {
-    id: '01',
-    title: 'Frontend',
-    skills: [
-      { name: 'React', Icon: SiReact },
-      { name: 'Next.js', Icon: SiNextdotjs },
-      { name: 'TypeScript', Icon: SiTypescript },
-      { name: 'Tailwind', Icon: SiTailwindcss },
-      { name: 'GSAP', Icon: SiGsap },
-    ],
-    place: 'lg:col-start-6 lg:col-span-5 lg:row-start-1',
-  },
-  {
-    id: '02',
-    title: 'Backend & data',
-    skills: [
-      { name: 'PostgreSQL', Icon: SiPostgresql },
-      { name: 'MongoDB' , Icon : SiMongodb },
-      { name: 'FastAPI' , Icon : SiFastapi },
-      { name : "Node.js" , Icon : SiNodedotjs}
-    ],
-    place: 'lg:col-start-8 lg:col-span-5 lg:row-start-2',
-  },
-  {
-    id: '03',
-    title: 'AI / ML',
-    skills: [
-      { name: 'Python', Icon: SiPython },
-      { name: 'NumPy', Icon: SiNumpy },
-      { name: 'pandas', Icon: SiPandas },
-      { name: 'langchain', Icon: SiLangchain },
-      { name: 'langgraph', Icon: SiLanggraph },
+const START_SCALE = 0.45; // how small the stack starts. Lower = tighter, but softer mid-growth.
 
+const GROUPS: Group[] = [
+  {
+    id: '01', title: 'Frontend',
+    x: 17, y: 30, w: 'clamp(280px,27vw,420px)', cols: 3, tilt: -2, sx: -14, sy: -10, sr: -7,
+    skills: [
+      { name: 'React', Icon: SiReact, color: '#61DAFB' },
+      { name: 'Next.js', Icon: SiNextdotjs, color: '#000000' },
+      { name: 'TypeScript', Icon: SiTypescript, color: '#3178C6' },
+      { name: 'Tailwind', Icon: SiTailwindcss, color: '#06B6D4' },
+      { name: 'GSAP', Icon: SiGsap, color: '#88CE02' },
     ],
-    place: 'lg:col-start-3 lg:col-span-5 lg:row-start-3',
   },
   {
-    id: '04',
-    title: 'Tools',
+    id: '02', title: 'Backend & data',
+    x: 83, y: 30, w: 'clamp(230px,21vw,330px)', cols: 2, tilt: 2, sx: 14, sy: -6, sr: 6,
     skills: [
-      { name: 'Git', Icon: SiGit },
-      { name: 'Linux', Icon: SiLinux },
-      { name: 'Figma', Icon: SiFigma },
-      { name: 'Docker', Icon: SiDocker },
-      { name :"VS code" , Icon : VscVscode },
+      { name: 'PostgreSQL', Icon: SiPostgresql, color: '#4169E1' },
+      { name: 'MongoDB', Icon: SiMongodb, color: '#47A248' },
+      { name: 'FastAPI', Icon: SiFastapi, color: '#009688' },
+      { name: 'Node.js', Icon: SiNodedotjs, color: '#5FA04E' },
     ],
-    place: 'lg:col-start-8 lg:col-span-5 lg:row-start-4',
-  },           
-] 
+  },
+  {
+    id: '03', title: 'AI / ML',
+    x: 17, y: 72, w: 'clamp(280px,27vw,420px)', cols: 3, tilt: 1.5, sx: -8, sy: 10, sr: 5,
+    skills: [
+      { name: 'Python', Icon: SiPython, color: '#3776AB' },
+      { name: 'NumPy', Icon: SiNumpy, color: '#4D77CF' },
+      { name: 'pandas', Icon: SiPandas, color: '#150458' },
+      { name: 'LangChain', Icon: SiLangchain, color: '#1C3C3C' },
+      { name: 'LangGraph', Icon: SiLanggraph, color: '#1C3C3C' },
+    ],
+  },
+  {
+    id: '04', title: 'Tools',
+    x: 83, y: 72, w: 'clamp(230px,21vw,330px)', cols: 2, tilt: -1.5, sx: 10, sy: 12, sr: -5,
+    skills: [
+      { name: 'Git', Icon: SiGit, color: '#F05032' },
+      { name: 'Linux', Icon: SiLinux, color: '#FCC624' },
+      { name: 'Figma', Icon: SiFigma, color: '#F24E1E' },
+      { name: 'Docker', Icon: SiDocker, color: '#2496ED' },
+    ],
+  },
+];
 
+const TOTAL = GROUPS.reduce((n, g) => n + g.skills.length, 0);
+
+/* ---------- a traffic-light button ---------- */
+function Light({
+  label, color, glyph, onClick,
+}: { label: string; color: string; glyph: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      style={{ backgroundColor: color }}
+      className="relative grid size-3 place-items-center rounded-full ring-1 ring-black/20 before:absolute before:-inset-1.5 before:content-['']"
+    >
+      <span
+        aria-hidden
+        className="text-[9px] font-bold leading-none text-black/55 opacity-0 transition-opacity group-hover/lights:opacity-100 group-focus-within/lights:opacity-100"
+      >
+        {glyph}
+      </span>
+    </button>
+  );
+}
+
+/* ---------- one mac-style window ---------- */
+function Window({
+  g, focused, dimmed, closed, onClose, onZoom,
+}: {
+  g: Group;
+  focused: boolean;
+  dimmed: boolean;
+  closed: boolean;
+  onClose: () => void;
+  onZoom: () => void;
+}) {
+  const [min, setMin] = useState(false);
+  const list = useRef<HTMLUListElement>(null);
+  const spots = useRef<{ el: HTMLElement; cx: number; cy: number }[]>([]);
+  const raf = useRef(0);
+
+  // measure icon centres once when the pointer enters, never per move
+  const measure = () => {
+    spots.current = Array.from(list.current?.children ?? []).map((node) => {
+      const el = node as HTMLElement;
+      const r = el.getBoundingClientRect();
+      return { el, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+    });
+  };
+
+  // dock-style magnification: icons near the cursor grow
+  const onMove = (e: ReactPointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    const { clientX, clientY } = e;
+    cancelAnimationFrame(raf.current);
+    raf.current = requestAnimationFrame(() => {
+      for (const { el, cx, cy } of spots.current) {
+        const t = Math.max(0, 1 - Math.hypot(clientX - cx, clientY - cy) / 110);
+        el.style.setProperty('--s', (1 + 0.5 * t * t).toFixed(3));
+      }
+    });
+  };
+
+  const onLeave = () => {
+    cancelAnimationFrame(raf.current);
+    for (const { el } of spots.current) el.style.setProperty('--s', '1');
+  };
+
+  return (
+    <div
+      data-group
+      data-x={g.x}
+      data-y={g.y}
+      data-sx={g.sx}
+      data-sy={g.sy}
+      data-sr={g.sr}
+      style={{ '--x': `${g.x}%`, '--y': `${g.y}%`, '--w': g.w, '--tilt': `${g.tilt}deg` } as CSSProperties}
+      className={`mt-10 lg:absolute lg:left-[var(--x)] lg:top-[var(--y)] lg:mt-0 lg:size-0 ${
+        focused ? 'lg:z-30' : 'lg:z-10'
+      } ${closed ? 'max-lg:hidden' : ''}`}
+    >
+      {/* GSAP moves the anchor above. This layer centres and tilts the window, and is cached at full size. */}
+      <div className="mx-auto w-full max-w-[22rem] lg:absolute lg:left-0 lg:top-0 lg:w-[var(--w)] lg:max-w-none lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rotate-[var(--tilt)] lg:will-change-transform">
+        <div
+          onPointerEnter={measure}
+          onPointerMove={onMove}
+          onPointerLeave={onLeave}
+          className={`overflow-hidden rounded-[10px] bg-paper shadow-[0_1px_1px_rgba(0,0,0,0.12),0_12px_24px_-14px_rgba(0,0,0,0.55)] ring-1 ring-black/15 transition-[scale,opacity] duration-300 ease-out ${
+            closed
+              ? 'lg:pointer-events-none lg:scale-75 lg:opacity-0'
+              : focused
+                ? 'lg:scale-[1.16]'
+                : dimmed
+                  ? 'lg:opacity-50'
+                  : ''
+          }`}
+        >
+          {/* title bar */}
+          <div className="flex items-center gap-3 border-b border-black/10 bg-linear-to-b from-white to-tundra px-3 py-2">
+            <div className="group/lights flex shrink-0 gap-1.5">
+              <Light label={`Close ${g.title}`} color="#FF5F57" glyph="×" onClick={onClose} />
+              <Light
+                label={min ? `Expand ${g.title}` : `Minimise ${g.title}`}
+                color="#FEBC2E"
+                glyph="−"
+                onClick={() => setMin((m) => !m)}
+              />
+              <Light
+                label={focused ? 'Exit zoom' : `Zoom ${g.title}`}
+                color="#28C840"
+                glyph="+"
+                onClick={onZoom}
+              />
+            </div>
+            <p className="min-w-0 flex-1 truncate text-center font-mono text-[11px] uppercase tracking-[0.14em] text-stone">
+              {g.id} — {g.title}
+            </p>
+            <span aria-hidden className="w-[3.2rem] shrink-0" />
+          </div>
+
+          {/* body */}
+          <div
+            className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+              min ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'
+            }`}
+          >
+            <div className="overflow-hidden" inert={min}>
+              <ul
+                ref={list}
+                role="list"
+                aria-label={g.title}
+                className="grid gap-3 p-3.5"
+                style={{ gridTemplateColumns: `repeat(${g.cols}, minmax(0, 1fr))` }}
+              >
+                {g.skills.map((s) => (
+                  <li
+                    key={s.name}
+                    style={{ '--c': s.color } as CSSProperties}
+                    className="group/tile flex scale-[var(--s,1)] flex-col items-center gap-1.5 transition-[scale] duration-150 ease-out"
+                  >
+                    <span className="grid aspect-square w-full place-items-center rounded-[22%] bg-linear-to-b from-white to-[#ECE8E2] shadow-[0_1px_2px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-black/10 transition-shadow duration-200 group-hover/tile:shadow-[0_10px_18px_-8px_var(--c),inset_0_1px_0_rgba(255,255,255,0.9)]">
+                      <s.Icon aria-hidden color={s.color} className="h-[46%] w-[46%]" />
+                    </span>
+                    <span className="font-mono text-[clamp(9px,0.7vw,11px)] leading-none text-ink/70">
+                      {s.name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- the section ---------- */
 export default function SkillsSection() {
+  const root = useRef<HTMLElement>(null);
+  const [closed, setClosed] = useState<string[]>([]);
+  const [focus, setFocus] = useState<string | null>(null);
 
-    const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!focus) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFocus(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [focus]);
 
-    useGSAP(() => {
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
 
-        if (prefersReducedMotion()) return;
+      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+        const stage = root.current!.querySelector<HTMLElement>('[data-stage]')!;
+        const groups = gsap.utils.toArray<HTMLElement>('[data-group]', stage);
 
-        const bust = root.current!.querySelector<HTMLElement>('[data-bust]')!;
+        // weaker machines skip the scale and spin, which is the expensive part
+        const lite = (navigator.hardwareConcurrency || 8) <= 4;
 
-        gsap.fromTo(
-            bust,
-            { opacity: 0, scale: 0.96 },
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: root.current,
+              start: 'top top',
+              end: 'bottom bottom', // the sticky runway is the "pin"
+              scrub: 0.8,
+              invalidateOnRefresh: true,
+            },
+          })
+          .fromTo(
+            groups,
             {
-                opacity: 1,
-                scale: 1,
-                duration: 1.4,
-                ease: 'power2.out',
-                scrollTrigger: { trigger: root.current, start: 'top 70%', once: true },
-            }    
-        );
+              x: (_i: number, el: HTMLElement) =>
+                ((50 - Number(el.dataset.x)) / 100) * stage.clientWidth + Number(el.dataset.sx),
+              y: (_i: number, el: HTMLElement) =>
+                ((50 - Number(el.dataset.y)) / 100) * stage.clientHeight + Number(el.dataset.sy),
+              scale: lite ? 1 : START_SCALE,
+              rotation: lite ? 0 : (_i: number, el: HTMLElement) => Number(el.dataset.sr),
+            },
+            { x: 0, y: 0, scale: 1, rotation: 0, duration: 1, ease: 'power3.inOut', stagger: 0.1 },
+            0,
+          )
+          .fromTo(groups, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'none', stagger: 0.1 }, 0.08)
+          .to({}, { duration: 0.35 });
+      });
 
-
-        gsap.utils.toArray<HTMLElement>('[data-panel]').forEach((panel) => {
-            const icons = panel.querySelectorAll<HTMLElement>("[data-icon]");
-            const tl = gsap.timeline({
-                scrollTrigger : {
-                    trigger : panel,
-                    start : "top 80%",
-                    toggleActions: 'play none none none',
-                    invalidateOnRefresh : true,
-                },
-            });
-
-            tl.fromTo(
-                panel,
-                { clipPath: 'inset(0 100% 0 0)' },
-                { clipPath: 'inset(0 0% 0 0)', duration: 1, ease: 'power2.out', clearProps: 'clipPath' },
-            ).fromTo(
-                icons,
-                {
-                    x : 0,
-                    y : 20,
-                    opacity : 0,
-                    scale : 0.4,
-                } ,
-                {
-                    x : 0,
-                    y : 0,
-                    opacity : 1,
-                    scale : 1,
-                    duration : 0.7,
-                    ease : "power3.out",
-                    stagger : 0.08,
-                },
-                "-=0.2",
-            )
+      mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+        gsap.utils.toArray<HTMLElement>('[data-group]', root.current).forEach((g) => {
+          gsap.from(g, {
+            y: 32,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: g, start: 'top 85%', once: true },
+          });
         });
+      });
 
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
 
-        gsap.utils.toArray<HTMLElement>('[data-art]').forEach((el) => {
-            gsap.fromTo(
-                el,
-                { y: 24 },
-                {
-                    y: -24,
-                    ease: 'none',
-                    scrollTrigger: { 
-                        trigger: el, 
-                        start: 'top bottom', 
-                        end: 'bottom top', 
-                        scrub: true 
-                    },
-                }
-            );
-        });
+  return (
+    <section id="skills" ref={root} className="relative bg-paper motion-safe:lg:h-[320vh]">
+      <div
+        data-stage
+        className="relative overflow-hidden px-6 py-section lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:justify-center lg:px-0 lg:py-0"
+      >
+        {/* the centre: heading and meta text */}
+        <div className="relative z-20 mx-auto max-w-[34rem] text-center lg:mx-0 lg:max-w-[min(34rem,28vw)]">
+          <p className="label">Toolkit</p>
+          <h2 className="mt-3 font-serif text-h2 text-moss">Skills &amp; capabilities</h2>
+          <p className="mx-auto mt-4 max-w-[36ch] text-body text-ink/80">
+            A toolkit of technologies, frameworks and creative tools I work with.
+          </p>
+          <p className="mt-6 font-mono text-small text-stone">
+            {TOTAL} tools · {GROUPS.length} collections
+          </p>
+        </div>
 
+        {GROUPS.map((g) => (
+          <Window
+            key={g.id}
+            g={g}
+            closed={closed.includes(g.id)}
+            focused={focus === g.id}
+            dimmed={focus !== null && focus !== g.id}
+            onClose={() => {
+              setClosed((c) => [...c, g.id]);
+              setFocus((f) => (f === g.id ? null : f));
+            }}
+            onZoom={() => setFocus((f) => (f === g.id ? null : g.id))}
+          />
+        ))}
 
-    },{scope : root});
-
-    return(
-        <section id="skills" ref={root} className="relative overflow-hidden bg-paper py-section">
-            <div className="grid-editorial lg:gap-y-5 gap-y-8 lg:grid-rows-4">
-                <div className="col-span-full lg:col-span-4 lg:row-start-1 lg:self-start">
-                    <h2 className="font-serif text-h2 text-moss">Skills &amp; capabilities</h2>
-                    <p className="mt-4 max-w-[30ch] text-small text-stone">
-                        A toolkit of technologies, frameworks and creative tools I work with.
-                    </p>
-                </div>
-
-                <div
-                    data-bust
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 m-auto hidden h-[min(80vh,720px)] w-[min(34vw,480px)] lg:block"
+        {/* closed windows wait here */}
+        {closed.length > 0 && (
+          <div className="absolute inset-x-0 bottom-5 z-30 flex flex-wrap justify-center gap-2 px-4">
+            {closed.map((id) => {
+              const g = GROUPS.find((x) => x.id === id)!;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setClosed((c) => c.filter((x) => x !== id))}
+                  className="rounded-full bg-paper px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink ring-1 ring-black/15 transition-colors hover:bg-sun"
                 >
-                    <Placeholder label="Marble busted" className="h-full w-full" />
-                </div>
-
-                {COLLECTIONS.map((c) => (
-                    <div
-                        key={c.id}
-                        data-panel
-                        className={`relative col-span-full border bg-paper/90 p-6 backdrop-blur-sm ${c.place}`}
-                    >
-                        <h3 className="font-serif text-h3">
-                            <span className="mr-3 font-mono text-small text-stone">{c.id}</span>
-                            {c.title}
-                        </h3>
-
-                        <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-6">
-                            {c.skills.map(({ name, Icon }) => (
-                                <li key={name} data-icon className="flex w-16 flex-col items-center gap-2 text-center text-moss transition-[translate] duration-300 hover:-translate-y-1">
-                                    {Icon 
-                                        ? <Icon className="h-8 w-8" aria-hidden /> 
-                                        : <span className="h-8" />}
-                                    <span className="text-small text-ink">{name}</span>
-                                </li>
-                            ))}
-                        </ul>
-
-                        <div data-art className="absolute -right-4 -top-6 hidden w-24 lg:block">
-                            <Placeholder label="painting" className="aspect-4/5 w-full" />
-                        </div>
-                    </div>
-                    ))}
-                </div>
-        </section>
-    );
+                  ↺ {g.title}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+  );
 }
