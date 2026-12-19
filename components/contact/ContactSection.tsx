@@ -53,18 +53,17 @@ export default function ContactSection() {
             gsap.fromTo(
                 '[data-bust]',
                 {
-                    y : 50,
-                    opacity : 0,
-                },
-                {
+                    x : -150,
+                    y : 260,
+                },{
+                    x : 0,
                     y : 0,
-                    opacity : 1,
-                    duration : 1.3,
-                    ease : 'power3.out',
-                    scrollTrigger : {
+                    ease : 'none',
+                    scrollTrigger: {
                         trigger : root.current,
-                        start : 'top 65%',
-                        once : true,
+                        start : 'top bottom',
+                        end : 'center 35%',
+                        scrub : 1,
                     },
                 },
             );
@@ -72,16 +71,16 @@ export default function ContactSection() {
             gsap.fromTo(
                 '[data-column]',
                 {
-                    opacity : 0,
+                    y : 340,
                 },
                 {
-                    opacity : 1,
-                    duration : 1.4,
-                    ease : 'power2.out',
+                    y : 0,
+                    ease : 'none',
                     scrollTrigger : {
                         trigger : root.current,
-                        start : 'top 65%',
-                        once : true,
+                        start : 'top bottom',
+                        end : 'center 35%',
+                        scrub : 1,
                     },
                 },
             );
