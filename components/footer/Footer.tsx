@@ -56,10 +56,12 @@ export default function Footer() {
                                 width : `${b.width}%`,
                             }}
                         >
-                            <Placeholder 
-                                label="dove"
-                                className="aspect-5/4 border-paper/35! bg-paper/55! p-1! text-[8px]! text-black/50!"
-                            />
+                            <div data-bird-parallax className="will-change-transform">
+                                <Placeholder 
+                                    label="dove"
+                                    className="aspect-5/4 border-paper/35! bg-paper/55! p-1! text-[8px]! text-black/50!"
+                                />
+                            </div>
                         </div>
                     ))}
                 </div>

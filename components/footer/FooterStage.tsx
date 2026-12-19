@@ -86,7 +86,6 @@ export default function FooterStage({ children }: { children: React.ReactNode })
       }
 
       if (!still) {
-        /* ---------- wordmark rises into view ---------- */
         gsap.fromTo(
           '[data-wordmark-art]',
           { clipPath: 'inset(100% 0% 0% 0%)' },
@@ -99,7 +98,6 @@ export default function FooterStage({ children }: { children: React.ReactNode })
           },
         );
 
-        /* ---------- text and icons fade up ---------- */
         gsap.from('[data-rise]', {
           y: 24,
           opacity: 0,
@@ -108,6 +106,32 @@ export default function FooterStage({ children }: { children: React.ReactNode })
           stagger: 0.08,
           scrollTrigger: { trigger: el, start: 'top 70%', once: true },
         });
+
+        gsap.utils
+          .toArray<HTMLElement>('[data-bird-parallax]')
+          .forEach((bird , index) => {
+            const xDistance = 180 + index * 36;
+            const yDistance = 70 + index * 16;
+
+            gsap.fromTo(
+              bird,
+              {
+                x : xDistance,
+                y : yDistance,
+              },
+              {
+                x : -xDistance,
+                y : -yDistance,
+                ease : 'none',
+                scrollTrigger : {
+                  trigger : el,
+                  start : 'top bottom',
+                  end : 'bottom top',
+                  scrub : true, 
+                },
+              },
+            );
+          });
 
       }
 
