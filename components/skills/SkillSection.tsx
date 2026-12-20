@@ -338,7 +338,7 @@ export default function SkillsSection() {
         
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_65%_48%_at_50%_45%,rgba(245,242,232,0.82)_0%,rgba(245,242,232,0.55)_48%,transparent_100%)]"
+          className="pointer-events-none absolute inset-x-0 -inset-y-24 z-10 bg-[radial-gradient(ellipse_70%_55%_at_50%_42%,rgba(245,242,232,0.72)_0%,rgba(245,242,232,0.42)_45%,rgba(245,242,232,0.16)_72%,transparent_100%)]"
         />
 
         {/* the centre: heading and meta text */}
