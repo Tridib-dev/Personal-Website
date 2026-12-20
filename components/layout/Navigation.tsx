@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -53,8 +54,22 @@ export default function Navigation() {
             }
         >
             <div  className="grid-editorial h-16 items-center lg:h-20">
-                <a data-intro-logo-target href={isBlogPage ? "/#home" : "#home"} className="col-span-2 font-serif text-xl lg:col-span-3 ">
-                    Tridib Dey
+                <a
+                    data-intro-logo-target
+                    href={isBlogPage ? "/#home" : "#home"}
+                    aria-label="Tridib Dey — home"
+                    className="col-span-2 flex h-full min-w-0 items-center lg:col-span-3"
+                >
+                    <span className="relative block h-14 w-32 overflow-hidden lg:h-[4.5rem] lg:w-40">
+                        <Image
+                            src="/logo.webp"
+                            alt=""
+                            fill
+                            sizes="(min-width: 1024px) 160px, 128px"
+                            priority
+                            className="scale-[2.0] object-contain"
+                        />
+                    </span>
                 </a>
 
                 <nav 
