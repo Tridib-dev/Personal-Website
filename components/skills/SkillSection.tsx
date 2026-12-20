@@ -373,7 +373,7 @@ export default function SkillsSection() {
         className="relative overflow-hidden px-6 py-section lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:justify-center lg:px-0 lg:py-0"
       >
         {/* the centre: heading and meta text */}
-        <div className="relative z-20 mx-auto max-w-[34rem] text-center lg:mx-0 lg:max-w-[min(34rem,28vw)]">
+        <div className="relative z-20 mx-auto max-w-136 text-center lg:mx-0 lg:max-w-[min(34rem,28vw)]">
           <h2 className="mt-3 font-pixel-square text-h2 text-alps whitespace-nowrap">My Skills </h2>
           <p className="mx-auto mt-4 max-w-[36ch] text-body text-ink/80">
             A toolkit of technologies, frameworks and creative tools I work with.
