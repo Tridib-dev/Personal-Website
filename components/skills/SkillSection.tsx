@@ -13,7 +13,7 @@ import { VscVscode } from 'react-icons/vsc';
 import { gsap, useGSAP } from '@/lib/gsap';
 
 type Skill = { name: string; Icon: IconType; color: string };
-
+type StampArt = { pos : string; zoom: number; value : string ; }
 type Group = {
   id: string;
   title: string;
@@ -24,16 +24,19 @@ type Group = {
   tilt: number; 
   sx: number; 
   sy: number;
-  sr: number
+  sr: number;
+  stamp : StampArt;
   skills: Skill[];
 };
 
-const START_SCALE = 0.45; // how small the stack starts. Lower = tighter, but softer mid-growth.
+const START_SCALE = 0.45; // the stack ssstarts with this scale [more simpler]
+
 
 const GROUPS: Group[] = [
   {
     id: '01', title: 'Frontend',
-    x: 17, y: 30, w: 'clamp(280px,27vw,420px)', cols: 3, tilt: -2, sx: -14, sy: -10, sr: -7,
+    x: 17, y: 30, w: 'clamp(300px,25vw,440px)', cols: 5, tilt: -2, sx: -14, sy: -10, sr: -7,
+    stamp: { pos: '95% 72%', zoom: 7, value: '₹2' },
     skills: [
       { name: 'React', Icon: SiReact, color: '#61DAFB' },
       { name: 'Next.js', Icon: SiNextdotjs, color: '#000000' },
@@ -44,7 +47,8 @@ const GROUPS: Group[] = [
   },
   {
     id: '02', title: 'Backend & data',
-    x: 83, y: 30, w: 'clamp(230px,21vw,330px)', cols: 2, tilt: 2, sx: 14, sy: -6, sr: 6,
+    x: 83, y: 30, w: 'clamp(250px,20vw,360px)', cols: 4, tilt: 2, sx: 14, sy: -6, sr: 6,
+    stamp: { pos: '72% 45%', zoom: 5, value: '₹5' },
     skills: [
       { name: 'PostgreSQL', Icon: SiPostgresql, color: '#4169E1' },
       { name: 'MongoDB', Icon: SiMongodb, color: '#47A248' },
@@ -54,7 +58,8 @@ const GROUPS: Group[] = [
   },
   {
     id: '03', title: 'AI / ML',
-    x: 17, y: 72, w: 'clamp(280px,27vw,420px)', cols: 3, tilt: 1.5, sx: -8, sy: 10, sr: 5,
+    x: 17, y: 72, w: 'clamp(300px,25vw,440px)', cols: 5, tilt: 1.5, sx: -8, sy: 10, sr: 5,
+    stamp: { pos: '12% 82%', zoom: 7, value: '₹10' },
     skills: [
       { name: 'Python', Icon: SiPython, color: '#3776AB' },
       { name: 'NumPy', Icon: SiNumpy, color: '#4D77CF' },
@@ -65,7 +70,8 @@ const GROUPS: Group[] = [
   },
   {
     id: '04', title: 'Tools',
-    x: 83, y: 72, w: 'clamp(230px,21vw,330px)', cols: 3, tilt: -1.5, sx: 10, sy: 12, sr: -5,
+    x: 83, y: 72, w: 'clamp(300px,25vw,440px)', cols: 5, tilt: -1.5, sx: 10, sy: 12, sr: -5,
+    stamp: { pos: '52% 78%', zoom: 8, value: '₹15' },
     skills: [
       { name: 'Git', Icon: SiGit, color: '#F05032' },
       { name: 'Linux', Icon: SiLinux, color: '#242424' },
@@ -77,6 +83,31 @@ const GROUPS: Group[] = [
 ];
 
 const TOTAL = GROUPS.reduce((n, g) => n + g.skills.length, 0);
+
+/* ---------- the stampo in thee middle windows top ryt corneer ---------- */
+function Stamp({ art } : {art: StampArt}) {
+  return (
+    <div 
+      aria-hidden
+      className='absolute -right-3 -top-5 z-20 rotate-[5deg] drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)] '
+    >
+      <div className='stamp-edge h-20 w-16' >
+        <div 
+          className='relative h-full w-full'
+          style={{
+            backgroundImage : `url("skills/bg.webp")`,
+            backgroundSize :`${art.zoom * 100}% auto`,
+            backgroundPosition : art.pos,
+          }}
+        >
+          <span className='absolute inset-x-0 bottom-0.5 text-center font-serif text-[9px] font-semibold italic text-[#fbf3dc] [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] ' >
+            {art.value}
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 /* ---------- a traffic-light button ---------- */
 function Light({
@@ -101,48 +132,7 @@ function Light({
 }
 
 /* ---------- one mac-style window ---------- */
-function Window({
-  g, focused, dimmed, closed, onClose, onZoom,
-}: {
-  g: Group;
-  focused: boolean;
-  dimmed: boolean;
-  closed: boolean;
-  onClose: () => void;
-  onZoom: () => void;
-}) {
-  const [min, setMin] = useState(false);
-  const list = useRef<HTMLUListElement>(null);
-  const spots = useRef<{ el: HTMLElement; cx: number; cy: number }[]>([]);
-  const raf = useRef(0);
-
-  // measure icon centres once when the pointer enters, never per move
-  const measure = () => {
-    spots.current = Array.from(list.current?.children ?? []).map((node) => {
-      const el = node as HTMLElement;
-      const r = el.getBoundingClientRect();
-      return { el, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
-    });
-  };
-
-  // dock-style magnification: icons near the cursor grow
-  const onMove = (e: ReactPointerEvent) => {
-    if (e.pointerType !== 'mouse') return;
-    const { clientX, clientY } = e;
-    cancelAnimationFrame(raf.current);
-    raf.current = requestAnimationFrame(() => {
-      for (const { el, cx, cy } of spots.current) {
-        const t = Math.max(0, 1 - Math.hypot(clientX - cx, clientY - cy) / 110);
-        el.style.setProperty('--s', (1 + 0.5 * t * t).toFixed(3));
-      }
-    });
-  };
-
-  const onLeave = () => {
-    cancelAnimationFrame(raf.current);
-    for (const { el } of spots.current) el.style.setProperty('--s', '1');
-  };
-
+function Window({ g }: { g: Group }) {
   return (
     <div
       data-group
@@ -152,100 +142,66 @@ function Window({
       data-sy={g.sy}
       data-sr={g.sr}
       style={{ '--x': `${g.x}%`, '--y': `${g.y}%`, '--w': g.w, '--tilt': `${g.tilt}deg` } as CSSProperties}
-      className={`mt-10 lg:absolute lg:left-[var(--x)] lg:top-[var(--y)] lg:mt-0 lg:size-0 ${
-        focused ? 'lg:z-30' : 'lg:z-10'
-      } ${closed ? 'max-lg:hidden' : ''}`}
+      className="mt-14 lg:absolute lg:left-[var(--x)] lg:top-[var(--y)] lg:z-10 lg:mt-0 lg:size-0"
     >
-      {/* GSAP moves the anchor above. This layer centres and tilts the window, and is cached at full size. */}
-      <div className="mx-auto w-full max-w-[22rem] lg:absolute lg:left-0 lg:top-0 lg:w-[var(--w)] lg:max-w-none lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rotate-[var(--tilt)] lg:will-change-transform">
-        <div
-          onPointerEnter={measure}
-          onPointerMove={onMove}
-          onPointerLeave={onLeave}
-          className={`overflow-hidden rounded-[10px] bg-paper shadow-[0_1px_1px_rgba(0,0,0,0.12),0_12px_24px_-14px_rgba(0,0,0,0.55)] ring-1 ring-black/15 transition-[scale,opacity] duration-300 ease-out ${
-            closed
-              ? 'lg:pointer-events-none lg:scale-75 lg:opacity-0'
-              : focused
-                ? 'lg:scale-[1.16]'
-                : dimmed
-                  ? 'lg:opacity-50'
-                  : ''
-          }`}
-        >
-          {/* title bar */}
-          <div className="flex items-center gap-3 border-b border-black/10 bg-linear-to-b from-white to-tundra px-3 py-2">
-            <div className="group/lights flex shrink-0 gap-1.5">
-              <Light label={`Close ${g.title}`} color="#FF5F57" glyph="×" onClick={onClose} />
-              <Light
-                label={min ? `Expand ${g.title}` : `Minimise ${g.title}`}
-                color="#FEBC2E"
-                glyph="−"
-                onClick={() => setMin((m) => !m)}
-              />
-              <Light
-                label={focused ? 'Exit zoom' : `Zoom ${g.title}`}
-                color="#28C840"
-                glyph="+"
-                onClick={onZoom}
-              />
-            </div>
-            <p className="min-w-0 flex-1 truncate text-center font-mono text-[11px] uppercase tracking-[0.14em] text-stone">
-              {g.id} — {g.title}
-            </p>
-            <span aria-hidden className="w-[3.2rem] shrink-0" />
+    
+      <div className="mx-auto w-full max-w-[26rem] lg:absolute lg:left-0 lg:top-0 lg:w-[var(--w)] lg:max-w-none lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rotate-[var(--tilt)] lg:will-change-transform">
+        <article aria-labelledby={`skills-${g.id}`} className="relative">
+          <div className="overflow-hidden rounded-[5px] shadow-[0_2px_3px_rgba(0,0,0,0.3),0_22px_30px_-16px_rgba(0,0,0,0.6)]">
+            {/*  title bar */}
+            <header className="wood-bar flex items-center gap-3 px-3.5 py-2.5">
+              <div aria-hidden className="flex shrink-0 gap-1.5">
+                {['#FF5F57', '#FEBC2E', '#28C840'].map((c) => (
+                  <span
+                    key={c}
+                    className="size-3 rounded-full ring-1 ring-black/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5)]"
+                    style={{ backgroundColor: c }}
+                  />
+                ))}
+              </div>
+              <h3
+                id={`skills-${g.id}`}
+                className="min-w-0 flex-1 truncate text-center font-serif text-[13px] italic tracking-wide text-[#f3e6c8] [text-shadow:0_1px_0_rgba(0,0,0,0.55)]"
+              >
+                {g.id} — {g.title}
+              </h3>
+              <span aria-hidden className="w-[3.2rem] shrink-0" />
+            </header>
+
+            {/*  parchment body...  */}
+            <ul
+              role="list"
+              className="parchment grid gap-x-1 gap-y-5 px-4 pb-5 pt-5"
+              style={{ gridTemplateColumns: `repeat(${g.cols}, minmax(0, 1fr))` }}
+            >
+              {g.skills.map((s) => (
+                <li
+                  key={s.name}
+                  className="flex flex-col items-center gap-2 transition-[translate] duration-200 hover:-translate-y-0.5"
+                >
+                  <s.Icon aria-hidden color={s.color} className="size-[clamp(28px,2.4vw,42px)]" />
+                  <span className="whitespace-nowrap font-serif text-[clamp(9.5px,0.72vw,13px)] italic text-[#4a3520]">
+                    {s.name}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* body */}
-          <div
-            className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-              min ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'
-            }`}
-          >
-            <div className="overflow-hidden" inert={min}>
-              <ul
-                ref={list}
-                role="list"
-                aria-label={g.title}
-                className="grid gap-3 p-3.5"
-                style={{ gridTemplateColumns: `repeat(${g.cols}, minmax(0, 1fr))` }}
-              >
-                {g.skills.map((s) => (
-                  <li
-                    key={s.name}
-                    style={{ '--c': s.color } as CSSProperties}
-                    className="group/tile flex scale-[var(--s,1)] flex-col items-center gap-1.5 transition-[scale] duration-150 ease-out"
-                  >
-                    <span className="grid aspect-square w-full place-items-center rounded-[22%] bg-linear-to-b from-white to-[#ECE8E2] shadow-[0_1px_2px_rgba(0,0,0,0.18),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-black/10 transition-shadow duration-200 group-hover/tile:shadow-[0_10px_18px_-8px_var(--c),inset_0_1px_0_rgba(255,255,255,0.9)]">
-                      <s.Icon aria-hidden color={s.color} className="h-[46%] w-[46%]" />
-                    </span>
-                    <span className="font-mono text-[clamp(9px,0.7vw,11px)] leading-none text-ink/70">
-                      {s.name}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
+          {/* wooden ledge... */}
+          <div aria-hidden className="wood-ledge -mx-2 -mt-px h-3.5 rounded-[3px]" />
+
+          <Stamp art={g.stamp} />
+        </article>
       </div>
     </div>
   );
 }
 
+
 /* ---------- the section ---------- */
 export default function SkillsSection() {
   const root = useRef<HTMLElement>(null);
-  const [closed, setClosed] = useState<string[]>([]);
-  const [focus, setFocus] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!focus) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setFocus(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [focus]);
 
   useGSAP(
     () => {
@@ -254,8 +210,8 @@ export default function SkillsSection() {
       mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
         const stage = root.current!.querySelector<HTMLElement>('[data-stage]')!;
         const groups = gsap.utils.toArray<HTMLElement>('[data-group]', stage);
+        const bg = stage.querySelector<HTMLElement>('[data-bg]');
 
-        // weaker machines skip the scale and spin, which is the expensive part
         const lite = (navigator.hardwareConcurrency || 8) <= 4;
         const base = gsap.parseEase('sine.inOut');
         const clamp = gsap.utils.clamp(0 , 1);
