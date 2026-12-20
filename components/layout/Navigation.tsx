@@ -60,7 +60,7 @@ export default function Navigation() {
                     aria-label="Tridib Dey — home"
                     className="col-span-2 flex h-full min-w-0 items-center lg:col-span-3"
                 >
-                    <span className="relative block h-14 w-32 overflow-hidden lg:h-[4.5rem] lg:w-40">
+                    <span className="relative block h-14 w-32 overflow-hidden lg:h-18 lg:w-40">
                         <Image
                             src="/logo.webp"
                             alt=""
