@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence , motion , useReducedMotion } from "framer-motion";
 import Placeholder from "../ui/PlaceHolder";
-
+import type React from "react";
 
 type Project = {
   id: string;
@@ -14,6 +14,7 @@ type Project = {
   problem?: string;
   built?: string;
   tech: string[];
+  image?: string;
   live?: string;
   github?: string;
 };
@@ -95,14 +96,85 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+const PREVIEW_W = 480;
+const PREVIEW_H = 300;
+const CURSOR_OFFSET_X = 24;
+const SCREEN_MARGIN = 16;
+
+
+
 
 export default function WorkSection() {
     const [open , setOpen] = useState<string | null>(null);
-    const reduce = useReducedMotion();
+    const [hovered , setHovered] = useState<string | null>(null);
+    const [shown , setShown] = useState<string | null>(null);
 
+    const reduce = useReducedMotion();
     const t = reduce  
         ? { duration : 0 }
         : { duration : .6 , ease : [0.65 , 0 , 0.35 , 1] as const};
+
+    const active = hovered !== null && hovered !== open;
+
+    const previewRef = useRef<HTMLDivElement>(null);
+    const target = useRef({ x : 0 , y : 0 });
+    const current = useRef({ x : 0 , y : 0 });
+
+    useEffect(() => {
+        if(!active) return;
+
+        const el = previewRef.current;
+        if(!el) return;
+
+        const ease = reduce ? 1 : 0.15;
+        let raf = 0;
+
+        const tick = () => {
+            current.current.x += (target.current.x - current.current.x) * ease;
+            current.current.y += (target.current.y - current.current.y) * ease;
+
+            let x = current.current.x + CURSOR_OFFSET_X;
+            if( (x + PREVIEW_W) > (window.innerWidth - SCREEN_MARGIN) ) {
+                x = current.current.x - CURSOR_OFFSET_X - PREVIEW_W;
+            }
+
+            const y = Math.min(
+                Math.max(current.current.y - PREVIEW_H / 2, SCREEN_MARGIN),
+                window.innerHeight - PREVIEW_H - SCREEN_MARGIN
+            );
+
+            el.style.transform = `translate3d(${x}px, ${y}px, 0)` ;
+
+            raf = requestAnimationFrame(tick);
+        };
+
+        raf = requestAnimationFrame(tick);
+        return() => cancelAnimationFrame(raf);;
+    },[active , reduce]);
+
+    const  handleMove = (e : React.MouseEvent) => {
+        target.current = {
+            x : e.clientX,
+            y : e.clientY,
+        };
+    }
+
+    const handleEnter = ( id : string , e : React.MouseEvent ) => {
+        target.current = {
+            x : e.clientX,
+            y : e.clientY,
+        };
+        if(hovered === null) {
+            current.current = {
+                x : e.clientX,
+                y : e.clientY,
+            };
+        }
+        setShown(id);
+        setHovered(id);
+        
+    };
+    
 
     return (
         <section 
@@ -119,11 +191,70 @@ export default function WorkSection() {
                     </p>
                 </div>
 
-                <ul className="col-span-full lg:col-span-9 lg:col-start-4">
+                <div
+                    ref={previewRef}
+                    aria-hidden="true"
+                    className="pointer-events-none fixed left-0 top-0 z-50 [@media(hover:none)]:hidden"
+                    style={{
+                        width : PREVIEW_W,
+                        height : PREVIEW_H,
+                        willChange : "transform",
+                    }}
+                >
+                    <div 
+                        className="h-full w-full overflow-hidden rounded-xl shadow-2xl"
+                        style={{
+                            opacity : active ? 1 : 0,
+                            transform : `scale(${ active || reduce ? 1 : 0.85 })`,
+                            transformOrigin : reduce    
+                                ? "none"
+                                : "opacity 0.3s cubic-bezier(0.4,0,0.2,1), transform 0.3s cubic-bezier(0.4,0,0.2,1)"
+
+                        }}
+                    >
+                        <div className=" relative h-full w-full bg-tundra">
+                            {PROJECTS.map((p) => {
+                                const on = shown === p.id;
+                                return (
+                                    <div 
+                                        key={p.id}
+                                        className="absolute inset-0"
+                                        style={{
+                                            opacity : on ? 1 : 0,
+                                            transform : `scale(${on || reduce ? 1 : 1.1})`,
+                                            filter : on || reduce ? 'none' : "blur(10px)",
+                                            transition : reduce 
+                                                ? "none"  
+                                                : "opacity 0.5s ease-out, transform 0.5s ease-out , filter 0.5s ease-out",
+                                        }}
+                                    >
+                                        {p.image 
+                                            ? (
+                                                <img src={p.image} alt={p.name} className="h-full w-full object-cover"/>
+                                            ) : (
+                                                <Placeholder label={p.name} className="h-full w-full"/>
+                                            )
+                                        }
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
+
+                <ul 
+                    className="col-span-full lg:col-span-9 lg:col-start-4"
+                    onMouseMove={handleMove}        
+                >
                     {PROJECTS.map((p) => {
                         const isOpen = open === p.id;
                         return (
-                            <li key={p.id} className="border-t last:border-b">
+                            <li 
+                                key={p.id} 
+                                className="border-t last:border-b"
+                                onMouseEnter={(e) => handleEnter(p.id, e)}
+                                onMouseLeave={() => setHovered(null)}
+                            >
                                 <motion.div
                                     animate={{ backgroundColor : isOpen ? "rgba(242,208,121,1)" : "rgba(242,208,121,0)" }}
                                     transition={t}
