@@ -107,7 +107,6 @@ const SCREEN_MARGIN = 16;
 export default function WorkSection() {
     const [open , setOpen] = useState<string | null>(null);
     const [hovered , setHovered] = useState<string | null>(null);
-    const [shown , setShown] = useState<string | null>(null);
 
     const reduce = useReducedMotion();
     const t = reduce  
@@ -164,13 +163,12 @@ export default function WorkSection() {
             x : e.clientX,
             y : e.clientY,
         };
-        if(hovered === null) {
+        if(!active) {
             current.current = {
                 x : e.clientX,
                 y : e.clientY,
             };
         }
-        setShown(id);
         setHovered(id);
         
     };
@@ -201,47 +199,44 @@ export default function WorkSection() {
                         willChange : "transform",
                     }}
                 >
-                    <div 
-                        className="h-full w-full overflow-hidden rounded-xl shadow-2xl"
-                        style={{
-                            opacity : active ? 1 : 0,
-                            transform : `scale(${ active || reduce ? 1 : 0.85 })`,
-                            transformOrigin : reduce    
-                                ? "none"
-                                : "opacity 0.3s cubic-bezier(0.4,0,0.2,1), transform 0.3s cubic-bezier(0.4,0,0.2,1)"
-
-                        }}
-                    >
-                        <div className=" relative h-full w-full bg-tundra">
-                            {PROJECTS.map((p) => {
-                                const on = shown === p.id;
-                                return (
-                                    <div 
-                                        key={p.id}
-                                        className="absolute inset-0"
-                                        style={{
-                                            opacity : on ? 1 : 0,
-                                            transform : `scale(${on || reduce ? 1 : 1.1})`,
-                                            filter : on || reduce ? 'none' : "blur(10px)",
-                                            transition : reduce 
-                                                ? "none"  
-                                                : "opacity 0.5s ease-out, transform 0.5s ease-out , filter 0.5s ease-out",
-                                        }}
-                                    >
-                                        {p.image 
-                                            ? (
-                                                <img src={p.image} alt={p.name} className="h-full w-full object-cover"/>
-                                            ) : (
-                                                <Placeholder label={p.name} className="h-full w-full"/>
-                                            )
-                                        }
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    </div>
+                    {PROJECTS.map((p) => {
+                        const on = hovered === p.id && hovered !== open;
+                        return (
+                            <div 
+                                key={p.id}
+                                className="absolute inset-0 overflow-hidden rounded-xl bg-tundra shadow-2xl"
+                                style={{
+                                    opacity : on ? 1 : 0,
+                                    transform : `scale(${on || reduce ? 1 : 0.8})`,
+                                    transformOrigin : 'center',
+                                    transition : reduce 
+                                        ? "opacity 0.35s cubic-bezier(0.4,0,0.2,1) 0.12s, transform 0.35s cubic-bezier(0.34,1.3,0.64,1) 0.12s"  
+                                        : "opacity 0.2s ease-in, transform 0.2s ease-in ",
+                                    }}
+                            >
+                                <div 
+                                    className="h-full w-full"
+                                    style={{
+                                        transform : `scale(${on || reduce ? 1 : 1.15 })`,
+                                        transition : reduce
+                                            ? "none"
+                                            : "transform 0.8s cubic-bezier(0.16,1,0.3,1)",
+                                    }}
+                                >
+                                    {p.image 
+                                        ? (
+                                            // eslint-disable-next-line @next/next/no-img-element
+                                            <img src={p.image} alt={p.name} className="h-full w-full object-cover"/>
+                                        ) : (
+                                            <Placeholder label={p.name} className="h-full w-full"/>
+                                        )
+                                    }
+                                </div>
+                            </div>
+                        );
+                    })}
                 </div>
-
+                    
                 <ul 
                     className="col-span-full lg:col-span-9 lg:col-start-4"
                     onMouseMove={handleMove}        
