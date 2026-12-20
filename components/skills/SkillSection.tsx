@@ -17,14 +17,14 @@ type Skill = { name: string; Icon: IconType; color: string };
 type Group = {
   id: string;
   title: string;
-  x: number; // resting centre, % of the stage width
-  y: number; // resting centre, % of the stage height
-  w: string; // window width on desktop
-  cols: number; // icon columns
-  tilt: number; // resting tilt, degrees
-  sx: number; // stack offset x (px)
-  sy: number; // stack offset y (px)
-  sr: number; // starting rotation (deg)
+  x: number; 
+  y: number; 
+  w: string; 
+  cols: number; 
+  tilt: number; 
+  sx: number; 
+  sy: number;
+  sr: number
   skills: Skill[];
 };
 
@@ -65,12 +65,13 @@ const GROUPS: Group[] = [
   },
   {
     id: '04', title: 'Tools',
-    x: 83, y: 72, w: 'clamp(230px,21vw,330px)', cols: 2, tilt: -1.5, sx: 10, sy: 12, sr: -5,
+    x: 83, y: 72, w: 'clamp(230px,21vw,330px)', cols: 3, tilt: -1.5, sx: 10, sy: 12, sr: -5,
     skills: [
       { name: 'Git', Icon: SiGit, color: '#F05032' },
-      { name: 'Linux', Icon: SiLinux, color: '#FCC624' },
+      { name: 'Linux', Icon: SiLinux, color: '#242424' },
       { name: 'Figma', Icon: SiFigma, color: '#F24E1E' },
       { name: 'Docker', Icon: SiDocker, color: '#2496ED' },
+      { name: 'VS code', Icon: VscVscode, color: '#1f79c2' },
     ],
   },
 ];
@@ -256,33 +257,97 @@ export default function SkillsSection() {
 
         // weaker machines skip the scale and spin, which is the expensive part
         const lite = (navigator.hardwareConcurrency || 8) <= 4;
+        const base = gsap.parseEase('sine.inOut');
+        const clamp = gsap.utils.clamp(0 , 1);
+        const LEAD = 0.11;
+        const SPAN = 0.62;
+ 
+        const tl = gsap.timeline({
+          defaults : {
+            duration : 1,
+          },
+          scrollTrigger : {
+            trigger : root.current,
+            start : 'top top',
+            end : 'bottom bottom',
+            scrub : 1,
+            invalidateOnRefresh : true,
+            onRefresh: () => {
+              stage.dataset.skillsAnimationReady = 'true';
+            },
+          },
+        });
 
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: root.current,
-              start: 'top top',
-              end: 'bottom bottom', // the sticky runway is the "pin"
-              scrub: 0.8,
-              invalidateOnRefresh: true,
-            },
-          })
-          .fromTo(
-            groups,
+        groups.forEach((el , i) => {
+          const turn = (t : number ) => clamp((t - i* LEAD) / SPAN);
+
+          tl.fromTo(
+            el,
             {
-              x: (_i: number, el: HTMLElement) =>
-                ((50 - Number(el.dataset.x)) / 100) * stage.clientWidth + Number(el.dataset.sx),
-              y: (_i: number, el: HTMLElement) =>
-                ((50 - Number(el.dataset.y)) / 100) * stage.clientHeight + Number(el.dataset.sy),
+              x: () => ((50 - Number(el.dataset.x)) / 100) * stage.clientWidth + Number(el.dataset.sx),
+              y: () => ((50 - Number(el.dataset.y)) / 100) * stage.clientHeight + Number(el.dataset.sy),
               scale: lite ? 1 : START_SCALE,
-              rotation: lite ? 0 : (_i: number, el: HTMLElement) => Number(el.dataset.sr),
+              rotation: lite ? 0 : Number(el.dataset.sr),
             },
-            { x: 0, y: 0, scale: 1, rotation: 0, duration: 1, ease: 'power3.inOut', stagger: 0.1 },
+            {
+              x : 0 ,
+              y : 0,
+              scale: 1,
+              rotation : 0,
+              ease : ( t : number ) => base(turn(t)),
+            },
             0,
-          )
-          .fromTo(groups, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'none', stagger: 0.1 }, 0.08)
-          .to({}, { duration: 0.35 });
-      });
+          ).fromTo(
+            el,
+            { 
+              opacity: 0 
+            },
+            { 
+              opacity: 1, 
+              ease: (t: number) => clamp(turn(t) / 0.35) 
+            },
+            0,
+          );
+        });
+      }); 
+
+      //   gsap
+      //     .timeline({
+      //       scrollTrigger: {
+      //         trigger: root.current,
+      //         start: 'top top',
+      //         end: 'bottom bottom', // the sticky runway is the "pin"
+      //         scrub: 0.8,
+      //         invalidateOnRefresh: true,
+      //         onRefresh : () => {
+      //           stage.dataset.skillsAnimationReady  = 'true';
+      //         }
+      //       },
+      //     })
+      //     .fromTo(
+      //       groups,
+      //       {
+      //         x: (_i: number, el: HTMLElement) =>
+      //           ((50 - Number(el.dataset.x)) / 100) * stage.clientWidth + Number(el.dataset.sx),
+      //         y: (_i: number, el: HTMLElement) =>
+      //           ((50 - Number(el.dataset.y)) / 100) * stage.clientHeight + Number(el.dataset.sy),
+      //         scale: lite ? 1 : START_SCALE,
+      //         rotation: lite ? 0 : (_i: number, el: HTMLElement) => Number(el.dataset.sr),
+      //       },
+      //       { 
+      //         x: 0, 
+      //         y: 0,
+      //         scale: 1, 
+      //         rotation: 0, 
+      //         duration: 1, 
+      //         ease: 'power3.inOut', 
+      //         stagger: 0.1 
+      //       },
+      //       0,
+      //     )
+      //     .fromTo(groups, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'none', stagger: 0.1 }, 0.08)
+      //     .to({}, { duration: 0.35 });
+      // });
 
       mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
         gsap.utils.toArray<HTMLElement>('[data-group]', root.current).forEach((g) => {
@@ -309,14 +374,11 @@ export default function SkillsSection() {
       >
         {/* the centre: heading and meta text */}
         <div className="relative z-20 mx-auto max-w-[34rem] text-center lg:mx-0 lg:max-w-[min(34rem,28vw)]">
-          <p className="label">Toolkit</p>
-          <h2 className="mt-3 font-serif text-h2 text-moss">Skills &amp; capabilities</h2>
+          <h2 className="mt-3 font-pixel-square text-h2 text-alps whitespace-nowrap">My Skills </h2>
           <p className="mx-auto mt-4 max-w-[36ch] text-body text-ink/80">
             A toolkit of technologies, frameworks and creative tools I work with.
           </p>
-          <p className="mt-6 font-mono text-small text-stone">
-            {TOTAL} tools · {GROUPS.length} collections
-          </p>
+
         </div>
 
         {GROUPS.map((g) => (

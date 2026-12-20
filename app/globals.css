@@ -375,6 +375,17 @@ html:has(.home-page) {
 }
 
 
+@media (min-width : 1024px)  and ( prefers-reduced-motion:  no-preference ) {
+    [data-stage]:not([data-skills-animation-ready='true']) [data-group] {
+      visibility: hidden;
+    }
+    
+    [data-stage][data-skills-animation-ready='true'] [data-group] {
+      visibility: visible;
+    }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
