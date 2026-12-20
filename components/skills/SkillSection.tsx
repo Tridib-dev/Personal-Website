@@ -82,7 +82,7 @@ const GROUPS: Group[] = [
   },
 ];
 
-const TOTAL = GROUPS.reduce((n, g) => n + g.skills.length, 0);
+
 
 /* ---------- the stampo in thee middle windows top ryt corneer ---------- */
 function Stamp({ art } : {art: StampArt}) {
@@ -109,27 +109,7 @@ function Stamp({ art } : {art: StampArt}) {
   )
 }
 
-/* ---------- a traffic-light button ---------- */
-function Light({
-  label, color, glyph, onClick,
-}: { label: string; color: string; glyph: string; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={onClick}
-      style={{ backgroundColor: color }}
-      className="relative grid size-3 place-items-center rounded-full ring-1 ring-black/20 before:absolute before:-inset-1.5 before:content-['']"
-    >
-      <span
-        aria-hidden
-        className="text-[9px] font-bold leading-none text-black/55 opacity-0 transition-opacity group-hover/lights:opacity-100 group-focus-within/lights:opacity-100"
-      >
-        {glyph}
-      </span>
-    </button>
-  );
-}
+
 
 /* ---------- one mac-style window ---------- */
 function Window({ g }: { g: Group }) {
@@ -234,6 +214,24 @@ export default function SkillsSection() {
           },
         });
 
+        if(bg && !lite) {
+          tl.fromTo(
+            bg,
+            {
+              yPercent : 3,
+              scale : 1.06,
+
+            },
+            {
+              yPercent : -3,
+              scale : 1,
+              ease : 'none' , 
+            },
+            0,
+          );
+        }
+        
+
         groups.forEach((el , i) => {
           const turn = (t : number ) => clamp((t - i* LEAD) / SPAN);
 
@@ -328,10 +326,25 @@ export default function SkillsSection() {
         data-stage
         className="relative overflow-hidden px-6 py-section lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:justify-center lg:px-0 lg:py-0"
       >
+        <div 
+          aria-hidden
+          className="pointer-events-none absolute inset-0 overflow-hidden mask-[radial-gradient(ellipse_90%_80%_at_50%_45%,#000_55%,transparent_100%)]"
+        >
+          <div data-bg className='absolute inset-y-[-6%] inset-x-0 will-change-transform'>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="skills/bg.webp" alt="" loading='lazy' decoding='async' className='size-full object-cover object-[50%_72%] ' />
+          </div>
+        </div>
+        
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_65%_48%_at_50%_45%,rgba(245,242,232,0.82)_0%,rgba(245,242,232,0.55)_48%,transparent_100%)]"
+        />
+
         {/* the centre: heading and meta text */}
-        <div className="relative z-20 mx-auto max-w-136 text-center lg:mx-0 lg:max-w-[min(34rem,28vw)]">
+        <div className="relative z-20 mx-auto max-w-[34rem] text-center lg:mx-0 lg:max-w-[min(34rem,28vw)]">
           <h2 className="mt-3 font-pixel-square text-h2 text-alps whitespace-nowrap">My Skills </h2>
-          <p className="mx-auto mt-4 max-w-[36ch] text-body text-ink/80">
+          <p className="mx-auto mt-4 max-w-[36ch] text-body text-ink/90">
             A toolkit of technologies, frameworks and creative tools I work with.
           </p>
 
@@ -341,35 +354,8 @@ export default function SkillsSection() {
           <Window
             key={g.id}
             g={g}
-            closed={closed.includes(g.id)}
-            focused={focus === g.id}
-            dimmed={focus !== null && focus !== g.id}
-            onClose={() => {
-              setClosed((c) => [...c, g.id]);
-              setFocus((f) => (f === g.id ? null : f));
-            }}
-            onZoom={() => setFocus((f) => (f === g.id ? null : g.id))}
           />
         ))}
-
-        {/* closed windows wait here */}
-        {closed.length > 0 && (
-          <div className="absolute inset-x-0 bottom-5 z-30 flex flex-wrap justify-center gap-2 px-4">
-            {closed.map((id) => {
-              const g = GROUPS.find((x) => x.id === id)!;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setClosed((c) => c.filter((x) => x !== id))}
-                  className="rounded-full bg-paper px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink ring-1 ring-black/15 transition-colors hover:bg-sun"
-                >
-                  ↺ {g.title}
-                </button>
-              );
-            })}
-          </div>
-        )}
       </div>
     </section>
   );
