@@ -1,7 +1,7 @@
 'use client';
 
 import type { CSSProperties , MouseEvent as ReactMouseEvent } from "react";
-import { motion , number, type Variants } from "framer-motion";
+import { motion , type Variants } from "framer-motion";
 import { LINKS , type LinkId } from "./nav-links";
 
 

@@ -136,12 +136,6 @@ function Window({ g }: { g: Group }) {
                   />
                 ))}
               </div>
-              <h3
-                id={`skills-${g.id}`}
-                className="min-w-0 flex-1 truncate text-center font-serif text-[13px] italic tracking-wide text-[#f3e6c8] [text-shadow:0_1px_0_rgba(0,0,0,0.55)]"
-              >
-                {g.id} — {g.title}
-              </h3>
               <span aria-hidden className="w-[3.2rem] shrink-0" />
             </header>
 
