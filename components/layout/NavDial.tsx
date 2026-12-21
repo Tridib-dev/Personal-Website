@@ -10,7 +10,7 @@ const R_ICON = 0.5;
 const ICON = 0.1;
 const ACTIVE = 1.4;
 
-const f = (n : number) => N.toFixed(4);
+const f = (n : number) => n.toFixed(4);
 
 const POS = LINKS.map((_ , i) => {
     const dy = ((i + 0.5) / N) - 0.5;
