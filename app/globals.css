@@ -43,6 +43,7 @@
 
   --ease-editorial: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --eease-drawer : cubic-bezier(0.76, 0, 0.24, 1);
 
 
   --animate-blink : blink 1.1s steps(1) infinite;
@@ -106,6 +107,7 @@ html {
 
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  scrollbar-gutter: stable;
 }
 
 body {
