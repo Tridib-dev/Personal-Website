@@ -3,7 +3,7 @@
 import Lenis from "lenis";
 import { useEffect } from "react";
 import 'lenis/dist/lenis.css';
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 
 
