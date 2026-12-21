@@ -76,7 +76,7 @@ export default function NavDrawer ({ shown , current , onBlog , onHover , onGo ,
             animate="show"
             exit="exit"
             onKeyDown={trapTab}
-            className="fixed-inset-y-0 right-0 z-[70] flex w-[var(--drawer-w)] flex-col overflow-hidden overscroll-contain rounded-l-[2rem] bg-tundra shadow-[-30px_0_60px_-30px_rgba(0,0,0,0.4)] [--padL:clamp(1.5rem,4vw,3.5rem)]"
+            className="fixed inset-y-0 right-0 z-[70] flex w-[var(--drawer-w)] flex-col overflow-hidden overscroll-contain rounded-l-[2rem] bg-tundra shadow-[-30px_0_60px_-30px_rgba(0,0,0,0.4)] [--padL:clamp(1.5rem,4vw,3.5rem)]"
         >
             {/* top bar */}
             <div className="flex items-center justify-between px-(--padL) pt-6">
