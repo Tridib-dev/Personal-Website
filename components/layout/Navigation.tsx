@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname , useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import  {  ComponentProps , MouseEvent as ReactMouseEvent } from 'react';
 import NavDrawer from "./NavDrawer";
 import { type LinkId ,  hrefFor, LINKS } from "./nav-links";

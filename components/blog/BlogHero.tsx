@@ -1,7 +1,6 @@
 "use client";
 
 import { gsap , useGSAP } from "@/lib/gsap";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import Placeholder from "../ui/PlaceHolder";
 import { prefersReducedMotion } from "@/lib/motion";
