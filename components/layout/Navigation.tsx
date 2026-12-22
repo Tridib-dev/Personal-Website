@@ -98,11 +98,11 @@ export default function Navigation() {
             <div className="[--drawer-w:min(100vw,clamp(28rem,34vw,36rem))]">
                 <div 
                     data-open={open}
-                    className="pointer-events-none fixed inset-x-0 top-4 z-[60]"
+                    className="pointer-events-none fixed inset-x-0 top-4 z-[80]"
                 >
                     <header
                         data-open={open}
-                        className="group/pill pointer-events-auto absolute left-1/2 flex h-16 w-[min(92vw,34rem)] -translate-x-1/2 items-center rounded-full bg-paper/95 pl-5 pr-1.5 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.4)] ring-1 ring-ink/10 transition-[left,transform,width] duration-[800ms] ease-drawer data-[open=true]:left-4 data-[open=true]:translate-x-0 data-[open=true]:w-[min(34rem,max(12rem,calc(100vw_-_var(--drawer-w)_-_2rem)))]"
+                        className="group/pill pointer-events-auto absolute left-1/2 flex h-16 w-[min(92vw,34rem)] -translate-x-1/2 items-center rounded-full border border-[#e8d4ad]/25 bg-[linear-gradient(rgba(248,236,211,0.28),rgba(248,236,211,0.28)),url('/skills/wood.webp')] bg-cover bg-center pl-5 pr-1.5 text-paper shadow-[inset_0_1px_0_rgba(255,225,170,0.16),0_12px_32px_-16px_rgba(0,0,0,0.4)] transition-[translate,width] duration-[800ms] ease-drawer data-[open=true]:translate-x-[calc(1rem_-_50vw)] data-[open=true]:w-[min(34rem,max(12rem,calc(100vw_-_var(--drawer-w)_-_2rem)))] motion-reduce:transition-none"
                     >
                         <SiteLink
                             data-intro-logo-target
@@ -111,7 +111,7 @@ export default function Navigation() {
                             className="flex h-full min-w-0 shrink-0 items-center" 
                         >
                             <span className="relative block h-12 w-32 overflow-hidden">
-                                <Image src="/logo.webp" alt="" fill sizes='384px' priority className="scale-[3] object-contain" />
+                                <Image src="/logo.webp" alt="" fill sizes='384px' priority className="scale-[3] object-contain  " />
                             </span>
                         </SiteLink>
 
