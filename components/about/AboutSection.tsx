@@ -285,7 +285,122 @@ export default function AboutSection() {
 
   return (
     <section
-      
-    ></section>
+      id="about"
+      ref={root}
+      className="relative mt-[-55vh] min-h-[320vh] bg-transparent pt-[55vh] text-[#191918]"
+    >
+      <div className="sticky top-0 h-dvh overflow-hidden bg-tundra">
+        <div
+          data-dark-wash
+          aria-hidden="true"
+          className="absolute inset-0 z-0 bg-ink"
+        />
+
+        {/* lineees */}
+
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-40 text-white/40 mix-blend-difference">
+          <div
+            data-intro-vline
+            className="absolute inset-y-0 left-1/2 border-l border-current/25"
+          />
+          <div
+            data-intro-hline
+            className="absolute left-0 right-0 top-[20%] origin-center scale-x-0 border-t border-current/25"
+          />
+          <div
+            data-intro-cross
+            className="absolute left-1/2 top-[20%] grid size-14 -translate-x-1/2 -translate-y-1/2 scale-50 place-items-center opacity-0"
+          >
+            <span className="absolute h-px w-full bg-current" />
+            <span className="absolute h-full w-px bg-current" />
+          </div>
+        </div>
+
+        {/* the actualk dark layout */}
+        <div
+          data-editorial-layout
+          className="absolute inset-0 z-30 text-[#f2f0ec]"
+        > 
+          {/* left sideebar */}
+
+          <aside
+            data-about-sidebar
+            className="absolute inset-y-0 left-0 z-10 flex w-[29%] flex-col px-[2.2vw] pb-7 pt-16"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={(e) => {
+              if(!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
+            }}
+          >
+            <h2 className="mb-4 font-serif text-[clamp(2.5rem,5vw,5rem)] leading-none txet-white">
+              About
+            </h2>
+
+            <div className="mt-auto">
+              <div className="mb-3 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => goToQuote(-1)}
+                  onPointerMove={attractArrow}
+                  onPointerLeave={(e) => resetArrow(e.currentTarget)}
+                  onBlur={(e) => resetArrow(e.currentTarget)}
+                  aria-label="Show prev quote"
+                  className="grid size-10 place-items-center rounded-full border border-white/35 bg-white text-[#151515] transition-[transform,color,background-color] duration-200 ease-out hover:bg-[#151515] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  <ArrowLeft aria-hidden="true" className="size-4"/>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goToQuote(1)}
+                  onPointerMove={attractArrow}
+                  onPointerLeave={(e) => resetArrow(e.currentTarget)}
+                  onBlur={(e) => resetArrow(e.currentTarget)}
+                  aria-label="Show nxt quote"
+                  className="grid size-10 place-items-center rounded-full border border-white/35 bg-white text-[#151515] transition-[transform,color,background-color] duration-200 ease-out hover:bg-[#151515] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  <ArrowRight aria-hidden="true" className="size-4"/>
+                </button>
+
+              </div>
+              <div>
+                <p className="font-mono text-xs teext-white/55">
+                  {String(activeQuote + 1).padStart(2, "0")} / {String(QUOTES.length).padStart(2, "0")}
+                </p>
+
+                <AnimatePresence
+                  mode="wait"
+                  initial={false}
+                >
+                  <motion.p
+                    key={activeQuote}
+                    initial={reduceMotion ? false : { opacity : 0 , x : 16 }}
+                    animate={{ opacity : 1 , x : 0 }}
+                    exit={reduceMotion ? undefined : { opacity : 0, x : -12 }}
+                    transition={{ duration : reduceMotion ? 0 : 0.35 }}
+                    aria-live="off"
+                    className="mt-3 text-[clamp(.9rem,1.1vw,1.15rem)] font-medium leading-[1.35]"
+                  >
+                    &quot;{QUOTES[activeQuote]}&quot;
+                  </motion.p>
+                </AnimatePresence>
+                <div aria-hidden="true" className="mt-5 h-px w-full overflow-hidden bg-white/10">
+                  <div className="h-full origin-left bg-white" style={{ transform: `scaleX(${quoteProgress / 100})` }} />
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-5 h-[24vh] shrink-0 overflow-hidden">
+              <Placeholder label="Portrait — will bee replaced with my photo" className="h-full w-full border-white/10 bg-white/[0.03] text-white/40" />
+            </div>
+          </aside>
+
+
+          {/* right side main container */}
+
+          
+        </div>
+      </div>
+    </section>
   )
 }
