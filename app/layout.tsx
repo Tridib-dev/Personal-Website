@@ -4,6 +4,7 @@ import "./globals.css";
 import GridOverlay from "@/components/layout/GridOverlay";
 import RouteIntro from "@/components/intro/RouteIntro";
 import SmoothScroll from "@/components/layout/SmoothScroll";
+import CustomCursor from "@/components/layout/CustomCursor";
 
 
 const lora = Lora({
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${lora.variable} ${manrope.variable} ${plex.variable} ${pixel.variable}`}>
       <body>
         <SmoothScroll />
+        <CustomCursor />
         {children}
         <RouteIntro />
         {process.env.NODE_ENV === "development" && <GridOverlay />}

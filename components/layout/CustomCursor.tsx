@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 import { BsSuitSpadeFill } from "react-icons/bs";
 
 
-const TARGETS = 'a,button, [rolee="button"], summary, label, [data-cursor]';
+const TARGETS = 'a,button, [role="button"], summary, label, [data-cursor]';
 
 export default function CustomCursor() {
     const root = useRef<HTMLDivElement>(null);
@@ -52,7 +52,7 @@ export default function CustomCursor() {
             if(e.pointerType !== 'mouse') return;
             x = e.clientX;
             y = e.clientY;
-            el.style.transform = `transalate3d(${x}px , ${y}px , 0)`;
+            el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
             if(!shown) show(true);
 
             if(e.target !== lastTargt) {
@@ -105,20 +105,20 @@ export default function CustomCursor() {
             ref={root}
             aria-hidden
             data-stable='idle'
-            data-visble='false'
-            className="group/cur pointer-events-none fixed left-0 top-0 z-10000 will-change-transform"
+            data-visible='false'
+            className="group/cur pointer-events-none fixed left-0 top-0 z-100000000 mix-blend-difference will-change-transform"
 
         >
             <div className="scale-0 transition-[scale] duration-300 ease-out group-data-[visible=true]/cur:scale-100">
                 <BsSuitSpadeFill 
-                    className="absolute left-0 top-0 sizee-5.5 origin-top -translate-x-1/2 -rotate-26 text-ink [paint-order:strokee] stroke-[1.2] stroke-paper transition-[scale,rotate,opacity] duration-500 ease-drawer group-data-[press=1]/cur:scale-85 group-data-[state=label]/cur:rotate-45 group-data-[state=label]/cur:scale-20 group-data-[state=label]/cur:opacity-0 group-data-[state=link]/cur:rotate-45 group-data-[state=link]/cur:scale-20 group-data-[state=link]/cur:opacity-0"
+                    className="absolute left-0 top-0 size-5.5 origin-top -translate-x-1/2 -rotate-26 text-white [paint-order:stroke] stroke-[1.2] stroke-paper transition-[scale,rotate,opacity] duration-150 ease-drawer group-data-[press=1]/cur:scale-85 group-data-[state=label]/cur:rotate-45 group-data-[state=label]/cur:scale-20 group-data-[state=label]/cur:opacity-0 group-data-[state=link]/cur:rotate-45 group-data-[state=link]/cur:scale-20 group-data-[state=link]/cur:opacity-0"
                 />
 
                 {/* the lens  */}
-                <div className="absolute left-0 top-0 size-14 -translate-x-1/2 -translate-y-1/2 scale-0 transition-[scale] duration-500 ease-drawer group-data-[state=label]/cur:scale-150 group-data-[state=label]/cur:ease-pop group-data-[state=link]/cur:scale-100 group-data-[state=link]/cur:ease-pop">
+                <div className="absolute left-0 top-0 size-8 -translate-x-1/2 -translate-y-1/2 scale-0 transition-[scale] duration-500 ease-drawer group-data-[state=label]/cur:scale-150 group-data-[state=label]/cur:ease-pop group-data-[state=link]/cur:scale-100 group-data-[state=link]/cur:ease-pop">
                     <div 
                         ref={glass}
-                        className="glass-lens grid size-full place-items-center rounded-full text-paper transition-[scale] duration-200 ease-out group-data-[press=1]/cur:scale-90"
+                        className="grid size-full place-items-center rounded-full bg-white text-black transition-[scale] duration-200 ease-out group-data-[press=1]/cur:scale-90"
                     >
                         <ArrowUpRight 
                             aria-hidden
