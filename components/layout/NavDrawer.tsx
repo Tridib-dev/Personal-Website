@@ -106,19 +106,6 @@ export default function NavDrawer ({ shown , current , onBlog , onHover , onGo ,
             >
                 
                 <div className="relative z-10 ml-[var(--padL)] w-[var(--listW)]">
-                    <motion.div
-                        variants={fadeV}
-                        aria-hidden
-                        className="pointer-events-none absolute inset-x-0 top-0"
-                    >
-                        <div 
-                            className="h-[var(--row)] rounded-[1.1rem] bg-paper shadow-[0_14px_26px_-14px_rgba(0,0,0,0.4),inset_0_1px_0_#fff] ring-1 ring-ink/5 transition-[transform] duration-[700ms] ease-drawer"
-                            style={{
-                                transform : 'translateY(calc(var(--i) * var(--row)))'
-                            }}
-                        />    
-                    </motion.div>
-
                     <motion.ul
                         variants={listV}
                         onPointerLeave={() => onHover(null)}
@@ -140,8 +127,19 @@ export default function NavDrawer ({ shown , current , onBlog , onHover , onGo ,
                                     className="group/row flex h-full items-center gap-3 px-3.5"
                                 >
                                     <span aria-hidden className="h-[46%] w-2 shrink-0 border-y border-l border-ink/70" />
-                                    <span className="flex-1 origin-left font-serif text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] leading-none text-ink/75 transition-[scale,color,font-weight] duration-500 ease-drawer group-data-[on=true]/row:scale-[1.12] group-data-[on=true]/row:font-semibold group-data-[on=true]/row:text-ink">
-                                        {label}
+                                    <span className="flex-1 origin-left font-serif text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] leading-none text-ink/75 transition-[scale,color,font-weight] duration-500 ease-drawer group-data-[on=true]/row:scale-[1.18] group-hover/row:scale-[1.08] group-focus-visible/row:scale-[1.08] group-data-[on=true]/row:font-semibold group-data-[on=true]/row:text-ink">
+                                        <span className="relative block overflow-hidden py-1">
+                                            <span aria-hidden="true" className="block transition-transform duration-500 ease-in-out group-hover/row:-translate-y-full group-focus-visible/row:-translate-y-full">
+                                                {label.split('').map((letter, index) => (
+                                                    <span key={index} className="inline-block transition-transform duration-500 ease-in-out group-hover/row:-translate-y-full group-focus-visible/row:-translate-y-full" style={{ transitionDelay: `${index * 35}ms` }}>{letter === ' ' ? '\u00a0' : letter}</span>
+                                                ))}
+                                            </span>
+                                            <span aria-hidden="true" className="absolute inset-0 block translate-y-full transition-transform duration-500 ease-in-out group-hover/row:translate-y-0 group-focus-visible/row:translate-y-0">
+                                                {label.split('').map((letter, index) => (
+                                                    <span key={index} className="inline-block translate-y-full transition-transform duration-500 ease-in-out group-hover/row:translate-y-0 group-focus-visible/row:translate-y-0" style={{ transitionDelay: `${index * 35}ms` }}>{letter === ' ' ? '\u00a0' : letter}</span>
+                                                ))}
+                                            </span>
+                                        </span>
                                     </span>
                                     <span aria-hidden className="h-[46%] w-2 shrink-0 border-y border-r border-ink/70" />
                                 </a>

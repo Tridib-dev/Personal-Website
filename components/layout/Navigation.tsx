@@ -95,14 +95,14 @@ export default function Navigation() {
 
     return (
         <MotionConfig reducedMotion="user">
-            <div className="[--drawer-w:min(100vw,clamp(28rem,40vw,44rem))]">
+            <div className="[--drawer-w:min(100vw,clamp(28rem,34vw,36rem))]">
                 <div 
                     data-open={open}
-                    className="pointer-events-none fixed inset-x-0 top-4 z-[60] flex justify-center transition-transform duration-[800ms] ease-drawer data-[open=true]:translate-x-[calc(var(--drawer-w)/-2)]"
+                    className="pointer-events-none fixed inset-x-0 top-4 z-[60]"
                 >
                     <header
                         data-open={open}
-                        className="group/pill pointer-events-auto flex h-14 w-[min(92vw,30rem)] items-center rounded-full bg-paper/95 pl-5 pr-1.5 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.4)] ring-1 ring-ink/10 transition-[width] duration-[800ms] ease-drawer data-[open=true]:w-[min(66vw,14rem)]"
+                        className="group/pill pointer-events-auto absolute left-1/2 flex h-16 w-[min(92vw,34rem)] -translate-x-1/2 items-center rounded-full bg-paper/95 pl-5 pr-1.5 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.4)] ring-1 ring-ink/10 transition-[left,transform,width] duration-[800ms] ease-drawer data-[open=true]:left-4 data-[open=true]:translate-x-0 data-[open=true]:w-[min(34rem,max(12rem,calc(100vw_-_var(--drawer-w)_-_2rem)))]"
                     >
                         <SiteLink
                             data-intro-logo-target
@@ -110,8 +110,8 @@ export default function Navigation() {
                             aria-label="Tridib Dey — home"
                             className="flex h-full min-w-0 shrink-0 items-center" 
                         >
-                            <span className="relative block h-11 w-28 overflow-hidden">
-                                <Image src="/logo.webp" alt="" fill sizes='112px' priority className="scale-[2] object-contain" />
+                            <span className="relative block h-12 w-32 overflow-hidden">
+                                <Image src="/logo.webp" alt="" fill sizes='384px' priority className="scale-[3] object-contain" />
                             </span>
                         </SiteLink>
 
