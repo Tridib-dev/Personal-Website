@@ -76,7 +76,7 @@ export default function NavDrawer ({ shown , current , onBlog , onHover , onGo ,
             animate="show"
             exit="exit"
             onKeyDown={trapTab}
-            className="fixed inset-y-0 right-0 z-[70] flex w-[var(--drawer-w)] flex-col overflow-hidden overscroll-contain rounded-l-[2rem] bg-tundra shadow-[-30px_0_60px_-30px_rgba(0,0,0,0.4)] [--padL:clamp(1.5rem,4vw,3.5rem)]"
+            className="fixed inset-y-0 right-0 z-[70] flex w-[var(--drawer-w)] flex-col overflow-hidden overscroll-contain rounded-l-[2rem] border-l border-[#e8d4ad]/25 bg-[linear-gradient(rgba(248,236,211,0.28),rgba(248,236,211,0.28)),url('/skills/wood.webp')] bg-cover bg-center text-[#fff8e8] shadow-[-30px_0_60px_-30px_rgba(0,0,0,0.4)] [--padL:clamp(1.5rem,4vw,3.5rem)]"
         >
             {/* top bar */}
             <div className="flex items-center justify-between px-(--padL) pt-6">
@@ -90,7 +90,7 @@ export default function NavDrawer ({ shown , current , onBlog , onHover , onGo ,
                     aria-label="close menu"
                     className="grid size-12 place-items-center rounded-full text-ink transition-transform duration-500 ease-drawer hover:rotate-90"
                 >
-                    <X aria-hidden strokeWidth={1} className="size-8" />
+                    <X aria-hidden strokeWidth={1.5} className="size-12" />
                 </button>
             </div>
 
