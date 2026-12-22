@@ -6,9 +6,9 @@ import { LINKS , type LinkId } from "./nav-links";
 
 
 const N = LINKS.length;
-const R_ICON = 0.5;
-const ICON = 0.1;
-const ACTIVE = 1.4;
+const R_ICON = 0.62;
+const ICON = 0.12;
+const ACTIVE = 1.2;
 
 const f = (n : number) => n.toFixed(4);
 
@@ -68,7 +68,7 @@ export default function NavDial({ shown , onHover , onGo } : Props) {
                         className="absolute h-px origin-left scale-x-0 bg-ink/50 opacity-0 transition-[scale,opacity] duration-600 ease-drawer data-[on=true]:scale-x-100 data-[on=true]:opacity-100"
                         style={{
                             top: `calc(var(--row) * ${i + 0.5})`,
-                            left: 'calc(var(--padL) + var(--listW) + 10px)',
+                            left: 'calc(var(--padL) + var(--listW) + 3rem)',
                             right: `calc(var(--H) * (${f(-p.dx + (ICON * ACTIVE) / 2)} - var(--cx)) + 6px)`,
                         }} 
                     ></span>
@@ -127,12 +127,12 @@ export default function NavDial({ shown , onHover , onGo } : Props) {
                                 style={{
                                     left: `calc(var(--H) * ${f(p.dx)})`,
                                     top: `calc(var(--H) * ${f(p.dy)})`,
-                                    width: `max(34px, calc(var(--H) * ${ICON}))`,
-                                    height: `max(34px, calc(var(--H) * ${ICON}))`,
+                                    width: `max(40px, calc(var(--H) * ${ICON}))`,
+                                    height: `max(40px, calc(var(--H) * ${ICON}))`,
                                     translate: '-50% -50%',
                                 }}
                             >
-                                <Icon aria-hidden strokeWidth={1.75} className="size-[44%]"/>
+                                <Icon aria-hidden strokeWidth={1.75} className="size-[48%]"/>
                             </button>
                         );
                     })}
