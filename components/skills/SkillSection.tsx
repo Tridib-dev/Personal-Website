@@ -312,7 +312,7 @@ export default function SkillsSection() {
   );
 
   return (
-    <section id="skills" ref={root} className="relative bg-paper motion-safe:lg:h-[320vh]">
+    <section id="skills" ref={root} className="relative bg-transparent motion-safe:lg:h-[320vh]">
       <div
         data-stage
         className="relative overflow-hidden px-6 py-section lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:justify-center lg:px-0 lg:py-0"

@@ -13,7 +13,7 @@
   --color-alps: #E22424;
   --color-sun: #F2D079;
   --color-summit: #4C5F6B;
-  --color-tundra: #EFEBEA;
+  --color-tundra: var(--color-paper);
 
   --color-ink: #20201D;
   --color-stone: #77746E;
@@ -102,7 +102,7 @@
 
 
 html {
-  background: var(--color-tundra);
+  background: var(--color-paper);
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
 
@@ -111,7 +111,7 @@ html {
 }
 
 body {
-  background: var(--color-tundra);
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: var(--text-body);
@@ -122,11 +122,11 @@ body {
 
 body:has(.home-page) {
   min-height: 100dvh;
-  background: #e22424;
+  background: var(--color-paper);
 }
 
 html:has(.home-page) {
-  background: var(--color-tundra);
+  background: var(--color-paper);
 }
 ::selection { 
   background: var(--color-sun); 
