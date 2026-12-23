@@ -453,6 +453,12 @@ export default function AboutSection() {
             className="absolute bottom-0 left-1/2 z-40 h-[72vh] w-[58%] overflow-hidden paper-desk px-[7vw] py-[11vh] text-ink"
           >
             <div className="mx-auto grid h-full w-full grid-cols-12 content-start gap-y-10">
+              <div 
+                aria-label="Stamp or GIF placeholder"
+                className="absolute right-[7vw] top-[12vh] grid aspect-square w-[clamp(9rem,20vw,23rem)] place-items-center border border-dashed border-ink/25 bg-paper/20 font-mono text-xs text-ink/45"
+              >
+                <Placeholder label="Stamp or GIF placeholder"/>
+              </div>
               <div className="col-span-10 col-start-1 lg:col-span-8">
                 <p
                   aria-label={OUTRO_MESSAGE}
