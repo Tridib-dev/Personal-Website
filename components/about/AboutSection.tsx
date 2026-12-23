@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { type PointerEvent as ReactPointerEvent , useEffect, useRef, useState } from "react";
 import Placeholder from "../ui/PlaceHolder";
-
+import Image from "next/image";
 
 
 const QUOTES = [
@@ -471,13 +471,14 @@ export default function AboutSection() {
                 </p>
               </div>
 
-              <div data-github-placeholder className="col-span-10 col-start-2 lg:col-span-8 lg:col-start-3">
-                <p className="mb-3 font-serif text-h3 text-ink/70">
-                  GitHub contributions
-                </p>
-                <Placeholder
-                  label="GitHub contribution chart placeholder"
-                  className="aspect-[3/1] w-full border-ink/20 bg-paper/70 text-ink/45"
+              <div data-github-placeholder className="col-span-10 col-start-1 lg:col-span-8 lg:col-start-1">
+                
+                <Image
+                  src="/illustrations/github.com_Tridib-dev.png"
+                  alt="Github contribution"
+                  width={1200}
+                  height={300}
+                  className="h-auto w-full" 
                 />
               </div>
             </div>
