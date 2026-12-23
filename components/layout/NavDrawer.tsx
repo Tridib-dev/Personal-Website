@@ -76,7 +76,7 @@ export default function NavDrawer ({ shown , current , onBlog , onHover , onGo ,
             animate="show"
             exit="exit"
             onKeyDown={trapTab}
-            className="fixed inset-y-0 right-0 z-[70] flex w-[var(--drawer-w)] flex-col overflow-hidden overscroll-contain rounded-l-[2rem] border-l border-[#e8d4ad]/25 bg-[linear-gradient(rgba(248,236,211,0.28),rgba(248,236,211,0.28)),url('/skills/wood.webp')] bg-cover bg-center text-[#fff8e8] shadow-[-30px_0_60px_-30px_rgba(0,0,0,0.4)] [--padL:clamp(1.5rem,4vw,3.5rem)]"
+            className="fixed inset-y-0 right-0 z-[70] flex w-[var(--drawer-w)] flex-col overflow-hidden overscroll-contain rounded-l-[2rem] border-l border-ink/80 bg-[linear-gradient(rgba(248,236,211,0.28),rgba(248,236,211,0.28)),url('/skills/wood.webp')] bg-cover bg-center text-[#fff8e8] shadow-[-30px_0_60px_-30px_rgba(0,0,0,0.4)] [--padL:clamp(1.5rem,4vw,3.5rem)]"
         >
             {/* top bar */}
             <div className="flex items-center justify-end px-(--padL) pt-6">
@@ -123,7 +123,7 @@ export default function NavDrawer ({ shown , current , onBlog , onHover , onGo ,
                                     onFocus={() => onHover(id)}
                                     className="group/row flex h-full items-center gap-3 px-3.5"
                                 >
-                                    <span aria-hidden className="h-[46%] w-2 shrink-0 border-y border-l border-ink/70" />
+                                    <span aria-hidden className="h-[46%] w-2 shrink-0 border-y border-l border-ink" />
                                     <span className="flex-1 origin-left font-serif text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] leading-none text-ink/75 transition-[scale,color,font-weight] duration-500 ease-drawer group-data-[on=true]/row:scale-[1.18] group-hover/row:scale-[1.08] group-focus-visible/row:scale-[1.08] group-data-[on=true]/row:font-semibold group-data-[on=true]/row:text-ink">
                                         <span className="relative block overflow-hidden py-1">
                                             <span aria-hidden="true" className="block transition-transform duration-500 ease-in-out group-hover/row:-translate-y-full group-focus-visible/row:-translate-y-full">
