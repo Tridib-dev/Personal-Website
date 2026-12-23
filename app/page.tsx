@@ -11,7 +11,7 @@ import Footer from "@/components/footer/Footer";
 
 export default function Home() {
   return (
-    <div className="home-page flex min-h-dvh flex-col bg-alps">
+    <div className="home-page flex min-h-dvh flex-col paper-desk">
       <main className="flex-1">
         <Navigation />
         <HeroSection />

@@ -112,11 +112,12 @@ export default function AboutSection() {
         const mainPane = section.querySelector<HTMLElement>("[data-about-main-pane]");
         const outroScene = section.querySelector<HTMLElement>("[data-about-outro]");
         const githubPlaceholder = section.querySelector<HTMLElement>("[data-github-placeholder]");
+        const introPrompt = section.querySelector<HTMLElement>("[data-intro-prompt]");
 
         if(
           !wash || !layout || !track || !verticalRule ||
-        !horizontalRule || !crosshair || !sidebar || !mainPane || !outroScene ||
-        !githubPlaceholder
+          !horizontalRule || !crosshair || !sidebar || !mainPane || !outroScene ||
+          !githubPlaceholder || !introPrompt
         ) return;
 
         gsap.set(wash , {
@@ -153,56 +154,70 @@ export default function AboutSection() {
             invalidateOnRefresh : true,
           },
         });
+        
+        const introStart = 0.75;
 
+        timeline.fromTo(
+          introPrompt,
+          { autoAlpha : 0 , y : 16},
+          { autoAlpha : 1 , y : 0 , duration : 0.28 , ease : "power2.out"},
+          0,
+        );
+
+        timeline.to(
+          introPrompt,
+          { autoAlpha : 0 , y : -12 , duration : 0.25 },
+          0.45,
+        );
 
         // intro
         timeline.to(wash , {
           scaleY : 1,
           duration : 0.45,
-        }, 0);
+        }, introStart);
 
         timeline.to(horizontalRule, { 
           scaleX: 1, 
           duration: 0.42 
-        }, 0.05);
+        }, introStart  +  0.05);
 
         timeline.to(verticalRule, { 
           scaleY: 1, 
           duration: 0.42 
-        }, 0.05);
+        },introStart +  0.05);
 
         timeline.to(crosshair, { 
           autoAlpha: 1, 
           scale: 1, 
           duration: 0.16 
-        }, 0.05);
+        }, introStart +  0.05);
 
         timeline.to(verticalRule, { 
           left: "29%", 
           duration: 0.35 
-        }, 0.35);
+        }, introStart + 0.35);
 
         timeline.to(crosshair, { 
           left: "29%", 
           top: "20%", 
           duration: 0.35 
-        }, 0.35);
+        },introStart +  0.35);
 
         timeline.to(horizontalRule, { 
           autoAlpha: 0, 
           duration: 0.2 
-        }, 0.9);
+        },introStart +  0.7);
 
         timeline.to(crosshair, { 
           autoAlpha: 0, 
           duration: 0.2 
-        }, 0.9);
+        },introStart +  0.9);
 
         timeline.to(layout, { 
           autoAlpha: 1, 
           y: 0, 
           duration: 0.38 
-        }, 0.55);
+        }, introStart + 0.95);
 
 
         timeline.to(
@@ -211,34 +226,32 @@ export default function AboutSection() {
             y : () => -(track.scrollHeight - window.innerHeight * 0.9),
             duration : 2.3,
           },
-          1,
+          introStart + 1,
         );
         section.querySelectorAll<HTMLElement>("[data-editorial-image]").forEach((image, index) => {
           timeline.fromTo(
             image,
             { yPercent : index % 2 === 0 ? -4 : 4 },
             { yPercent : index % 2 === 0 ? 4 : -4 , duration : 2.3 },
-            1,
+            introStart + 1,
           );
         });
 
 
 
-        timeline.to(mainPane, {
-          left : "0%",
-          duration : 0.55,
-        },3.35);
+        timeline.to(
+          [mainPane, verticalRule],
+          { left: "0%", duration: 0.55 },
+          introStart + 3.35,
+        );
 
         timeline.to(
           track,
           { y : "-=12vh" , duration : 0.55 },
-          3.44,
+          introStart + 3.44,
         );
 
-        timeline.to(verticalRule, {
-          left : "0%",
-          duration : 0.65,
-        },3.35);
+        
 
         timeline.to(
           outroScene,
@@ -249,7 +262,7 @@ export default function AboutSection() {
             height : "100vh" , 
             duration : 0.8 
           },
-          3.95,
+          introStart + 3.95,
         );
 
         timeline.fromTo(
@@ -265,7 +278,7 @@ export default function AboutSection() {
             duration : 0.3,
             ease : "power2.out",
           },
-          4,
+          introStart + 4,
         );
 
         timeline.to(
@@ -275,7 +288,7 @@ export default function AboutSection() {
             y: 0,
             duration : 0.75,
           },
-          5,
+          introStart + 5,
         );
       }, section);
 
@@ -287,9 +300,9 @@ export default function AboutSection() {
       <section
         id="about"
         ref={root}
-        className="relative -mt-[55vh] min-h-[320vh] bg-transparent pt-[55vh] text-ink"
+        className="relative -mt-[55vh] min-h-[340vh] bg-transparent pt-[55vh] text-ink"
       >
-        <div className="sticky top-0 h-dvh overflow-hidden bg-tundra">
+        <div className="sticky top-0 h-dvh overflow-hidden bg-transparent">
           <div
             data-dark-wash
             aria-hidden="true"
@@ -302,6 +315,7 @@ export default function AboutSection() {
               data-intro-vline
               className="absolute inset-y-0 left-1/2 border-l border-current/25"
             />
+            
             <div
               data-intro-hline
               className="absolute left-0 right-0 top-[20%] origin-center scale-x-0 border-t border-current/25"
@@ -314,6 +328,13 @@ export default function AboutSection() {
               <span className="absolute h-full w-px bg-current" />
             </div>
           </div>
+
+          <p
+            data-intro-prompt
+            className="pointer-events-none absolute left-0 right-0 top-[38%] z-20 -translate-y-1/2 px-6 text-center font-serif text-[clamp(1.1rem,1.9vw,2.25rem)] text-alps opacity-0"
+          >
+            So, you wanna know more about me? ^_^
+          </p>
 
           {/* Final dark About layout. */}
           <div data-editorial-layout className="absolute inset-0 z-30 text-paper">
@@ -405,11 +426,11 @@ export default function AboutSection() {
                     <p className="font-mono text-xs text-paper/50">{BLOCKS[1].id} / {BLOCKS[1].title}</p>
                     <p className="mt-5 max-w-[29ch] text-[clamp(1rem,1.3vw,1.3rem)] leading-snug">{BLOCKS[1].body}</p>
                   </div>
-                  <div className="col-span-5 col-start-2 pt-4">
+                  <div className="col-span-5 col-start-1 pt-4">
                     <p className="font-mono text-xs text-paper/50">{BLOCKS[2].id} / {BLOCKS[2].title}</p>
                     <p className="mt-5 max-w-[29ch] text-[clamp(1rem,1.3vw,1.3rem)] leading-snug">{BLOCKS[2].body}</p>
                   </div>
-                  <div data-editorial-image className="col-span-6 col-start-7 pt-6">
+                  <div data-editorial-image className="col-span-7 col-start-6 pt-6">
                     <Placeholder label="Image — another shape or detail from your work" className="aspect-[1.55] w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />
                   </div>
                 </div>
@@ -429,7 +450,7 @@ export default function AboutSection() {
 
           <div
             data-about-outro
-            className="absolute bottom-0 left-1/2 z-40 h-[72vh] w-[58%] overflow-hidden bg-paper px-[7vw] py-[11vh] text-ink"
+            className="absolute bottom-0 left-1/2 z-40 h-[72vh] w-[58%] overflow-hidden paper-desk px-[7vw] py-[11vh] text-ink"
           >
             <div className="mx-auto grid h-full w-full grid-cols-12 content-start gap-y-10">
               <div className="col-span-10 col-start-1 lg:col-span-8">

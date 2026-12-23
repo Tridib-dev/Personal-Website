@@ -177,7 +177,7 @@ export default function WorkSection() {
     return (
         <section 
             id="work"
-            className="bg-tundra py-section"
+            className="bg-transparent py-section"
         >
             <div className="grid-editorial gap-y-10">
                 <div className="col-span-full self-start lg:sticky lg:top-28 lg:col-span-3">
