@@ -22,7 +22,6 @@ export async function Photo({
     width=1200,
     height=800,
     place='center',
-    tilt=0,
     hold='tape',
     curl=false,
     className="",
