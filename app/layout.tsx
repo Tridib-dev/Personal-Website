@@ -3,6 +3,8 @@ import { Geist_Pixel, IBM_Plex_Mono, Lora, Manrope } from "next/font/google";
 import "./globals.css";
 import GridOverlay from "@/components/layout/GridOverlay";
 import RouteIntro from "@/components/intro/RouteIntro";
+import SmoothScroll from "@/components/layout/SmoothScroll";
+import CustomCursor from "@/components/layout/CustomCursor";
 
 
 const lora = Lora({
@@ -43,6 +45,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${lora.variable} ${manrope.variable} ${plex.variable} ${pixel.variable}`}>
       <body>
+        <SmoothScroll />
+        <CustomCursor />
         {children}
         <RouteIntro />
         {process.env.NODE_ENV === "development" && <GridOverlay />}

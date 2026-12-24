@@ -177,11 +177,11 @@ export default function WorkSection() {
     return (
         <section 
             id="work"
-            className="bg-tundra py-section"
+            className="bg-transparent py-section"
         >
             <div className="grid-editorial gap-y-10">
                 <div className="col-span-full self-start lg:sticky lg:top-28 lg:col-span-3">
-                    <h2 className="whitespace-nowrap font-serif text-[clamp(2.5rem,2rem+2.5vw,4.25rem)] italic leading-none text-moss">
+                    <h2 className="whitespace-nowrap font-pixel-square text-[clamp(2.5rem,2rem+2.5vw,4.25rem)] leading-none text-alps">
                         My work
                     </h2>
                     <p className="mt-4 max-w-[28ch] text-small text-stone">
@@ -276,7 +276,7 @@ export default function WorkSection() {
                                                 animate={{ opacity : isOpen ? 0 : 1 }}
                                                 transition={t}
                                             >
-                                                <Placeholder label="thumb" className="aspect-[16/10] w-full" />
+                                                <Placeholder label="thumb" className="aspect-16/10 w-full" />
                                             </motion.span>
 
                                             <span className="relative grid h-10 w-10 place-items-center rounded-full border border-ink/30">

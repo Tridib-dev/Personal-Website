@@ -3,22 +3,21 @@ import HeroSection from "@/components/hero/HeroSection";
 import AboutSection from "@/components/about/AboutSection";
 import WorkSection from "@/components/work/WorkSection";
 import SkillsSection from "@/components/skills/SkillSection";
-import ContactSection from "@/components/contact/ContactSection";
 import Footer from "@/components/footer/Footer";
+import ScrollOutro from "@/components/footer/ScrollOutro";
 
 
 
 
 export default function Home() {
   return (
-    <div className="home-page flex min-h-dvh flex-col bg-alps">
+    <div className="home-page flex min-h-dvh flex-col paper-desk">
       <main className="flex-1">
         <Navigation />
         <HeroSection />
         <AboutSection />
         <WorkSection />
         <SkillsSection />
-        <ContactSection />
         {/* <SectionWrapper id="about">
           <div className="grid-editorial gap-y-10">
             <p className="label col-span-full ">
@@ -53,6 +52,7 @@ export default function Home() {
         </SectionWrapper> */}
       </main>
       <Footer />
+      <ScrollOutro />
     </div> 
   );
 }

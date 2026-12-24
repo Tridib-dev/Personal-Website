@@ -40,7 +40,7 @@ export default function HeroSection (){
         <section 
             ref={root} 
             id="home" 
-            className="relative min-h-screen overflow-hidden bg-tundra"
+            className="relative min-h-screen overflow-hidden bg-transparent"
         >
             <div 
                 data-speed="0.25"

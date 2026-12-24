@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import {  useRef } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import type { IconType } from 'react-icons';
 import {
@@ -13,7 +13,7 @@ import { VscVscode } from 'react-icons/vsc';
 import { gsap, useGSAP } from '@/lib/gsap';
 
 type Skill = { name: string; Icon: IconType; color: string };
-type StampArt = { pos : string; zoom: number; value : string ; }
+type StampArt = { pos : string; zoom: number; }
 type Group = {
   id: string;
   title: string;
@@ -36,7 +36,7 @@ const GROUPS: Group[] = [
   {
     id: '01', title: 'Frontend',
     x: 17, y: 30, w: 'clamp(300px,25vw,440px)', cols: 5, tilt: -2, sx: -14, sy: -10, sr: -7,
-    stamp: { pos: '95% 72%', zoom: 7, value: '₹2' },
+    stamp: { pos: '95% 72%', zoom: 2 },
     skills: [
       { name: 'React', Icon: SiReact, color: '#61DAFB' },
       { name: 'Next.js', Icon: SiNextdotjs, color: '#000000' },
@@ -48,7 +48,7 @@ const GROUPS: Group[] = [
   {
     id: '02', title: 'Backend & data',
     x: 83, y: 30, w: 'clamp(250px,20vw,360px)', cols: 4, tilt: 2, sx: 14, sy: -6, sr: 6,
-    stamp: { pos: '72% 45%', zoom: 5, value: '₹5' },
+    stamp: { pos: '72% 45%', zoom: 2 },
     skills: [
       { name: 'PostgreSQL', Icon: SiPostgresql, color: '#4169E1' },
       { name: 'MongoDB', Icon: SiMongodb, color: '#47A248' },
@@ -59,7 +59,7 @@ const GROUPS: Group[] = [
   {
     id: '03', title: 'AI / ML',
     x: 17, y: 72, w: 'clamp(300px,25vw,440px)', cols: 5, tilt: 1.5, sx: -8, sy: 10, sr: 5,
-    stamp: { pos: '12% 82%', zoom: 7, value: '₹10' },
+    stamp: { pos: '12% 82%', zoom: 2 },
     skills: [
       { name: 'Python', Icon: SiPython, color: '#3776AB' },
       { name: 'NumPy', Icon: SiNumpy, color: '#4D77CF' },
@@ -71,7 +71,7 @@ const GROUPS: Group[] = [
   {
     id: '04', title: 'Tools',
     x: 83, y: 72, w: 'clamp(300px,25vw,440px)', cols: 5, tilt: -1.5, sx: 10, sy: 12, sr: -5,
-    stamp: { pos: '52% 78%', zoom: 8, value: '₹15' },
+    stamp: { pos: '52% 78%', zoom: 2 },
     skills: [
       { name: 'Git', Icon: SiGit, color: '#F05032' },
       { name: 'Linux', Icon: SiLinux, color: '#242424' },
@@ -99,11 +99,8 @@ function Stamp({ art } : {art: StampArt}) {
             backgroundSize :`${art.zoom * 100}% auto`,
             backgroundPosition : art.pos,
           }}
-        >
-          <span className='absolute inset-x-0 bottom-0.5 text-center font-serif text-[9px] font-semibold italic text-[#fbf3dc] [text-shadow:0_1px_2px_rgba(0,0,0,0.85)] ' >
-            {art.value}
-          </span>
-        </div>
+        />
+        
       </div>
     </div>
   )
@@ -139,12 +136,6 @@ function Window({ g }: { g: Group }) {
                   />
                 ))}
               </div>
-              <h3
-                id={`skills-${g.id}`}
-                className="min-w-0 flex-1 truncate text-center font-serif text-[13px] italic tracking-wide text-[#f3e6c8] [text-shadow:0_1px_0_rgba(0,0,0,0.55)]"
-              >
-                {g.id} — {g.title}
-              </h3>
               <span aria-hidden className="w-[3.2rem] shrink-0" />
             </header>
 
@@ -321,7 +312,7 @@ export default function SkillsSection() {
   );
 
   return (
-    <section id="skills" ref={root} className="relative bg-paper motion-safe:lg:h-[320vh]">
+    <section id="skills" ref={root} className="relative bg-transparent motion-safe:lg:h-[320vh]">
       <div
         data-stage
         className="relative overflow-hidden px-6 py-section lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:justify-center lg:px-0 lg:py-0"
@@ -342,9 +333,9 @@ export default function SkillsSection() {
         />
 
         {/* the centre: heading and meta text */}
-        <div className="relative z-20 mx-auto max-w-[34rem] text-center lg:mx-0 lg:max-w-[min(34rem,28vw)]">
+        <div className="relative z-20 mx-auto max-w-136 text-center lg:mx-0 lg:max-w-[min(34rem,28vw)]">
           <h2 className="mt-3 font-pixel-square text-h2 text-alps whitespace-nowrap">My Skills </h2>
-          <p className="mx-auto mt-4 max-w-[36ch] text-body text-ink/90">
+          <p className="mx-auto mt-4 max-w-[36ch] text-2xl text-ink/90">
             A toolkit of technologies, frameworks and creative tools I work with.
           </p>
 

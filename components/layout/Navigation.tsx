@@ -1,111 +1,177 @@
 "use client";
 
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname , useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import  {  ComponentProps , MouseEvent as ReactMouseEvent } from 'react';
+import NavDrawer from "./NavDrawer";
+import { type LinkId ,  hrefFor, LINKS } from "./nav-links";
+import { lenisRef , scrollToHash } from "@/lib/lenis";
 
 
-const LINKS = [
-    {id : "home" , label: "[Home]"},
-    {id : "about" , label: "[About]"},
-    {id : "work" , label: "[Work]"},
-    {id : "skills" , label: "[Skills]"},
-    {id : "contact" , label: "[Contact]"},
-    {id : "blog" , label: "[Blog]"},
-];
+const SECTION_IDS = LINKS.filter((l) => l.id !== 'blog').map((l) => l.id);
+
+function SiteLink({ href , ...rest } : Omit<ComponentProps<'a'>, 'href'> & { href: string }) {
+    if(href.startsWith('#')) return <a href={href} {...rest} />
+    return <Link href={href} {...rest} />;
+}
+
 
 export default function Navigation() {
     const pathName = usePathname();
+    const router = useRouter();
     const isBlogPage = pathName.startsWith("/blog");
-    const [active , setActive] = useState(isBlogPage ? "blog" : "home");
-    const [scrolled , setScrolled] = useState(false);
+    
+    const [spy , setSpy] = useState<LinkId>('home');
+    const [hover , setHover] = useState<LinkId | null>(null);
+    const [open , setOpen] = useState(false);
+    const trigger = useRef<HTMLButtonElement>(null);
+    const pending = useRef<string | null>(null);
+
+    const current : LinkId =isBlogPage ? 'blog' : spy;
+    const shown = LINKS.findIndex((l) => l.id === (hover ?? current)) 
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 24);
-        onScroll();
-        window.addEventListener('scroll',onScroll, { passive : true });
-        return () => window.removeEventListener("scroll" , onScroll); 
-    },[]);
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((e) => {
-                    if(e.isIntersecting) setActive(e.target.id);
-                });
-            },
-            { rootMargin : "-45% 0px -45% 0px" }
+        if (isBlogPage) return;
+        const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && setSpy(e.target.id as LinkId)),
+        { rootMargin: '-45% 0px -45% 0px' },
         );
-
-        LINKS.forEach(({ id }) => {
-            const el = document.getElementById(id);
-            if(el) observer.observe(el);
+        SECTION_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) io.observe(el);
         });
-        return () => observer.disconnect();
-    },[]);
+        return () => io.disconnect();
+    }, [isBlogPage]);
 
+    const close = () => setOpen(false);
+
+    // lock page scrolling while the drawer is open
+    useEffect(() => {
+        if (!open) return;
+        const html = document.documentElement;
+        const prev = html.style.overflow;
+        lenisRef.current?.stop();
+        html.style.overflow = 'hidden';
+        return () => {
+        html.style.overflow = prev;
+        lenisRef.current?.start();
+        };
+    }, [open]);
+
+    // Escape closes
+    // Escape closes
+    useEffect(() => {
+        if (!open) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setOpen(false);
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [open]);
+
+
+    const onGo = (e: ReactMouseEvent, id: LinkId) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        pending.current = hrefFor(id, isBlogPage);
+        setOpen(false);
+    };
+
+    const afterClose = () => {
+        const href = pending.current;
+        pending.current = null;
+        setHover(null);
+        if (!href) {
+        trigger.current?.focus({ preventScroll: true });
+        return;
+        }
+        if (href.startsWith('#')) scrollToHash(href);
+        else router.push(href);
+    };
 
     return (
-        <header
-            className= {`fixed  inset-x-0 top-0 z-50  transition-colors duration-500 
-                ${
-                    scrolled ? 'bg-tundra/85 backdrop-blur-md border-b' : ''
-                }`
-            }
-        >
-            <div  className="grid-editorial h-16 items-center lg:h-20">
-                <a
-                    data-intro-logo-target
-                    href={isBlogPage ? "/#home" : "#home"}
-                    aria-label="Tridib Dey — home"
-                    className="col-span-2 flex h-full min-w-0 items-center lg:col-span-3"
+        <MotionConfig reducedMotion="user">
+            <div className="[--drawer-w:min(100vw,clamp(28rem,34vw,36rem))]">
+                <div 
+                    data-open={open}
+                    className="pointer-events-none fixed inset-x-0 top-4 z-[80]"
                 >
-                    <span className="relative block h-14 w-32 overflow-hidden lg:h-18 lg:w-40">
-                        <Image
-                            src="/logo.webp"
-                            alt=""
-                            fill
-                            sizes="(min-width: 1024px) 160px, 128px"
-                            priority
-                            className="scale-[2.0] object-contain"
-                        />
-                    </span>
-                </a>
-
-                <nav 
-                    aria-label="Primary"
-                    className="hidden justify-center gap-10 lg:col-span-6 lg:flex "
-                >
-                    {LINKS.map(({ id , label }) => (
-                        <a 
-                            key={id}
-                            href={
-                                id === "blog"
-                                    ? "/blog"
-                                    : isBlogPage
-                                        ? `/#${id}`
-                                        : `#${id}`
-                            }
-                            aria-current={ active === id ? "true" : undefined }
-                            className={`relative py-2 font-medium transition-all duration-200 hover:text-alps ${
-                                active === id ? "text-lg text-alps" : "text-small text-ink"
-                            }`}
+                    <header
+                        data-open={open}
+                        className="group/pill pointer-events-auto absolute left-1/2 flex h-16 w-[min(92vw,34rem)] -translate-x-1/2 items-center rounded-full border border-[#e8d4ad]/25 bg-[linear-gradient(rgba(248,236,211,0.28),rgba(248,236,211,0.28)),url('/skills/wood.webp')] bg-cover bg-center pl-5 pr-1.5 text-paper shadow-[inset_0_1px_0_rgba(255,225,170,0.16),0_12px_32px_-16px_rgba(0,0,0,0.4)] transition-[translate,width] duration-[800ms] ease-drawer data-[open=true]:translate-x-[calc(1rem_-_50vw)] data-[open=true]:w-[min(34rem,max(12rem,calc(100vw_-_var(--drawer-w)_-_2rem)))] motion-reduce:transition-none"
+                    >
+                        <SiteLink
+                            data-intro-logo-target
+                            href={hrefFor('home',isBlogPage)}
+                            aria-label="Tridib Dey — home"
+                            className="flex h-full min-w-0 shrink-0 items-center" 
                         >
-                            {label}
-                            
-                        </a>
-                    ))}
-                </nav>
+                            <span className="relative block h-12 w-32 overflow-hidden">
+                                <Image src="/logo.webp" alt="" fill sizes='384px' priority className="scale-[3] object-contain  " />
+                            </span>
+                        </SiteLink>
 
-                <a 
-                    href={isBlogPage ? "/#contact" : "#contact"}
-                    className="col-span-2 col-start-3 justify-self-end rounded-full bg-alps px-5 py-2 
-                        text-small font-medium text-paper transition-colors duration-300 
-                        hover:bg-sun hover:text-ink md:col-start-7 lg:col-span-3 lg:col-start-10"
-                >
-                    Lets chat! 
-                </a>
+                        <div className="ml-auto flex items-center">
+                            <div className="flex max-w-[9.5rem] items-center overflow-hidden whitespace-nowrap opacity-100 transition-[max-width,opacity] duration-[800ms] ease-drawer group-data-[open=true]/pill:max-w-0 group-data-[open=true]/pill:opacity-0">
+                                <span aria-hidden className="mr-5 h-6 w-px bg-ink/30" />
+                                <SiteLink
+                                    href={hrefFor('contact', isBlogPage)}
+                                    tabIndex={open ? -1 : undefined}
+                                    className="group/cta flex items-center gap-2 pr-4 font-serif text-[1.05rem] italic text-ink"
+                                >
+                                    Let’s talk
+                                    <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover/cta:translate-x-1" />
+                                </SiteLink>
+                            </div>
+                        </div>
+                        <button
+                            ref={trigger}
+                            type="button"
+                            aria-label={open ? 'Close menu' : 'Open menu'}
+                            aria-expanded={open}
+                            aria-controls="site-menu"
+                            onClick={() => setOpen((o) => !o)}
+                            className="group/burger grid size-11 shrink-0 place-items-center rounded-full bg-ink text-paper transition-transform duration-500 ease-drawer hover:scale-105"
+                        >
+                            <span aria-hidden className="grid gap-[5px]">
+                                <span className="block h-px w-[18px] bg-current transition-transform duration-500 ease-drawer group-hover/burger:-translate-y-px" />
+                                <span className="block h-px w-[18px] bg-current" />
+                                <span className="block h-px w-[18px] bg-current transition-transform duration-500 ease-drawer group-hover/burger:translate-y-px" />
+                            </span>
+                        </button>
+                    </header>
+                </div>
+
+                <AnimatePresence onExitComplete={afterClose}>
+                    {open && (
+                        <motion.div
+                            key="scrim"
+                            aria-hidden
+                            onClick={close}
+                            className="fixed inset-0 z-[55] bg-ink/30"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.6 }}
+                        />
+                    )}
+                    {open && (
+                        <NavDrawer
+                            key="drawer"
+                            shown={shown}
+                            current={current}
+                            onBlog={isBlogPage}
+                            onHover={setHover}
+                            onGo={onGo}
+                            onClose={close}
+                        />
+                    )}
+                </AnimatePresence>
             </div>
-        </header>
+        </MotionConfig>
     );
 }
