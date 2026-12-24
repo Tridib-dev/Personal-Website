@@ -87,7 +87,7 @@ export default function ScrollOutro() {
       ".outro__columns",
       { scale : 1.5, },
       { 
-        scale : 0.58,
+        scale : 0.42,
         duration : 3.1 ,
         ease : "none",
       },
@@ -439,11 +439,6 @@ export default function ScrollOutro() {
                     <p>{Paragraphs[9]}</p>
                     <p className="outro__pullquote">Keep a little room for surprise.</p>
                   </div>
-                  <div className="outro__copy-group outro__copy-group--bottom">
-                    <p>{Paragraphs[3]}</p>
-                    <p>{Paragraphs[2]}</p>
-                    <p>{Paragraphs[6]}</p>
-                  </div>
                 </article>
                 <article className="outro__text-column outro__editorial-item">
                   <div className="outro__copy-group outro__copy-group--top">
@@ -453,50 +448,49 @@ export default function ScrollOutro() {
                   </div>
                   <div className="outro__copy-group outro__copy-group--middle">
                     <p>{Paragraphs[4]}</p>
-                    <p>{Paragraphs[8]}</p>
-                    <p>{Paragraphs[10]}</p>
                   </div>
                   <div className="outro__copy-group outro__copy-group--bottom">
                     <Placeholder label="Something I’m working on" className="outro__image" />
-                    <p>{Paragraphs[0]}</p>
-                    <a className="outro__action" href="#work">Selected work <span aria-hidden>↗</span></a>
                   </div>
                 </article>
                 <article className="outro__text-column outro__editorial-item">
                   <div className="outro__copy-group outro__copy-group--top">
                     <p>{Paragraphs[3]}</p>
                     <Placeholder label="A recent inspiration" className="outro__image" />
-                    <p>{Paragraphs[2]}</p>
                   </div>
                   <div className="outro__copy-group outro__copy-group--middle">
-                    <p>{Paragraphs[10]}</p>
-                    <p className="outro__pullquote">Notice what stays with you.</p>
+                    <p>{Paragraphs[2]}</p>
                   </div>
                   <div className="outro__copy-group outro__copy-group--bottom">
-                    <p>{Paragraphs[4]}</p>
-                    <p>{Paragraphs[8]}</p>
-                    <p className="outro__pullquote">Leave room to play.</p>
+                    <p>{Paragraphs[10]}</p>
+                    <p className="outro__pullquote">Notice what stays with you.</p>
+                    <div className="outro__copy-group outro__copy-group--bottom">
+                      <p>{Paragraphs[8]}</p>
+                    </div>
                   </div>
                 </article>
                 <article className="outro__text-column outro__editorial-item">
                   <div className="outro__copy-group outro__copy-group--top">
-                    <p>{Paragraphs[4]}</p>
-                    <p>{Paragraphs[0]}</p>
-                    <p>{Paragraphs[7]}</p>
+                    <p>{Paragraphs[6]}</p>
+                    <Placeholder label="A detail from my desk" className="outro__image" />
                   </div>
                   <div className="outro__copy-group outro__copy-group--middle">
-                    <p>{Paragraphs[9]}</p>
-                    <p>{Paragraphs[6]}</p>
+                    <p className="outro__pullquote">Leave room to play.</p>
                   </div>
-                  <div className="outro__copy-group outro__copy-group--bottom">
-                    <p>{Paragraphs[1]}</p>
-                    <Placeholder label="A detail from my desk" className="outro__image" />
-                    <a className="outro__action" href="#about">A little about me <span aria-hidden>↗</span></a>
-                  </div>
+                  <a className="outro__action" href="#about">
+                    A little about me <span aria-hidden>↗</span>
+                  </a>
                 </article>
               </div>
             </div>
           </div>
+        </div>
+
+        <div aria-hidden className="outro__ornaments">
+          <span className="outro__ornament-line outro__ornament-line--upper" />
+          <span className="outro__ornament-line outro__ornament-line--lower" />
+          <span className="outro__ornament-circle outro__ornament-circle--left" />
+          <span className="outro__ornament-circle outro__ornament-circle--right" />
         </div>
 
         <p className="outro__carry" aria-label={OUTRO_LINES.join(" ")}>
