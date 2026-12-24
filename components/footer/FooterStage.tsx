@@ -86,26 +86,17 @@ export default function FooterStage({ children }: { children: React.ReactNode })
       }
 
       if (!still) {
-        gsap.fromTo(
-          '[data-wordmark-art]',
-          { clipPath: 'inset(100% 0% 0% 0%)' },
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 1.1,
+        const rising = el.querySelectorAll<HTMLElement>('[data-rise]');
+        if (rising.length) {
+          gsap.from(rising, {
+            y: 24,
+            opacity: 0,
+            duration: 0.9,
             ease: 'power3.out',
-            clearProps: 'clipPath',
-            scrollTrigger: { trigger: el, start: 'top 80%', once: true },
-          },
-        );
-
-        gsap.from('[data-rise]', {
-          y: 24,
-          opacity: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-          stagger: 0.08,
-          scrollTrigger: { trigger: el, start: 'top 70%', once: true },
-        });
+            stagger: 0.08,
+            scrollTrigger: { trigger: el, start: 'top 70%', once: true },
+          });
+        }
 
         gsap.utils
           .toArray<HTMLElement>('[data-bird-parallax]')
