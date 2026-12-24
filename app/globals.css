@@ -485,7 +485,7 @@ html:has(.home-page) {
 .outro { 
   position: relative; 
   z-index: 2; 
-  height: 340svh; 
+  height: 520svh; 
   background: #e22424; 
 }
 
@@ -787,8 +787,8 @@ html:has(.home-page) {
 
 .outro__eyebrow { 
   color: rgb(248 246 241 / .72); 
-  font-family: var(--font-mono-plex), monospace; 
-  font-size: var(--text-label); 
+  font-family: var(--font-serif), monospace; 
+  font-size: var(--text-xl); 
   letter-spacing: .08em; 
 }
 
@@ -942,6 +942,51 @@ a:hover {
 }
 
 
+.outro__ornaments {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.outro__ornament-line {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgb(248 246 241 / 0.24);
+}
+
+.outro__ornament-circle {
+  position: absolute;
+  width: clamp(18rem, 30vw, 38rem);
+  aspect-ratio: 1;
+  border: 1px dashed rgb(248 246 241 / 0.24);
+  border-radius: 50%;
+}
+
+.outro__ornament-line--upper { 
+  top: 24%; 
+}
+
+.outro__ornament-line--lower { 
+  top: 76%; 
+}
+
+
+.outro__ornament-circle--left {
+  top: -18rem;
+  left: -20rem;
+}
+
+.outro__ornament-circle--right {
+  top: 42%;
+  right: -20rem;
+}
+
+
+
 @media (max-width: 640px) {
   .stage-red > div { 
     min-height: 78svh; 
@@ -1026,6 +1071,23 @@ a:hover {
     width: 86px; 
     height: 32px; 
     font-size: .5rem; 
+  }
+
+  .outro__ornament-line--upper { top: 28%; }
+  .outro__ornament-line--lower { top: 72%; }
+
+  .outro__ornament-circle {
+    width: 18rem;
+  }
+
+  .outro__ornament-circle--left {
+    top: -12rem;
+    left: -13rem;
+  }
+
+  .outro__ornament-circle--right {
+    top: 48%;
+    right: -13rem;
   }
 }
 
