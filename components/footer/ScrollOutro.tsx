@@ -22,7 +22,7 @@ const Paragraphs = [
   "Next i am gonna taach mu=yself computer visiion cause i think it ould be so cool to build small projects that will help me with daily lifde activities , so iam gonna learn opencv and realted tools next. Stay tuned for more tales from me",
 ];
 
-const asciiRamp = " .:-~=+*`#%$&@";
+const asciiRamp = " .:-~=+*`#%$";
 
 export default function ScrollOutro() {
   const root = useRef<HTMLElement>(null);
@@ -87,7 +87,7 @@ export default function ScrollOutro() {
       ".outro__columns",
       { scale : 1.5, },
       { 
-        scale : 0.72,
+        scale : 0.58,
         duration : 3.1 ,
         ease : "none",
       },
