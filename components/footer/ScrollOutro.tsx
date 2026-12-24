@@ -36,7 +36,7 @@ export default function ScrollOutro() {
   useGSAP(() => {
     if(!root.current) return;
 
-    gsap.set(".outro__carry",{ clearProps : "trasform,backgroundColor,top,left" });
+    gsap.set(".outro__carry",{ clearProps : "transform,backgroundColor,top,left" });
 
     const timeline = gsap.timeline({
       scrollTrigger : {
@@ -188,7 +188,7 @@ export default function ScrollOutro() {
         autoAlpha : 0,
         duration : 0.16,
         onStart : () => root.current?.dispatchEvent( new Event("outro:dither-stop")),
-        onReverseComplete : () => root.current?.dispatchEvent(new Event("outr:dither-start")),
+        onReverseComplete : () => root.current?.dispatchEvent(new Event("outro:dither-start")),
       },
       6.18,
     );
@@ -218,7 +218,7 @@ export default function ScrollOutro() {
     );
 
     timeline.fromTo(
-      ".outro__bottom_shade",
+      ".outro__bottom-shade",
       { autoAlpha : 0 },
       { autoAlpha : 1 , duration : 0.35, ease : "none" },
       6.35,
@@ -283,7 +283,7 @@ export default function ScrollOutro() {
       const bounds = screen.getBoundingClientRect();
       const scaleX = mask.width / bounds.width;
       const scaleY = mask.height / bounds.height;
-      const text = section.querySelectorAll<HTMLElement>(".outro__carry, .outr__text-column p");
+      const text = section.querySelectorAll<HTMLElement>(".outro__carry, .outro__text-column p");
 
 
       text.forEach((e) => {
@@ -423,7 +423,7 @@ export default function ScrollOutro() {
   },[]);
 
   return (
-    <section ref={root} id="contact" data-outro-root className="outro" aria-label="a few more things befre u go">
+    <section ref={root} id="contact" data-outro-root className="outro" aria-label="A few more things before you go">
       <div className="outro__screen">
         <div className="outro__paper paper-desk">
           <div className="outro__columns">
@@ -469,7 +469,7 @@ export default function ScrollOutro() {
                     <p>{Paragraphs[2]}</p>
                   </div>
                   <div className="outro__copy-group outro__copy-group--middle">
-                    <p>{Paragraphs[11]}</p>
+                    <p>{Paragraphs[10]}</p>
                     <p className="outro__pullquote">Notice what stays with you.</p>
                   </div>
                   <div className="outro__copy-group outro__copy-group--bottom">
@@ -485,7 +485,7 @@ export default function ScrollOutro() {
                     <p>{Paragraphs[7]}</p>
                   </div>
                   <div className="outro__copy-group outro__copy-group--middle">
-                    <p>{Paragraphs[12]}</p>
+                    <p>{Paragraphs[9]}</p>
                     <p>{Paragraphs[6]}</p>
                   </div>
                   <div className="outro__copy-group outro__copy-group--bottom">
@@ -575,7 +575,7 @@ export default function ScrollOutro() {
               />
               <div className="outro__credits">&copy; Tridib Dey 2026</div>
               <div className="outro__ticker" aria-hidden>
-                <div className="outr__ticker-track">
+                <div className="outro__ticker-track">
                   {
                     ["Haven" , "CampFire" , "CrossRoads" , "BobaBash"].map((l , i) => (
                       <Placeholder 
