@@ -22,6 +22,7 @@ const Paragraphs = [
   "Next i am gonna taach mu=yself computer visiion cause i think it ould be so cool to build small projects that will help me with daily lifde activities , so iam gonna learn opencv and realted tools next. Stay tuned for more tales from me",
 ];
 
+const asciiRamp = " .:-~=+*`#%$&@";
 
 export default function ScrollOutro() {
   const root = useRef<HTMLElement>(null);
@@ -245,6 +246,179 @@ export default function ScrollOutro() {
   },{ scope : root },);
 
   useEffect(() => {
+    const section = root.current;
+    const media = video.current;
+    const canvas = dither.current;
+    const screen = section?.querySelector<HTMLElement>(".outro__screen");
+    const context = canvas?.getContext("2d", { willReadFrequently : true });
+
+    if(!section || !screen || !media || !canvas || !context ) return;
+
+    const cell = 8;
+    const cols = Math.max(24, Math.round(screen.clientWidth / 16));
+    const rows = Math.max(32, Math.round(screen.clientHeight / 16));
+    const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    const source = document.createElement("canvas");
+    const sourceContext = source.getContext("2d", {  willReadFrequently : true });
+    if(!sourceContext) return;
+    source.width = cols;
+    source.height = rows;
+    canvas.width = cols * cell;
+    canvas.height = rows * cell;
+    let frame = 0;
+    let lastPaint = 0;
+    let inView = false;
+    let painting = false;
+    let textMask :  Uint8ClampedArray | null = null;
+
+
+    const buildTextMask = () => {
+      const mask = document.createElement("canvas");
+      mask.width = canvas.width;
+      mask.height = canvas.height;
+      const maskContext = mask.getContext("2d");
+      if(!maskContext) return null;
+
+
+      const bounds = screen.getBoundingClientRect();
+      const scaleX = mask.width / bounds.width;
+      const scaleY = mask.height / bounds.height;
+      const text = section.querySelectorAll<HTMLElement>(".outro__carry, .outr__text-column p");
+
+
+      text.forEach((e) => {
+        const walker = document.createTreeWalker(e , NodeFilter.SHOW_TEXT);
+        let node = walker.nextNode();
+
+        while(node) {
+          const content = node.textContent ?? "";
+          const style = getComputedStyle(node.parentElement ?? e);
+          const size = parseFloat(style.fontSize) * scaleY;
+
+          maskContext.font = `${style.fontStyle} ${style.fontWeight} ${size}px ${style.fontFamily}`;
+          maskContext.textBaseline = "top";
+          const range = document.createRange();
+
+          for (let index = 0; index < content.length; index++) {
+            range.setStart(node, index);
+            range.setEnd(node , index + 1);
+
+            const rect = range.getBoundingClientRect();
+            if(!rect.width || !rect.height || content[index].trim() === "") continue;
+            maskContext.fillText(
+              content[index],
+              (rect.left - bounds.left) * scaleX,
+              (rect.top - bounds.top) * scaleY,
+            );
+          }
+          node = walker.nextNode();
+        }
+      });
+
+      return maskContext.getImageData(0, 0 , mask.width , mask.height).data;
+    };
+
+    const paint = (time : number) => {
+      if(!painting || !inView) return;
+      frame = requestAnimationFrame(paint);
+      if(time - lastPaint < 55 || media.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+      lastPaint = time;
+
+      sourceContext.drawImage(media, 0, 0, cols, rows);
+      const pixels = sourceContext.getImageData(0, 0, cols, rows);
+      const data = pixels.data;
+      if(!textMask) textMask = buildTextMask();
+      const radius = ditherProgress.current.value * 0.8;
+      const feather = 0.035;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      const body = section.querySelector<HTMLElement>(".outro__text-column");
+      const fontSize = parseFloat(getComputedStyle(body ?? section).fontSize) * canvas.width/screen.clientWidth;
+      context.font = `${fontSize}px ui-monospace, monospace`;
+      context.textBaseline = "top";
+      for(let y = 0; y < rows; y++) {
+        for(let x = 0; x < cols ; x++) {
+          const index = (y * cols + x) * 4;
+          const nx = (x + 0.5) / cols - 0.5;
+          const ny = (y + 0.5) / rows - 0.5;
+          const distance = Math.sqrt(nx * nx + ny * ny);
+          const coverage = Math.max(0, Math.min(1, (radius + feather - distance) / (feather * 2)));
+          const pattern = bayer[(y % 4) * 4 + (x % 4)] / 16;
+          const roughEdge = (((x * 17 + y * 29) % 11) / 10 - 0.5) * 0.05;
+          const pixelEdge = (pattern - 0.5) * 0.07;
+          const colorRadius = colorReveal.current.value * 0.82;
+          const isColorPixel = colorReveal.current.value > 0 && distance <= colorRadius + roughEdge + pixelEdge;
+
+          const threshold = (pattern - 0.5) * 48;
+          const red = Math.max(0, Math.min(255, Math.round((data[index] + threshold) / 64) * 64));
+          const green = Math.max(0, Math.min(255, Math.round((data[index + 1] + threshold) / 64) * 64));
+          const blue = Math.max(0, Math.min(255, Math.round((data[index + 2] + threshold) / 64) * 64));
+          const luminance = (red * 0.299 + green * 0.587 + blue * 0.114) / 255;
+          const glyph = asciiRamp[Math.floor((1 - luminance) * (asciiRamp.length - 1))];
+
+          const px = x * cell;
+          const py = y * cell;
+
+          if(isColorPixel) {
+            context.globalAlpha = 1;
+            context.fillStyle = `rgb(${red} ${green} ${blue})`;
+            context.fillRect(px, py , cell , cell);
+            continue;
+          }
+          if(coverage === 0) continue;
+
+          const maskIndex = ((py + cell / 2) * canvas.width + px + cell / 2) * 4 + 3;
+          const isText = (textMask?.[maskIndex] ?? 0) > 0;
+
+          context.globalAlpha = coverage;
+          if(isText) {
+            context.fillStyle = "#f1e5ce";
+            context.fillRect(px, py, cell, cell);
+          }
+
+          if(glyph !== " "){
+            context.fillStyle= `rgb(${red} ${green} ${blue})`;
+            context.fillText(glyph, px, py);
+          }
+        }
+      }
+      context.globalAlpha = 1;
+
+    };
+
+    const startPainting = () => {
+      painting = true;
+      if(inView && !frame) frame = requestAnimationFrame(paint); 
+    };
+
+    const stopPainting = () => {
+      painting = false;
+      cancelAnimationFrame(frame);
+      frame = 0; 
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if(inView) {
+        media.play().catch(() =>  undefined);
+        if(painting && !frame) frame = requestAnimationFrame(paint);
+      } else {
+        media.pause();
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }, { threshold : 0.01 });
+
+    section.addEventListener("outro:dither-start",startPainting);
+    section.addEventListener("outro:dither-stop", stopPainting);
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      section.removeEventListener("outro:dither-start", startPainting);
+      section.removeEventListener("outro:dither-stop", stopPainting);
+      stopPainting();
+      media.pause();
+    }; 
 
   },[]);
 
