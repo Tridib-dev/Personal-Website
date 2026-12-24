@@ -526,7 +526,7 @@ export default function ScrollOutro() {
         <div className="outro__video">
           <video 
             ref={video} 
-            src="/temp/bideo.mp4" 
+            src="/temp/video.mp4" 
             className="outro__footage" 
             muted 
             loop 
