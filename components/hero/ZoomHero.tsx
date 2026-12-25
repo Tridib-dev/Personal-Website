@@ -1,0 +1,231 @@
+"use client";
+
+import { ArrowUpRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import Image from 'next/image';
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+
+
+const ART = {
+  w: 3840,
+  h: 2160, 
+};
+const CRT_SCALE = 2000 / 2500;
+const CRT = {
+  x : 920,
+  y: 420,
+  w : 2000,
+  h : 2000,
+};
+
+const SCREEN = {
+  x : CRT.x + 745 * CRT_SCALE, 
+  y : CRT.y + 278 * CRT_SCALE, 
+  w : 970 * CRT_SCALE,
+  h : 595 * CRT_SCALE,
+};
+
+const ZOOM : [number , number] = [0.04 , 0.72];
+const LOOK : [number , number] = [0.1 , 0.72];
+const POWER : [number , number] = [0.24 , 0.68];
+const SETTLE : [number , number] = [0.76 , 0.96];
+const READY = 0.9;
+
+const clamp = (
+  value : number, 
+  min : number , 
+  max : number
+) => Math.min(max, Math.max(min, value));
+
+const range = (
+  value : number , 
+  [start , end]: readonly [number , number]) => clamp((value - start) / (end - start) , 0, 1);
+
+const lerp = (
+  start : number, 
+  end : number , 
+  progress: number
+) => start + (end - start) * progress;
+
+const ease = (progress : number) => 
+  progress < 0.5
+    ? 4 * progress * progress * progress
+    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+
+export default function ZoomHero() {
+  const section = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const world = useRef<HTMLDivElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  const crt = useRef<HTMLDivElement>(null);
+  const ui = useRef<HTMLDivElement>(null);
+  const hint = useRef<HTMLParagraphElement>(null);
+
+
+  useEffect(() => {
+    const sectionEl = section.current;
+    const stageEl = stage.current;
+    const worldEl = world.current;
+    const sceneEl = scene.current
+    const crtEl = crt.current;
+    const uiEl = ui.current;
+    const hintEl = hint.current;
+
+    if(!sectionEl || !stageEl || !worldEl || !sceneEl || !crtEl || !uiEl || !hintEl) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let vw = 0;
+    let vh = 0;
+    let startScale = 1;
+    let endScale = 1;
+    let target = reduce ? 1 : 0;
+    let shown = target;
+    let last = -1;
+    let ready = false;
+
+    const measure = () => {
+      vw = stageEl.clientWidth;
+      vh = stageEl.clientHeight;
+      startScale = Math.max(vw / ART.w, vh / ART.h );
+      endScale = Math.max(vw / SCREEN.w , vh / SCREEN.h);
+      sceneEl.style.width = `${vw}px`;
+      sceneEl.style.height = `${vh}px`;
+    };
+
+
+    const render = ( progress : number ) => {
+      const zoom = ease(range(progress, ZOOM));
+      const look = ease(range(progress, LOOK));
+      const scale = startScale * Math.pow(endScale / startScale, zoom);
+      const cx = lerp(ART.w / 2 , SCREEN.x + SCREEN.w / 2, look);
+      const cy = lerp(ART.h / 2 , SCREEN.y + SCREEN.h / 2, look);
+
+      worldEl.style.transform = `translate3d(${vw / 2 - cx * scale}px, ${vh/2 - cy * scale}px, 0) scale(${scale})`;
+
+      const fit  = Math.max(SCREEN.w / vw , SCREEN.h / vh);
+      sceneEl.style.transform = `translate3d(${(SCREEN.w - vw * fit) / 2}px, ${(SCREEN.h - vh * fit) / 2}px, 0) scale(${fit})`;
+      sceneEl.style.opacity = String(0.9 + range(progress , POWER) * 0.1);
+      crtEl.style.opacity = String(1 - ease(range(progress, SETTLE)));
+      hintEl.style.opacity = String(1 - range(progress , [0 , 0.05]));
+
+      const isReady = progress >= READY;
+      if( isReady !== ready) {
+        ready = isReady;
+        uiEl.toggleAttribute('inert', !isReady);
+        uiEl.style.pointerEvents = isReady ? 'auto' : 'none';
+      }
+    };
+
+    measure();
+    render(shown);
+
+    const tick = (_time : number, delta: number) => {
+      shown += (target - shown) * (1 - Math.exp((-delta / 1000) * 12));
+      if(Math.abs(target - shown) < 0.0002) shown = target;
+      if(shown === last) return;
+      last = shown;
+      render(shown);
+    };
+    gsap.ticker.add(tick);
+
+    const trigger = ScrollTrigger.create({
+      trigger : sectionEl,
+      start : 'top top',
+      end : 'bottom bottom',
+      onUpdate: (self) => {
+        target = self.progress;
+      },
+      onRefresh: (self) => {
+        measure();
+        if (!reduce) target = shown = self.progress;
+        last = -1;
+      },
+    });
+
+    return () => {
+      gsap.ticker.remove(tick);
+      trigger.kill();
+    };
+
+  },[]);
+
+
+  return (
+    <section ref={section} id='gate' aria-label="welcome" className="relative bg-paper motion-safe:h-[420vh]">
+      <div ref={stage} className="sticky top-0 h-screen overflow-hidden bg-paper">
+        <div
+          ref={world}
+          className="absolute left-0 top-0 origin-top-left will-change-transform"
+          style={{
+            width : ART.w,
+            height : ART.h,
+          }}
+        >
+          <Image
+            src="/illustrations/1.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            priority
+            draggable={false}
+            className="object-cover select-none"
+          />
+          <Image
+            src="/illustrations/crt.webp"
+            alt=""
+            aria-hidden
+            width={2500}
+            height={2500}
+            priority
+            draggable={false}
+            className="absolute max-w-none select-none"
+            style={{
+              left : CRT.x,
+              top : CRT.y,
+              width : CRT.w,
+              height : CRT.h,
+              filter : 'drop-shadow(0 36px 32px rgba(32, 28, 20, 0.4)) brightness(0.92) saturate(0.88)',
+            }}
+          />
+
+          <div
+            className="absolute origin-top-left overflow-hidden bg-alps text-paper"
+            style={{
+              left : SCREEN.x,
+              top: SCREEN.y,
+              width : SCREEN.w,
+              height : SCREEN.h,
+            }}
+          >
+            <div ref={scene} className="absolute left-0 top-0 origin-top-left bg-alps text-paper opacity-0">
+              <div
+                ref={crt}
+                aria-hidden
+                className="pointer-events-none absolute inset-0 z-10"
+                style={{
+                  background : 
+                    'repeating-linear-gradient(0deg, rgba(0,0,0,0.1) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.28) 100%)',
+                }}
+              />
+              <div
+                ref={ui}
+                inert
+                className="pointer-events-none absolute inset-0 z-20 flex -translate-y-[3%] flex-col items-center justify-center gap-7 px-6 text-center"
+              >
+                <p className="font-mono text-[clamp(1.1rem,1.8vw,1.65rem)] uppercase tracking-[0.14em] text-paper/70">
+                  Welcome folks
+                </p>
+                <h1
+                  className="w-full max-w-none whitespace-nowrap font-serif text-[clamp(2rem,4.5vw,5rem)] leading-[1.05]"
+                >
+                  Wanna jump into my story ^_^
+                </h1>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
