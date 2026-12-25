@@ -109,7 +109,12 @@ html {
   overflow-x: clip;
 
   scroll-behavior: smooth;
+  scrollbar-width: none;
   scroll-padding-top: 5rem;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
