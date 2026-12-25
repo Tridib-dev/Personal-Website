@@ -113,17 +113,23 @@ export default function AboutSection() {
         const outroScene = section.querySelector<HTMLElement>("[data-about-outro]");
         const githubPlaceholder = section.querySelector<HTMLElement>("[data-github-placeholder]");
         const introPrompt = section.querySelector<HTMLElement>("[data-intro-prompt]");
+        
+
+        
 
         if(
           !wash || !layout || !track || !verticalRule ||
           !horizontalRule || !crosshair || !sidebar || !mainPane || !outroScene ||
           !githubPlaceholder || !introPrompt
         ) return;
+        const introWords = introPrompt.querySelectorAll<HTMLElement>("[data-intro-word]");
 
+        gsap.set(introWords, { autoAlpha: 0, y: 18 });
         gsap.set(wash , {
           scaleY : 0,
           transformOrigin : "top center",
         });
+        
         gsap.set(layout , { autoAlpha : 0 , y : 42 });
         gsap.set(outroScene, {
           xPercent : -50,
@@ -158,16 +164,27 @@ export default function AboutSection() {
         const introStart = 0.75;
 
         timeline.fromTo(
-          introPrompt,
-          { autoAlpha : 0 , y : 16},
-          { autoAlpha : 1 , y : 0 , duration : 0.28 , ease : "power2.out"},
+          introWords,
+          { autoAlpha: 0, y: 18 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.2,
+            stagger: 0.035,
+            ease: "power2.out",
+          },
           0,
         );
 
         timeline.to(
-          introPrompt,
-          { autoAlpha : 0 , y : -12 , duration : 0.25 },
-          0.45,
+          introWords,
+          {
+            autoAlpha: 0,
+            y: -10,
+            duration: 0.2,
+            stagger: 0.012,
+          },
+          0.5,
         );
 
         // intro
@@ -331,9 +348,19 @@ export default function AboutSection() {
 
           <p
             data-intro-prompt
-            className="pointer-events-none absolute left-0 right-0 top-[38%] z-20 -translate-y-1/2 px-6 text-center font-serif text-[clamp(1.1rem,1.9vw,2.25rem)] text-alps opacity-0"
+            aria-label="So, you wanna know more about me? ^_^"
+            className="pointer-events-none absolute left-0 right-0 top-[28%] z-20 -translate-y-1/2 px-6 text-center font-serif text-4xl text-moss"
           >
-            So, you wanna know more about me? ^_^
+            {"So, you wanna know more about me? ^_^".split(" ").map((word, index) => (
+              <span
+                key={`${word}-${index}`}
+                data-intro-word
+                aria-hidden="true"
+                className="mr-[0.22em] inline-block"
+              >
+                {word}
+              </span>
+            ))}
           </p>
 
           {/* Final dark About layout. */}
