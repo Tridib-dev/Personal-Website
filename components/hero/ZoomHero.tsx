@@ -207,13 +207,18 @@ export default function ZoomHero() {
                 inert
                 className="pointer-events-none absolute inset-0 z-20 flex -translate-y-[3%] flex-col items-center justify-center gap-7 px-6 text-center"
               >
-                <p className="font-mono text-[clamp(1.4rem,2vw,1.9rem)] font-medium uppercase tracking-[0.1em] text-paper/90">
+                <h3 className="font-mono text-[clamp(1.4rem,2vw,1.9rem)] font-medium uppercase tracking-[0.1em] text-paper/90">
                   Welcome folks
-                </p>
+                </h3>
                 <h1
                   className="w-full max-w-none whitespace-nowrap font-serif text-[clamp(2rem,4.5vw,5rem)] leading-[1.05]"
                 >
-                  Wanna jump into my story ^_^
+                  Wanna jump into my story
+                </h1>
+                <h1
+                  className="w-full max-w-none whitespace-nowrap font-serif text-[clamp(2rem,4.5vw,5rem)] leading-[1.05]"
+                >
+                  ^_^
                 </h1>
               </div>
             </div>
