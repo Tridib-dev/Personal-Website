@@ -1,6 +1,6 @@
+
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import Image from 'next/image';
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -25,11 +25,11 @@ const SCREEN = {
   h : 595 * CRT_SCALE,
 };
 
-const ZOOM : [number , number] = [0.04 , 0.72];
-const LOOK : [number , number] = [0.1 , 0.72];
+const ZOOM : [number , number] = [0.04 , 0.84];
+const LOOK : [number , number] = [0.12 , 0.84];
 const POWER : [number , number] = [0.24 , 0.68];
 const SETTLE : [number , number] = [0.76 , 0.96];
-const READY = 0.9;
+const READY = 0.92;
 
 const clamp = (
   value : number, 
@@ -60,7 +60,6 @@ export default function ZoomHero() {
   const scene = useRef<HTMLDivElement>(null);
   const crt = useRef<HTMLDivElement>(null);
   const ui = useRef<HTMLDivElement>(null);
-  const hint = useRef<HTMLParagraphElement>(null);
 
 
   useEffect(() => {
@@ -70,9 +69,8 @@ export default function ZoomHero() {
     const sceneEl = scene.current
     const crtEl = crt.current;
     const uiEl = ui.current;
-    const hintEl = hint.current;
 
-    if(!sectionEl || !stageEl || !worldEl || !sceneEl || !crtEl || !uiEl || !hintEl) return;
+    if(!sectionEl || !stageEl || !worldEl || !sceneEl || !crtEl || !uiEl) return;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let vw = 0;
@@ -107,7 +105,6 @@ export default function ZoomHero() {
       sceneEl.style.transform = `translate3d(${(SCREEN.w - vw * fit) / 2}px, ${(SCREEN.h - vh * fit) / 2}px, 0) scale(${fit})`;
       sceneEl.style.opacity = String(0.9 + range(progress , POWER) * 0.1);
       crtEl.style.opacity = String(1 - ease(range(progress, SETTLE)));
-      hintEl.style.opacity = String(1 - range(progress , [0 , 0.05]));
 
       const isReady = progress >= READY;
       if( isReady !== ready) {
@@ -157,10 +154,7 @@ export default function ZoomHero() {
         <div
           ref={world}
           className="absolute left-0 top-0 origin-top-left will-change-transform"
-          style={{
-            width : ART.w,
-            height : ART.h,
-          }}
+          style={{ width: ART.w, height: ART.h }}
         >
           <Image
             src="/illustrations/1.webp"
@@ -213,7 +207,7 @@ export default function ZoomHero() {
                 inert
                 className="pointer-events-none absolute inset-0 z-20 flex -translate-y-[3%] flex-col items-center justify-center gap-7 px-6 text-center"
               >
-                <p className="font-mono text-[clamp(1.1rem,1.8vw,1.65rem)] uppercase tracking-[0.14em] text-paper/70">
+                <p className="font-mono text-[clamp(1.4rem,2vw,1.9rem)] font-medium uppercase tracking-[0.1em] text-paper/90">
                   Welcome folks
                 </p>
                 <h1
