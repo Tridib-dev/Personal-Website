@@ -219,9 +219,9 @@ export default function ZoomHero() {
       holesB.style.strokeDashoffset = String(travel);
     };
 
-    const render = ( progress : number ) => {
-      const zoom = ease(range(progress, PHASE.zoom));
-      const look = ease(range(progress, PHASE.look));
+    const render = ( p : number ) => {
+      const zoom = ease(range(p, PHASE.zoom));
+      const look = ease(range(p, PHASE.look));
       const scale = startScale * Math.pow(endScale / startScale, zoom);
       const cx = lerp(ART.w / 2 , SCREEN.x + SCREEN.w / 2, look);
       const cy = lerp(ART.h / 2 , SCREEN.y + SCREEN.h / 2, look);
@@ -325,10 +325,11 @@ export default function ZoomHero() {
       }
     };
 
-    const io = new IntersectionObserver(([e]) => (
-      run(e.isIntersecting) , 
-      { rootMargin : "20% opx" }
-    ));
+    
+    const io = new IntersectionObserver(
+      ([entry]) => run(entry.isIntersecting),
+      { rootMargin: '20% 0px' },
+    );
     io.observe(sectionEl);
 
     const trigger = ScrollTrigger.create({
@@ -350,7 +351,7 @@ export default function ZoomHero() {
     });
 
 
-    
+
     return () => {
       alive = false;
       run(false);
@@ -362,8 +363,16 @@ export default function ZoomHero() {
 
 
   return (
-    <section ref={section} id='gate' aria-label="welcome" className="relative bg-paper motion-safe:h-[420vh]">
-      <div ref={stage} className="sticky top-0 h-screen overflow-hidden bg-paper">
+    <section 
+      ref={section} 
+      id='gate' 
+      aria-label="welcome" 
+      className="relative bg-paper motion-safe:h-[620vh]"
+    >
+      <div 
+        ref={stage} 
+        className="sticky top-0 h-screen overflow-hidden bg-paper"
+      >
         <div
           ref={world}
           className="absolute left-0 top-0 origin-top-left will-change-transform"
@@ -397,47 +406,24 @@ export default function ZoomHero() {
           />
 
           <div
-            className="absolute origin-top-left overflow-hidden bg-alps text-paper"
+            aria-hidden
+            className="absolute bg-alps"
             style={{
               left : SCREEN.x,
               top: SCREEN.y,
               width : SCREEN.w,
               height : SCREEN.h,
             }}
-          >
-            <div ref={scene} className="absolute left-0 top-0 origin-top-left bg-alps text-paper opacity-0">
-              <div
-                ref={crt}
-                aria-hidden
-                className="pointer-events-none absolute inset-0 z-10"
-                style={{
-                  background : 
-                    'repeating-linear-gradient(0deg, rgba(0,0,0,0.1) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.28) 100%)',
-                }}
-              />
-              <div
-                ref={ui}
-                inert
-                className="pointer-events-none absolute inset-0 z-20 flex -translate-y-[3%] flex-col items-center justify-center gap-7 px-6 text-center"
-              >
-                <h3 className="font-mono text-[clamp(1.4rem,2vw,1.9rem)] font-medium uppercase tracking-[0.1em] text-paper/90">
-                  Welcome folks
-                </h3>
-                <h1
-                  className="w-full max-w-none whitespace-nowrap font-serif text-[clamp(2rem,4.5vw,5rem)] leading-[1.05]"
-                >
-                  Wanna jump into my story
-                </h1>
-                <h1
-                  className="w-full max-w-none whitespace-nowrap font-serif text-[clamp(2rem,4.5vw,5rem)] leading-[1.05]"
-                >
-                  ^_^
-                </h1>
-              </div>
-            </div>
-          </div>
+          />
+        </div>
+
+        <div 
+          ref={scene}
+          className="pointer-events-none absolute left-0 origin-top-left overflow-hidden bg-alps text-paper"
+        >
+          <HeroScene />
         </div>
       </div>
     </section>
-  )
+  );
 }
