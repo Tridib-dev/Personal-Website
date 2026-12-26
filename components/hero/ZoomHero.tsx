@@ -25,62 +25,86 @@ const SCREEN = {
   h : 595 * CRT_SCALE,
 };
 
-const ZOOM : [number , number] = [0.04 , 0.84];
-const LOOK : [number , number] = [0.12 , 0.84];
-const POWER : [number , number] = [0.24 , 0.68];
-const SETTLE : [number , number] = [0.76 , 0.96];
-const READY = 0.92;
-
-const clamp = (
-  value : number, 
-  min : number , 
-  max : number
-) => Math.min(max, Math.max(min, value));
-
-const range = (
-  value : number , 
-  [start , end]: readonly [number , number]) => clamp((value - start) / (end - start) , 0, 1);
-
-const lerp = (
-  start : number, 
-  end : number , 
-  progress: number
-) => start + (end - start) * progress;
-
-const ease = (progress : number) => 
-  progress < 0.5
-    ? 4 * progress * progress * progress
-    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-
+const mod = (n : number , m : number) => (
+  ((n % m) + m) % m
+);
 
 export default function ZoomHero() {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const scene = useRef<HTMLDivElement>(null);
-  const crt = useRef<HTMLDivElement>(null);
-  const ui = useRef<HTMLDivElement>(null);
 
 
   useEffect(() => {
     const sectionEl = section.current;
     const stageEl = stage.current;
     const worldEl = world.current;
-    const sceneEl = scene.current
-    const crtEl = crt.current;
-    const uiEl = ui.current;
-
-    if(!sectionEl || !stageEl || !worldEl || !sceneEl || !crtEl || !uiEl) return;
-
+    const sceneEl = scene.current;
+    if(!sectionEl || !stageEl || !worldEl || !sceneEl ) return;
+    
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const one = <T extends HTMLElement | SVGElement>(sel : string) => sceneEl.querySelector(sel) as T;
+    const all = <T extends HTMLElement | SVGElement>(sel : string) => Array.from(sceneEl.querySelectorAll(sel)) as T[];
+
+    const welcome = one<HTMLElement>('[data-welcome]');
+    const crt = one<HTMLElement>('[data-crt]');
+    
+    const marks = all('[data-mark]');
+    const typedEl = one<HTMLElement>('[data-typed]');
+    
+    const wordL = one<HTMLElement>('[data-word-l]');
+    const wordR = one<HTMLElement>('[data-word-r]');
+    
+    const riseL = one<HTMLElement>('[data-rise-l]');
+    const riseR = one<HTMLElement>('[data-rise-r]');
+    
+    const portrait = one<HTMLElement>('[data-portrait]');
+    
+    const sides = all('[data-side]');
+    
+    const reelEl = one<HTMLElement>('[data-reel]');
+    const reelSvg = one<SVGSVGElement>('[data-reel-svg]');
+    
+    const body = one<SVGPathElement>('[data-reel-body]');
+    
+    const holesA = one<SVGPathElement>('[data-reel-holes-a]');
+    const holesB = one<SVGPathElement>('[data-reel-holes-b]');
+
+    const tiles = all<HTMLElement>('[data-tile]');
+
     let vw = 0;
     let vh = 0;
+    let u = 1;
     let startScale = 1;
     let endScale = 1;
+    let gapMax = 0;
+    let leftTitleShift = 0;
+
+
+    let reelH =0;
+    let pitch = 0;
+    let loop = 0;
+    let photoW = 0;
+    let photoH = 0;
+    let rise = 0;
+    let travelMax = 0;
+
+
+    let centreY : (x : number) => number = () => 0;
+    let slopeAt : (x : number) => number = () => 0;
+
     let target = reduce ? 1 : 0;
     let shown = target;
     let last = -1;
-    let ready = false;
+    let typedCount = 0;
+    let typing = false;
+    let lastTyped = '\u0000';
+    let lastBlink = -1;
+    let covered = false
+
+
 
     const measure = () => {
       vw = stageEl.clientWidth;
