@@ -244,7 +244,6 @@ export default function ZoomHero() {
         covered = nowCovered;
         worldEl.style.visibility = covered ? 'hidden' : 'visible';
       }
-
       crt.style.opacity = String(1 - ease(range(p,PHASE.settle)));
 
       const out = ease(range(p, PHASE.welcomeOut));
@@ -367,7 +366,7 @@ export default function ZoomHero() {
       ref={section} 
       id='gate' 
       aria-label="welcome" 
-      className="relative bg-paper motion-safe:h-[620vh]"
+      className="relative bg-paper motion-safe:h-[600vh]"
     >
       <div 
         ref={stage} 
