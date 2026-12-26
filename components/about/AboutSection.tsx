@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { type PointerEvent as ReactPointerEvent , useEffect, useRef, useState } from "react";
 import Placeholder from "../ui/PlaceHolder";
 import Image from "next/image";
+import PixelDissolve from "../PixelDissolve";
 
 
 const QUOTES = [
@@ -319,6 +320,14 @@ export default function AboutSection() {
         ref={root}
         className="relative -mt-[55vh] min-h-[340vh] bg-transparent pt-[55vh] text-ink"
       >
+        <PixelDissolve
+          color="var(--color-alps)"
+          cell={8}
+          rows={32}
+          direction="down"
+          mode="dissolve"
+          className="absolute left-0 top-[55vh] z-[60] w-full"
+        />
         <div className="sticky top-0 h-dvh overflow-hidden bg-transparent">
           <div
             data-dark-wash
@@ -351,7 +360,7 @@ export default function AboutSection() {
             aria-label="So, you wanna know more about me? ^_^"
             className="pointer-events-none absolute left-0 right-0 top-[28%] z-20 -translate-y-1/2 px-6 text-center font-serif text-4xl text-moss"
           >
-            {"So, you wanna know more about me? ^_^".split(" ").map((word, index) => (
+            {"So, you wanna know more about me  ^_^".split(" ").map((word, index) => (
               <span
                 key={`${word}-${index}`}
                 data-intro-word

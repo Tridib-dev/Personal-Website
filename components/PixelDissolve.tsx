@@ -1,6 +1,6 @@
 "use client";
 
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP , ScrollTrigger } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
 import { useRef } from "react";
 
@@ -11,7 +11,10 @@ type Props = {
     rows?: number;
     seed?: number;
     className?: string;
-};
+    direction?: "up" | "down";
+    mode?: "reveal" | "dissolve";
+}; 
+
 
 function seeded(seed : number) {
     return () => {
@@ -46,6 +49,8 @@ export default function PixelDissolve ({
     rows=26,
     seed = 11,
     className = '',
+    direction = "up",
+    mode = "reveal",
 } : Props) {
     const wrap = useRef<HTMLDivElement>(null);
     const canvas = useRef<HTMLCanvasElement>(null);
@@ -57,8 +62,13 @@ export default function PixelDissolve ({
             const el = canvas.current!;
 
             const g = el.getContext('2d')!;
-            const state = { p : 0 };
-
+            const fillColor = color.startsWith("var(")
+                ? getComputedStyle(box).getPropertyValue(color.slice(4, -1).trim()).trim()
+                : color;
+            
+            const targetProgress = mode === "dissolve" ? 0 : 1;
+            const state = { p : mode === 'dissolve' ? 1 : 0 };
+ 
             const height =  rows * cell
             let width = 0;
             let cells : Cell[] = [];
@@ -94,22 +104,22 @@ export default function PixelDissolve ({
                 cells = [];
 
                 for (let r = 0; r < rows; r++) {
-                    const fromBottom = rows - 1 - r;
+                    const  distance = direction === "down" ? r : rows -1 -r;
+                    for (let c = 0 ; c < cols ; c++){
+                        const t = (distance + 0.5) / (rows * reach[c]);
+                        if(t >= 1) continue;
 
-                    for (let c = 0; c < cols; c++) {
-                        const t = (fromBottom + 0.5) / (rows * reach[c]);
-                        if (t >= 1) continue;
+                        const density = Math.pow(1 - t , 0.85);
+                        const threshhold  = BAYER[(r % 4) * 4 + (c % 4)] + (rand() - 0.5) * 0.25;
 
-                        const density = Math.pow(1 - t, 0.85);
-                        const threshold =
-                            BAYER[(r % 4) * 4 + (c % 4)] + (rand() - 0.5) * 0.25;
-
-                        if (fromBottom === 0 || threshold < density) {
+                        if(distance === 0 || threshhold < density) {
                             cells.push({
-                                x: c * cell,
-                                y: r * cell,
-                                k: 0.55 + 0.45 * (1 - t),
-                                a: t * 0.6 + rand() * 0.3,
+                                x : c * cell,
+                                y : r * cell,
+                                k: 0.55 + 0.45 *(1-t),
+                                a : mode === 'dissolve' 
+                                    ? 0.72 - t * 0.55 + rand() * 0.12
+                                    : t * 0.6 + rand() * 0.3,
                             });
                         }
                     }
@@ -118,7 +128,7 @@ export default function PixelDissolve ({
 
             const draw = () => {
                 g.clearRect(0,0,width, height);
-                g.fillStyle = color;
+                g.fillStyle = fillColor || color ;
 
                 for( const c of cells) {
                     const t = Math.min(1 , (state.p - c.a) / 0.08);
@@ -132,29 +142,57 @@ export default function PixelDissolve ({
 
             build();
             draw();
+            
+            let io : IntersectionObserver | null = null;
+            let trigger :  ReturnType<typeof ScrollTrigger.create> | null = null;
 
-            let played = false;
-            const io = new IntersectionObserver(([entry]) => {
-                if (entry.isIntersecting && !played) {
-                    played = true;
-
-                    if (prefersReducedMotion()) {
-                        state.p = 1;
-                        draw();
-                    } else {
-                        gsap.to(state, {
-                            p: 1,
-                            duration: 1.8,
-                            ease: "power2.out",
-                            onUpdate: draw,
-                        });
-                    }
-
-                    io.disconnect();
+            if( mode === 'dissolve') {
+                if(prefersReducedMotion()) {
+                    state.p = 0;
+                    draw();
+                } else {
+                    trigger = ScrollTrigger.create({
+                        trigger: box,
+                        start: "top top",
+                        end : `+=${height}`,
+                        scrub: true,
+                        onUpdate: (self) => {
+                            state.p = 1 - self.progress;
+                            draw();
+                        },
+                        onRefresh: (self) => {
+                            state.p = 1 - self.progress;
+                            draw(); 
+                        }, 
+                    });
                 }
-            });
+            } else {
+                let played = false;
+                io = new IntersectionObserver(([entry]) => {
+                    if (entry.isIntersecting && !played) {
+                        played = true;
 
-            io.observe(box);
+                        if (prefersReducedMotion()) {
+                            state.p = 1;
+                            draw();
+                        } else {
+                            gsap.to(state, {
+                                p: 1,
+                                duration: 1.8,
+                                ease: "power2.out",
+                                onUpdate: draw,
+                            });
+                        }
+
+                        io?.disconnect();
+                    }
+                });
+
+                io.observe(box);
+            }
+
+            
+            
 
             const ro =  new ResizeObserver(() => {
                 if(box.clientWidth === width) return;
@@ -164,13 +202,14 @@ export default function PixelDissolve ({
             ro.observe(box);
 
             return () => {
-                io.disconnect();
+                io?.disconnect();
+                trigger?.kill();
                 ro.disconnect();
             };
         },
         {
             scope : wrap,
-            dependencies : [color , cell , rows , seed],
+            dependencies : [color , cell , rows , seed,  direction , mode],
         },
     );
 
