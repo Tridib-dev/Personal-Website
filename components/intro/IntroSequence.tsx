@@ -9,6 +9,7 @@ import { DESKTOP_ASSETS, MOBILE_ASSETS , type IntroAsset} from "./IntroAssets";
 import { SkipForward } from "lucide-react";
 import "@/components/intro/intro-sequence.css";
 import { Placeholder2 } from "@/components/ui/PlaceHolder";
+import { lenisRef } from "@/lib/lenis";
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -58,6 +59,12 @@ export default function IntroSequence() {
 
         finished.current = true;
         document.documentElement.classList.remove("intro-running");
+
+        if (lenisRef.current) {
+            lenisRef.current.scrollTo(0, { immediate: true, force: true });
+        } else {
+            window.scrollTo(0, 0);
+        }
 
         setVisible(false);
 
