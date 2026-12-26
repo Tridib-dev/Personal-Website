@@ -121,7 +121,7 @@ export default function ZoomHero() {
       const off = stripH / 2 - band / 2;
       const y0 = reelH + REEL.baseline * u;
       const amp = REEL.amp * u;
-      const w = (Mat.pi * 2) / (REEL.wave * u);
+      const w = (Math.PI * 2) / (REEL.wave * u);
 
       centreY = (x) => y0 - REEL.slope * x + amp * Math.sin(w * x + REEL.phase);
       slopeAt = (x) => -REEL.slope + amp * w * Math.cos(w * x + REEL.phase);
@@ -138,6 +138,7 @@ export default function ZoomHero() {
         const y = centreY(x);
         const m = slopeAt(x);
         const n = Math.hypot(1, m);
+        const nx = -m / n;
         const ny = 1 / n ;
         const c = d0 ? 'L' : 'M';
 
@@ -155,7 +156,7 @@ export default function ZoomHero() {
 
 
       for (const hole of [holesA , holesB]) {
-        hole.setAttribute('sttroke-width', String(band * 0.58));
+        hole.setAttribute('stroke-width', String(band * 0.58));
         hole.setAttribute('stroke-dasharray',   `${REEL.holeW * u} ${REEL.holeGap * u}`);
       }
 
@@ -195,7 +196,7 @@ export default function ZoomHero() {
       buildReel();
 
     }
-    
+    const applyTyped
 
 
     const render = ( progress : number ) => {
