@@ -89,7 +89,7 @@ export default function HeroScene () {
 
           <h1 
             aria-label="Tridib Dey"
-            className="absolute inset-x-0 font-serif font-bold  leading-none text-paper"
+            className="absolute inset-x-0 font-serif font-medium  leading-none text-paper"
             style={{
               top : u(19.5),
               height : u(13),
@@ -154,7 +154,7 @@ export default function HeroScene () {
             <div key={i} data-tile className="absolute left-0 top-0">
               <Placeholder
                 label={`photo ${String(i + 1).padStart(2 , '0')}`}
-                className="size-full border-paper  bg-amber-700/45 text-paper/70"
+                className="size-full border-paper bg-amber-700 text-paper/70"
               />
             </div>
           ))}
