@@ -292,33 +292,69 @@ export default function ZoomHero() {
 
 
     let alive = true;
-    
-
-    const tick = (_time : number, delta: number) => {
-      shown += (target - shown) * (1 - Math.exp((-delta / 1000) * 12));
-      if(Math.abs(target - shown) < 0.0002) shown = target;
-      if(shown === last) return;
-      last = shown;
+    document.fonts.ready.then(() => {
+      if(!alive) return;
+      measure();
       render(shown);
+      last=shown;
+    });
+
+    const tick = (_time : number, dt : number) => {
+      shown += (target - shown) * ( 1 - Math.exp((-dt / 1000) * 12));
+      if(Math.abs(target - shown) * 0.0002) shown = target;
+
+      if(shown !==  last){
+        last = shown;
+        render(shown);
+      }
+      const blink = Math.floor(performance.now() / 500) % 2;
+      if(blink !== lastBlink) {
+        lastBlink = blink;
+        applyTyped();
+      }
     };
-    gsap.ticker.add(tick);
+
+    let running = false;
+    const run = (on : boolean) => {
+      if(on === running) return;
+      running = on;
+      if(on) {
+        shown = target;
+        last = -1;
+        gsap.ticker.add(tick);
+      }
+    };
+
+    const io = new IntersectionObserver(([e]) => (
+      run(e.isIntersecting) , 
+      { rootMargin : "20% opx" }
+    ));
+    io.observe(sectionEl);
 
     const trigger = ScrollTrigger.create({
+
       trigger : sectionEl,
       start : 'top top',
       end : 'bottom bottom',
+      
       onUpdate: (self) => {
         target = self.progress;
       },
+
       onRefresh: (self) => {
         measure();
-        if (!reduce) target = shown = self.progress;
+        if(!reduce) target = shown = self.progress;
         last = -1;
+
       },
     });
 
+
+    
     return () => {
-      gsap.ticker.remove(tick);
+      alive = false;
+      run(false);
+      io.disconnect()
       trigger.kill();
     };
 
