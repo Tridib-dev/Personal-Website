@@ -148,7 +148,7 @@ export default function PixelDissolve ({
 
             if( mode === 'dissolve') {
                 if(prefersReducedMotion()) {
-                    state.p = 0;
+                    state.p = 1;
                     draw();
                 } else {
                     trigger = ScrollTrigger.create({
