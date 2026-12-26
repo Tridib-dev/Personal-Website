@@ -10,7 +10,27 @@ export const COPY = {
   left: 'just a guy who loves codinng and building webaspps and working with data and ml passionate about deep learning.',
 };
 
+export const PHASE = {
+  zoom: [0.03, 0.34],
+  look : [0.08, 0.34],
+  settle : [0.28, 0.4],
+  welcomeOut: [0.2, 0.27],
+  type : [0.26, 0.335], 
+  marks :  [0.3, 0.4], 
+  titleL : [0.4, 0.48],
+  titleR :  [0.42, 0.5],
+  gap :  [0.47, 0.6], 
+  side : [0.56, 0.64], 
+  reelIn : [0.6, 0.7], 
+  rise : [0.68, 0.82], 
+  flow :  [0.7, 0.86], 
+}  as const;
 
+export const LAYOUT = {
+  gap0 : 3.2,
+  gap1 : 24.6,
+  edge : 47,
+} 
 
 export const REEL = {
   tiles: 8,
