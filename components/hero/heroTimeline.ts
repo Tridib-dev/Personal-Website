@@ -23,7 +23,7 @@ export const PHASE = {
   side : [0.56, 0.64], 
   reelIn : [0.6, 0.7], 
   rise : [0.68, 0.82], 
-  flow :  [0.7, 0.86], 
+  flow :  [0.7, 0.98],
 }  as const;
 
 export const LAYOUT = {
