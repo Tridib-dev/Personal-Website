@@ -36,8 +36,8 @@ export const REEL = {
   tiles: 8,
   pitch: 17, 
   photoW: 15.6,
-  photoH: 10.6,
-  stripH: 14.2,
+  photoH: 8.5,
+  stripH: 11.5,
   band: 1.8, 
   holeW: 1.1,
   holeGap: 1.2,
@@ -48,5 +48,5 @@ export const REEL = {
   wave: 120, 
   phase: 0.6,
   travel: 55, 
-  rise: 12.5, 
+  rise: 9.5,
 };

@@ -166,8 +166,7 @@ export default function HeroScene () {
           aria-hidden
           className="pointer-events-none absolute inset-0 z-30 "
           style={{
-            background:
-              'repeating-linear-gradient(0deg, rgba(0,0,0,0.1) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.28) 100%)',
+            background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.1) 0 1px, transparent 1px 3px)',
           }}
         />
     </>
