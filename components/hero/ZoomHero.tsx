@@ -4,6 +4,8 @@
 import { useEffect, useRef } from "react";
 import Image from 'next/image';
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import HeroScene from "./HeroScene";
+import { COPY, LAYOUT, PHASE, REEL } from "./heroTimeline";
 
 
 const ART = {
@@ -105,15 +107,95 @@ export default function ZoomHero() {
     let covered = false
 
 
+    const buildReel = () => {
+      pitch = REEL.pitch * u;
+      photoW = REEL.photoW * u;
+      photoH = REEL.photoH * u;
+      loop = pitch* REEL.tiles;
+      reelH = REEL.height * u;
+      rise = REEL.rise * u;
+      travelMax = REEL.travel * u;
+
+      const stripH = REEL.stripH * u;
+      const band = REEL.band * u;
+      const off = stripH / 2 - band / 2;
+      const y0 = reelH + REEL.baseline * u;
+      const amp = REEL.amp * u;
+      const w = (Mat.pi * 2) / (REEL.wave * u);
+
+      centreY = (x) => y0 - REEL.slope * x + amp * Math.sin(w * x + REEL.phase);
+      slopeAt = (x) => -REEL.slope + amp * w * Math.cos(w * x + REEL.phase);
+
+      reelEl.style.height = `${reelH}px`;
+      reelSvg.setAttribute('width', String(vw));
+      reelSvg.setAttribute('height',String(reelH));
+
+      let d0 = '';
+      let d1 = '';
+      let d2 = '';
+
+      for(let x = -pitch ; x <= vw + pitch ; x += 12) {
+        const y = centreY(x);
+        const m = slopeAt(x);
+        const n = Math.hypot(1, m);
+        const ny = 1 / n ;
+        const c = d0 ? 'L' : 'M';
+
+
+        d0 += `${c}${x.toFixed(1)} ${y.toFixed(1)}`;
+        d1 += `${c}${(x - nx * off).toFixed(1)} ${(y - ny * off).toFixed(1)}`;
+        d2 += `${c}${(x + nx * off).toFixed(1)} ${(y + ny * off).toFixed(1)}`;
+
+      }
+
+      body.setAttribute('d' , d0);
+      body.setAttribute('stroke-width', String(stripH));
+      holesA.setAttribute('d',d1);
+      holesB.setAttribute('d',d2);
+
+
+      for (const hole of [holesA , holesB]) {
+        hole.setAttribute('sttroke-width', String(band * 0.58));
+        hole.setAttribute('stroke-dasharray',   `${REEL.holeW * u} ${REEL.holeGap * u}`);
+      }
+
+      tiles.forEach((t) => {
+        t.style.width = `${photoW}px`;
+        t.style.height = `${photoH}px`;
+      });
+    };
+
 
     const measure = () => {
       vw = stageEl.clientWidth;
       vh = stageEl.clientHeight;
-      startScale = Math.max(vw / ART.w, vh / ART.h );
+      u = Math.min(vw / 100, (vh * 16) / 9 / 100);
+
+      startScale = Math.max(vw / ART.w , vh / ART.h);
       endScale = Math.max(vw / SCREEN.w , vh / SCREEN.h);
+
       sceneEl.style.width = `${vw}px`;
       sceneEl.style.height = `${vh}px`;
-    };
+      sceneEl.style.setProperty('--u' , `${u}px`);
+
+      const wL = wordL.offsetWidth;
+      const wR = wordR.offsetWidth;
+
+      gapMax = Math.max(
+        (LAYOUT.gap0 + 2) * u,
+        Math.min(LAYOUT.gap1 * u , 2 * (LAYOUT.edge * u - wL) , 2 * (LAYOUT.edge * u - wR)),
+      );
+
+      leftTitleShift = Math.max(0, 6.3 * u - (50 * u - gapMax / 2 - wL));
+
+      const pw = Math.min(vw * 0.225, 370, gapMax - 1.6 * u);
+      portrait.style.width = `${pw}px`;
+      portrait.style.height = `${pw * 6 / 5}px`;
+
+      buildReel();
+
+    }
+    
 
 
     const render = ( progress : number ) => {
