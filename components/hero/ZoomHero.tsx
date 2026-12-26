@@ -5,8 +5,7 @@ import { useEffect, useRef } from "react";
 import Image from 'next/image';
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import HeroScene from "./HeroScene";
-import { COPY, LAYOUT, PHASE, REEL } from "./heroTimeline";
-
+import { COPY, LAYOUT, PHASE, REEL, clamp, ease, easeOut, lerp, range } from "./heroTimeline";
 
 const ART = {
   w: 3840,
@@ -195,34 +194,105 @@ export default function ZoomHero() {
 
       buildReel();
 
-    }
-    const applyTyped
+    };
+    
+    const applyTyped = ()=> {
+      const caretOn = reduce || typedCount < COPY.typed.length || Math.floor(performance.now() / 500) %2 === 0;
+      const text = typing ? COPY.typed.slice(0, typedCount) + ( caretOn ? '_' : "\u00A0") :  "";
+      
+      if(text !== lastTyped) {
+        lastTyped = text;
+        typedEl.textContent = text;
+      }
+    };
 
+
+    const placeReel = (travel : number) => {
+      for(let i = 0; i< tiles.length ; i++) {
+        const x = mod(i * pitch + 3 * u - travel + pitch, loop) - pitch;
+        const xc = x + pitch / 2;
+        const y = centreY(xc);
+        const a = (Math.atan(slopeAt(xc)) * 180) /  Math.PI;
+        tiles[i].style.transform = `translate3d(${xc - photoW / 2}px, ${y - photoH / 2}px , 0) rotate(${a.toFixed(3)}deg)`;     
+      }
+      holesA.style.strokeDashoffset = String(travel);
+      holesB.style.strokeDashoffset = String(travel);
+    };
 
     const render = ( progress : number ) => {
-      const zoom = ease(range(progress, ZOOM));
-      const look = ease(range(progress, LOOK));
+      const zoom = ease(range(progress, PHASE.zoom));
+      const look = ease(range(progress, PHASE.look));
       const scale = startScale * Math.pow(endScale / startScale, zoom);
       const cx = lerp(ART.w / 2 , SCREEN.x + SCREEN.w / 2, look);
       const cy = lerp(ART.h / 2 , SCREEN.y + SCREEN.h / 2, look);
 
       worldEl.style.transform = `translate3d(${vw / 2 - cx * scale}px, ${vh/2 - cy * scale}px, 0) scale(${scale})`;
+      
+      if(zoom >= 1 && look >= 1) {
+        sceneEl.style.transform = 'none';
 
-      const fit  = Math.max(SCREEN.w / vw , SCREEN.h / vh);
-      sceneEl.style.transform = `translate3d(${(SCREEN.w - vw * fit) / 2}px, ${(SCREEN.h - vh * fit) / 2}px, 0) scale(${fit})`;
-      sceneEl.style.opacity = String(0.9 + range(progress , POWER) * 0.1);
-      crtEl.style.opacity = String(1 - ease(range(progress, SETTLE)));
-
-      const isReady = progress >= READY;
-      if( isReady !== ready) {
-        ready = isReady;
-        uiEl.toggleAttribute('inert', !isReady);
-        uiEl.style.pointerEvents = isReady ? 'auto' : 'none';
+      }else {
+        const gx = vw / 2 + (SCREEN.x + SCREEN.w / 2 - cx) * scale; 
+        const gy = vh / 2 + (SCREEN.y + SCREEN.h / 2 - cy) * scale;
+        const sx = (SCREEN.w * scale) / vw; 
+        const sy = (SCREEN.h * scale) / vh;
+        sceneEl.style.transform = `translate3d(${gx - (vw * sx ) / 2}px, ${gy - (vh * sy) / 2}px , 0) scale(${sx}, ${sy})`; 
       }
+
+      const nowCovered = zoom >= 1 && look >= 1;
+      if(nowCovered !== covered) {
+        covered = nowCovered;
+        worldEl.style.visibility = covered ? 'hidden' : 'visible';
+      }
+
+      crt.style.opacity = String(1 - ease(range(p,PHASE.settle)));
+
+      const out = ease(range(p, PHASE.welcomeOut));
+      welcome.style.opacity = String(1 - out);
+      welcome.style.transform = `translate3d(0 , ${-out * 2 * u}px , 0)`;
+
+      const typeP = range(p , PHASE.type);
+      typing = typeP > 0;
+      typedCount = Math.floor(typeP * (COPY.typed.length + 1));
+      applyTyped();
+
+      const markOn = String(range(p, PHASE.marks));
+      marks.forEach((m) => (m.style.opacity = markOn));
+
+      const tL = easeOut(range(p , PHASE.titleL));
+      const tR = easeOut(range(p , PHASE.titleR));
+      riseL.style.transform = `translate3d(0, ${(1-tL) * 38}% , 0)`;
+      riseR.style.transform = `translate3d(0, ${(1-tR) * 38}% , 0)`;
+      riseL.style.opacity = String(tL);
+      riseR.style.opacity = String(tR);
+
+
+      const g = ease(range(p, PHASE.gap));
+      const gap= lerp(LAYOUT.gap0 * u , gapMax , g);
+      wordL.style.transform = `translate3d(${-gap / 2 + leftTitleShift * g}px, 0, 0)`;
+      wordR.style.transform = `translate3d(${gap / 2}px, 0, 0)`;
+      portrait.style.transform = `scale(${lerp(0.03, 1, g)})`;
+      portrait.style.opacity = String(clamp(g * 5, 0, 1));
+
+      sides.forEach((el , i) => {
+        const s = easeOut(range(p, [PHASE.side[0] + i * 0.012, PHASE.side[1] + i * 0.012]));
+        el.style.opacity = String(s);
+        el.style.transform = `translate3d(0 , ${(1 - s) * 1.2 * u}px, 0)`;
+      });
+
+      const enter = ease(range(p, PHASE.reelIn));
+      const climb = ease(range(p,PHASE.rise)) * rise;
+      reelEl.style.transform = `translate3d(0, ${(1 - enter) * (reelH + 6 * u) - climb}px, 0)`;
+      placeReel(range(p,PHASE.flow) * travelMax);
     };
 
     measure();
     render(shown);
+    last = shown;
+
+
+    let alive = true;
+    
 
     const tick = (_time : number, delta: number) => {
       shown += (target - shown) * (1 - Math.exp((-delta / 1000) * 12));
