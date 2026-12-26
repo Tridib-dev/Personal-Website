@@ -34,8 +34,8 @@ export const LAYOUT = {
 
 export const REEL = {
   tiles: 8,
-  pitch: 17, 
-  photoW: 15.6,
+  pitch: 15.2,
+  photoW: 13.6,
   photoH: 8.5,
   stripH: 11.5,
   band: 1.8, 
