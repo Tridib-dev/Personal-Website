@@ -2,25 +2,41 @@
 
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { SOCIALS } from "@/lib/socials";
-import { useEffect, useRef, useState } from "react";
+import { Fragment , useEffect, useRef, useState } from "react";
 import Placeholder from "../ui/PlaceHolder";
 import SignatureAnimation from "../loading/SignatureAnimation";
 import { OUTRO_EMPHASIS, OUTRO_LINES } from "@/lib/outro-copy";
 
 
 const Paragraphs = [
-  "A few notes of my life and also some unseen parts of my life , ythe things i am learning day by day by making from silly mistakes like forgetting to turn off the gas when the mil is ready so that it dont spoil to bigger misstakes ke forgetting to adding rate limiting to my web apps my backend e.t.c. ",
-  "Small Experiments , curious detours , and ideas that are better once i opn my fav diary or my coding ide to give it  form that give it more capabiloty to interract with me more better way. and that solves my dissolutions of my head and makes it light",
-  "It all started when i saw my elder cousin building the mod for a PC game spider man 2. and i also found it fascinating with a few lines or scripting his spiderman didnt have to face cool down periods for shooting the web where as my sis had to make his character walk through the aisle of nrw york ",
-  "Tnd wehn my father bought bought our first computer for me and my sis , when i was in 9 th grade,  the first thing i did was searching  how to cript to get away the exhausting level clearing  and deafeat stupid mobs , and as i searched i found outr about C language for running system level scripts.",
-  "The journey fastened when we got unlimited innternet , wi taught myslef c  buildt a some colol programmes like a terminal based  phone notebook, a terminal based scriptaker  theat my drama teacher needed  for a school drama, as i excelled in programming i moved to python  to learn about data habdling and agentic ai devolopment with tools like pytorch langhchain, langgraph , pandas , upy e.t.c ",
-  "I started  building projects with learning i got  from there , biult an RAG doumet agent  who had the ability of tool calling, also an reasearch agent whoch could s[anwn multiple smolagents for better research work .",
-  "Then in 2026 as i joinded hack club i understood one thing we need to surround oursel f with like minded people or our life dont get a proper path ora wat to follow and we spiral in personal judgement and thinsg start to feel exhausting, Hack club made me feel that how seaparated i was from the people like me . i sytarted joining hackclub events, Haven gamejam, Fallen, Boba bash , Campfire , CrossRoads , and in Haven game jaam our team cm first and i won an amazing RK Ludge  mechanical keyboard { Thanks Hack club for this amazing gift }, also i am currnetly actively locked in for Crossroads where they wil bring 30 teens and travel across 5 countries in eu...i am super excited to join this event",
-  "Thsese event made me realize beig patr of a Codng club  is the best way to surround myslef and bring others with like minded people , But ther is not a single coding club in our hommetown , cause people hetre think coding or programming or building software or hardware is reserved only for collage  hioghschool is for  theory only , but i know there are students like who walos wann surround them selves in the environment where they get encouraged code , programmme ,  build! thats why i am going to start an coding club Saphhire foxes in Asansol , and i am planning to get help from hack clubb to make it possible , this will occur after i return from crossroads ... ",
-  "For past 5 months i also have been working on Lobby , an Event management appliation where orgs get all the tools like tiket selling , emeail marketing , social media markting automation ,  check in ,  dedicated rooms for online webinars , and i am gonna host every event with this productto showcasemy prouct to my ICPs. ",
-  "While building Lobby i realized focusinhg on ui ux and designs qtaht is easy to use and distinguishinly adddictive is the way to make our products successful.. tahts why i also sytarted practising my ui ux deveolopment skils with a few ful stack projects ... and getting my hands dirty in  tools like figma, paper e.t.c",
-  "Next i am gonna taach mu=yself computer visiion cause i think it ould be so cool to build small projects that will help me with daily lifde activities , so iam gonna learn opencv and realted tools next. Stay tuned for more tales from me",
+  "A few notes about my life, including the things I’m learning day by day and the silly mistakes I make along the way. They range from forgetting to turn off the gas after the milk is ready to forgetting to add rate limiting to my web apps and backends.",
+  "Small experiments, curious detours, and ideas get better when I open my favourite diary or coding IDE and give them form. Making things helps me interact with my ideas and clear my head.",
+  "It all started when I saw my older cousin modding Spider-Man 2 on PC. I was fascinated that a few lines of code could remove the cooldown between web shots, while my sister still had to guide her character through the streets of New York.",
+  "When my father bought our first computer for my sister and me, I was in ninth grade. The first thing I did was search for scripts to get past exhausting levels and defeat annoying mobs. While searching, I discovered C, a language used for system-level programming.",
+  "Things moved faster once we got unlimited internet. I taught myself C and built a few small programs, including a terminal-based phone book and a script-making tool my drama teacher needed for a school play. As I grew more confident, I moved on to Python to learn data handling and agentic AI development with tools like PyTorch, LangChain, LangGraph, and pandas.",
+  "I started building projects with what I’d learned: a RAG document agent with tool-calling abilities, and a research agent that could spawn multiple smaller agents to help with research.",
+  "When I joined Hack Club in 2026, I realized how much it matters to be around like-minded people. Without that support, it’s easy to lose direction and feel isolated. Hack Club helped me find people like me. I started joining events such as Haven Game Jam, Fallen, Boba Bash, Campfire, and Crossroads. At Haven Game Jam, our team came first, and I won an amazing RK Ludge mechanical keyboard. Thanks, Hack Club! I’m now getting ready for Crossroads, where 30 teens will travel across five European countries. I’m really excited to join.",
+  "Those events made me realize that being part of a coding club is a great way to find your people and bring others together. There isn’t a coding club in my hometown, though. Many people here think coding and building software or hardware are only for college, but I know there are students who want a place where they can learn and build together. That’s why I’m planning to start a coding club called Sapphire Foxes in Asansol, with help from Hack Club, after I return from Crossroads.",
+  "For the past five months, I’ve also been working on Lobby, an event-management app that gives organizers tools for ticket sales, email and social-media marketing automation, check-in, and dedicated rooms for online webinars. I plan to host events with it and use the product to introduce my work to potential customers.",
+  "While building Lobby, I realized that clear, enjoyable UI and UX can make a product much more successful. I started practising my design and development skills through full-stack projects and by working with tools like Figma and Paper.",
+  "Next, I’m going to teach myself computer vision. I think it would be fun to build small projects that help with everyday activities, so I’m planning to learn OpenCV and related tools. Stay tuned for more stories.",
 ];
+
+const EDITORIAL_COLUMNS = [
+  [0 , 1, 2],
+  [3,4],
+  [5,6],
+  [7],
+  [8,9,10],
+] as const;
+
+const EDITORIAL_IMAGES_AFTER: Partial<Record<number, string>> = {
+  1: "The Hack club Event",
+  4: "dame un garr",
+  5: "The price",
+  7: "hola amigo",
+  9: "A prev release of mine",
+};
 
 const asciiRamp = " .:-~=+*`#%";
 
@@ -87,7 +103,7 @@ export default function ScrollOutro() {
       ".outro__columns",
       { scale : 1.5, },
       { 
-        scale : 0.42,
+        scale : 0.62,
         duration : 3.1 ,
         ease : "none",
       },
@@ -433,58 +449,34 @@ export default function ScrollOutro() {
           <div className="outro__columns">
             <div className="outro__editorial">
               <div className="outro__columns-text">
-                <article className="outro__text-column outro__editorial-item">
-                  <div className="outro__copy-group outro__copy-group--top">
-                    <p>{Paragraphs[0]}</p>
-                    <p>{Paragraphs[5]}</p>
-                    <Placeholder label="A place I like" className="outro__image" />
-                  </div>
-                  <div className="outro__copy-group outro__copy-group--middle">
-                    <p>{Paragraphs[9]}</p>
-                    <p className="outro__pullquote">Keep a little room for surprise.</p>
-                  </div>
-                </article>
-                <article className="outro__text-column outro__editorial-item">
-                  <div className="outro__copy-group outro__copy-group--top">
-                    <p>{Paragraphs[1]}</p>
-                    <p>{Paragraphs[7]}</p>
-                    <p className="outro__pullquote">A detail can become a direction.</p>
-                  </div>
-                  <div className="outro__copy-group outro__copy-group--middle">
-                    <p>{Paragraphs[4]}</p>
-                  </div>
-                  <div className="outro__copy-group outro__copy-group--bottom">
-                    <Placeholder label="Something I’m working on" className="outro__image" />
-                  </div>
-                </article>
-                <article className="outro__text-column outro__editorial-item">
-                  <div className="outro__copy-group outro__copy-group--top">
-                    <p>{Paragraphs[3]}</p>
-                    <Placeholder label="A recent inspiration" className="outro__image" />
-                  </div>
-                  <div className="outro__copy-group outro__copy-group--middle">
-                    <p>{Paragraphs[2]}</p>
-                  </div>
-                  <div className="outro__copy-group outro__copy-group--bottom">
-                    <p>{Paragraphs[10]}</p>
-                    <p className="outro__pullquote">Notice what stays with you.</p>
-                    <div className="outro__copy-group outro__copy-group--bottom">
-                      <p>{Paragraphs[8]}</p>
-                    </div>
-                  </div>
-                </article>
-                <article className="outro__text-column outro__editorial-item">
-                  <div className="outro__copy-group outro__copy-group--top">
-                    <p>{Paragraphs[6]}</p>
-                    <Placeholder label="A detail from my desk" className="outro__image" />
-                  </div>
-                  <div className="outro__copy-group outro__copy-group--middle">
-                    <p className="outro__pullquote">Leave room to play.</p>
-                  </div>
-                  <a className="outro__action" href="#about">
-                    A little about me <span aria-hidden>↗</span>
-                  </a>
-                </article>
+                {EDITORIAL_COLUMNS.map((paragraphIndexes, columnIndex) => (
+                  <article
+                    className="outro__text-column outro__editorial-item"
+                    key={columnIndex}
+                  >
+                    {paragraphIndexes.map((paragraphIndexes) => {
+                      const iL = EDITORIAL_IMAGES_AFTER[paragraphIndexes];
+                      return (
+                        <Fragment key={paragraphIndexes} >
+                          <p>{Paragraphs[paragraphIndexes]}</p>
+
+                          {iL && (
+                            <Placeholder
+                              label={iL}
+                              className="outro__image"
+                            />
+                          )}
+                        </Fragment>
+                      )
+                    })}
+
+                    {columnIndex === EDITORIAL_COLUMNS.length - 1 && (
+                      <a className="outro__action" href="#about">
+                        A little about me <span aria-hidden>{"\u2197"}</span>
+                      </a>
+                    )}
+                  </article>
+                ))}
               </div>
             </div>
           </div>
