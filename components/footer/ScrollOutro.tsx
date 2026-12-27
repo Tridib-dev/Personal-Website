@@ -254,9 +254,9 @@ export default function ScrollOutro() {
 
     if(!section || !screen || !media || !canvas || !context ) return;
 
-    const cell = 8;
-    const cols = Math.max(24, Math.round(screen.clientWidth / 16));
-    const rows = Math.max(32, Math.round(screen.clientHeight / 16));
+    const cell = 5;
+    const cols = Math.max(24, Math.round(screen.clientWidth / 10));
+    const rows = Math.max(32, Math.round(screen.clientHeight / 10));
     const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
     const source = document.createElement("canvas");
     const sourceContext = source.getContext("2d", {  willReadFrequently : true });
