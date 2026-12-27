@@ -56,9 +56,9 @@ export default function VideoShowcase() {
         <section
             id='process'
             aria-label="Selected Process Videos"
-            className="paper-desk py-section text-ink"
+            className="paper-desk pt-10 pb-15 text-ink"
         >
-            <div className="grid-editorial">
+            <div className="w-full px-[clamp(1rem,1.2vw,1.5rem)]">
                 <div className="col-span-full mt-[30px] grid grid-cols-1 items-start gap-[30px] md:mt-[54px] md:grid-cols-3 md:gap-5">
                     {STEPS.map((step) => (
                         <article 
@@ -111,8 +111,8 @@ export default function VideoShowcase() {
                                 </span>
                             </button>
 
-                            <div className="flex flex-col gap-3">
-                                <h3 className="font-pixel-square font-semibold text-[22px] leading-[1.3] tracking-[-0.04em]">
+                            <div className="flex flex-col gap-1">
+                                <h3 className="font-pixel-square font-semibold text-4xl  ">
                                     {step.title}
                                 </h3>
                                 <p className="max-w-[38ch] text-[18px] leading-normal tracking-[-0.03em] text-stone">

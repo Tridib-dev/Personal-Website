@@ -486,7 +486,7 @@ export default function AboutSection() {
 
           <div
             data-about-outro
-            className="absolute bottom-0 left-1/2 z-40 h-[72vh] w-[58%] overflow-hidden paper-desk px-[7vw] py-[11vh] text-ink"
+            className="absolute bottom-0 left-1/2 z-40 h-[62vh] w-[58%] overflow-hidden paper-desk px-[7vw] py-[11vh] text-ink"
           >
             <div className="mx-auto grid h-full w-full grid-cols-12 content-start gap-y-10">
               <div 
