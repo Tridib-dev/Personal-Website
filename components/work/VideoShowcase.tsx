@@ -13,28 +13,28 @@ type VideoStep = {
 };
 
 
-const STEPS : VideoStep[] = [
-    {
-        title : "BackEnd",
-        desc : "",
-        poster : null,
-        video : null,
-        aspect : "md:aspect-[544/776]",
-    },
-    {
-        title : "Design",
-        desc : "",
-        poster : null,
-        video : null,
-        aspect : "md:aspect-[544/776]",
-    },
-    {
-        title : "ML DS",
-        desc : "",
-        poster : null,
-        video : null,
-        aspect : "md:aspect-[544/776]",
-    },
+const STEPS: VideoStep[] = [
+  {
+    title: "Full-stack",
+    desc: "From interface to API and data, built into a product people can use.",
+    poster: null,
+    video: null,
+    aspect: "md:aspect-[544/776]",
+  },
+  {
+    title: "Design",
+    desc: "Exploring type, colour and interaction in Figma before bringing the design to life.",
+    poster: null,
+    video: null,
+    aspect: "md:aspect-[544/398]",
+  },
+  {
+    title: "ML & AI",
+    desc: "Turning data and models into useful features inside real applications.",
+    poster: null,
+    video: null,
+    aspect: "md:aspect-[544/557]",
+  },
 ];
 
 
