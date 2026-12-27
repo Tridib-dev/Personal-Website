@@ -86,14 +86,6 @@ export default function BlogHero() {
                     stagger : 0.09,
                 }
             );
-
-            if(window.matchMedia('(pointer : fine)').matches){
-                movers.current = gsap.utils.toArray<HTMLElement>('[data-depth]').map((el) => ({
-                    x : gsap.quickTo(el , 'x' , { duration : 0.9 , ease : 'power3.out'}),
-                    y : gsap.quickTo(el , 'y' , { duration : 0.9 , ease : 'power3.out'}),
-                    depth : Number(el.dataset.depth),
-                }));
-            }
         },
         { scope : root }, 
     );
