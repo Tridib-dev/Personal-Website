@@ -103,7 +103,7 @@ export default function Navigation() {
                 >
                     <header
                         data-open={open}
-                        className="group/pill pointer-events-auto absolute left-1/2 flex h-16 w-[min(92vw,34rem)] -translate-x-1/2 items-center rounded-full border border-[#e8d4ad]/25 bg-[linear-gradient(rgba(248,236,211,0.28),rgba(248,236,211,0.28)),url('/skills/wood.webp')] bg-cover bg-center pl-5 pr-1.5 text-paper shadow-[inset_0_1px_0_rgba(255,225,170,0.16),0_12px_32px_-16px_rgba(0,0,0,0.4)] transition-[translate,width] duration-[800ms] ease-drawer data-[open=true]:translate-x-[calc(1rem_-_50vw)] data-[open=true]:w-[min(34rem,max(12rem,calc(100vw_-_var(--drawer-w)_-_2rem)))] motion-reduce:transition-none"
+                        className="group/pill pointer-events-auto absolute left-1/2 flex h-16 w-[min(92vw,34rem)] -translate-x-1/2 items-center rounded-full border border-[#e8d4ad]/25 bg-[linear-gradient(rgba(248,236,211,0.28),rgba(248,236,211,0.28)),url('/skills/wood.webp')] bg-cover bg-center pl-5 pr-1.5 text-paper shadow-[inset_0_1px_0_rgba(255,225,170,0.16),0_12px_32px_-16px_rgba(0,0,0,0.4)] transition-[translate,width] duration-[800ms] ease-drawer data-[open=true]:translate-x-[calc(1rem-50vw)] data-[open=true]:w-[min(34rem,max(12rem,calc(100vw-var(--drawer-w)-2rem)))] motion-reduce:transition-none "
                     >
                         <SiteLink
                             data-intro-logo-target
@@ -116,9 +116,9 @@ export default function Navigation() {
                             </span>
                         </SiteLink>
 
-                        <div className="ml-auto flex items-center">
-                            <div className="flex max-w-[9.5rem] items-center overflow-hidden whitespace-nowrap opacity-100 transition-[max-width,opacity] duration-[800ms] ease-drawer group-data-[open=true]/pill:max-w-0 group-data-[open=true]/pill:opacity-0">
-                                <span aria-hidden className="mr-5 h-6 w-px bg-ink/30" />
+                        <div className="ml-auto mr-1.5 flex items-center">
+                            <div className="flex max-w-38 items-center overflow-hidden whitespace-nowrap opacity-100 transition-[max-width,opacity] duration-[800ms] ease-drawer group-data-[open=true]/pill:max-w-0 group-data-[open=true]/pill:opacity-0">
+
                                 <ArrowFillButton 
                                     href={hrefFor("contact", isBlogPage)}
                                     btnText="Let's talk"
