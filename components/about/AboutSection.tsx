@@ -457,13 +457,13 @@ export default function AboutSection() {
               </div>
             </aside>
 
-            {/* Right side contains your existing About blocks and varied images. */}
+            {/* Right side contains  existing About blocks and varied images. */}
             <div data-about-main-pane className="absolute inset-y-0 left-[29%] right-0 z-20 overflow-hidden bg-ink">
               <div data-story-track className="px-[3.2vw] pb-[12vh] pt-[27vh]">
                 <div className="grid min-h-[58vh] grid-cols-12 items-start gap-x-6 gap-y-6 py-6">
                   <div className="col-span-5 pt-4">
-                    <p className="font-mono text-xs text-paper/50">{BLOCKS[0].id} / {BLOCKS[0].title}</p>
-                    <p className="mt-5 max-w-[29ch] text-[clamp(1rem,1.3vw,1.3rem)] leading-snug">{BLOCKS[0].body}</p>
+                    <p className="font-mono text-xs text-paper/50">{BLOCKS[0].title}</p>
+                    <p className="mt-5 max-w-[29ch] text-sm leading-snug">{BLOCKS[0].body}</p>
                   </div>
                   <div data-editorial-image className="col-span-7 col-start-6">
                     <Placeholder label="Wide image — project, artwork, or something you made" className="aspect-[1.45] w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />

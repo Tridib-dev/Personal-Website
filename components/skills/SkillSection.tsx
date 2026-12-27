@@ -13,7 +13,7 @@ import { VscVscode } from 'react-icons/vsc';
 import { gsap, useGSAP } from '@/lib/gsap';
 
 type Skill = { name: string; Icon: IconType; color: string };
-type StampArt = { pos : string; zoom: number; }
+type StampArt = { src?: string , pos : string; zoom: number; }
 type Group = {
   id: string;
   title: string;
@@ -36,7 +36,7 @@ const GROUPS: Group[] = [
   {
     id: '01', title: 'Frontend',
     x: 17, y: 30, w: 'clamp(300px,25vw,440px)', cols: 5, tilt: -2, sx: -14, sy: -10, sr: -7,
-    stamp: { pos: '95% 72%', zoom: 2 },
+    stamp: { src: '/skills/stamp-1.jpg', pos: '50% 50%', zoom: 1 },
     skills: [
       { name: 'React', Icon: SiReact, color: '#61DAFB' },
       { name: 'Next.js', Icon: SiNextdotjs, color: '#000000' },
@@ -48,7 +48,7 @@ const GROUPS: Group[] = [
   {
     id: '02', title: 'Backend & data',
     x: 83, y: 30, w: 'clamp(250px,20vw,360px)', cols: 4, tilt: 2, sx: 14, sy: -6, sr: 6,
-    stamp: { pos: '72% 45%', zoom: 2 },
+    stamp: { src: '/skills/stamp-2.jpg', pos: '50% 50%', zoom: 1 },
     skills: [
       { name: 'PostgreSQL', Icon: SiPostgresql, color: '#4169E1' },
       { name: 'MongoDB', Icon: SiMongodb, color: '#47A248' },
@@ -59,7 +59,7 @@ const GROUPS: Group[] = [
   {
     id: '03', title: 'AI / ML',
     x: 17, y: 72, w: 'clamp(300px,25vw,440px)', cols: 5, tilt: 1.5, sx: -8, sy: 10, sr: 5,
-    stamp: { pos: '12% 82%', zoom: 2 },
+    stamp: { src: '/skills/stamp-3.jpg', pos: '50% 50%', zoom: 1 },
     skills: [
       { name: 'Python', Icon: SiPython, color: '#3776AB' },
       { name: 'NumPy', Icon: SiNumpy, color: '#4D77CF' },
@@ -71,7 +71,7 @@ const GROUPS: Group[] = [
   {
     id: '04', title: 'Tools',
     x: 83, y: 72, w: 'clamp(300px,25vw,440px)', cols: 5, tilt: -1.5, sx: 10, sy: 12, sr: -5,
-    stamp: { pos: '52% 78%', zoom: 2 },
+    stamp: { src: '/skills/stamp-4.jpg', pos: '50% 50%', zoom: 1 },
     skills: [
       { name: 'Git', Icon: SiGit, color: '#F05032' },
       { name: 'Linux', Icon: SiLinux, color: '#242424' },
@@ -95,7 +95,7 @@ function Stamp({ art } : {art: StampArt}) {
         <div 
           className='relative h-full w-full'
           style={{
-            backgroundImage : `url("skills/bg.webp")`,
+            backgroundImage : `url("${art.src ?? '/skills/bg.webp'}")`,
             backgroundSize :`${art.zoom * 100}% auto`,
             backgroundPosition : art.pos,
           }}
@@ -319,23 +319,31 @@ export default function SkillsSection() {
       >
         <div 
           aria-hidden
-          className="pointer-events-none absolute inset-0 overflow-hidden mask-[radial-gradient(ellipse_90%_80%_at_50%_45%,#000_55%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 overflow-hidden]"
         >
           <div data-bg className='absolute inset-y-[-6%] inset-x-0 will-change-transform'>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="skills/bg.webp" alt="" loading='lazy' decoding='async' className='size-full object-cover object-[50%_72%] ' />
           </div>
         </div>
-        
+
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 -inset-y-24 z-10 bg-[radial-gradient(ellipse_70%_55%_at_50%_42%,rgba(245,242,232,0.72)_0%,rgba(245,242,232,0.42)_45%,rgba(245,242,232,0.16)_72%,transparent_100%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-14 bg-[#f1e5ce] drop-shadow-[0_2px_2px_rgba(32,32,29,0.12)]"
+          style={{
+            clipPath: 'polygon(0 0, 100% 0, 100% 48%, 98.4% 60%, 96.8% 44%, 94.5% 73%, 92.7% 56%, 90.3% 82%, 88.8% 62%, 86.1% 70%, 83.9% 43%, 81.7% 78%, 79.4% 55%, 77.2% 88%, 75.5% 66%, 73.1% 48%, 70.8% 76%, 68.6% 58%, 66.2% 84%, 64.7% 51%, 62.1% 72%, 59.8% 43%, 57.5% 90%, 55.4% 63%, 53.2% 76%, 50.8% 48%, 48.6% 82%, 46.1% 57%, 43.8% 70%, 41.4% 39%, 39.2% 78%, 36.9% 55%, 34.6% 91%, 32.4% 64%, 30.1% 76%, 27.8% 46%, 25.6% 83%, 23.1% 58%, 20.7% 72%, 18.4% 43%, 16.2% 88%, 13.8% 61%, 11.4% 77%, 9.1% 49%, 6.8% 81%, 4.5% 56%, 2.3% 72%, 0 52%)',
+          }}
+        />
+
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 -inset-y-24 z-10 "
         />
 
         {/* the centre: heading and meta text */}
         <div className="relative z-20 mx-auto max-w-136 text-center lg:mx-0 lg:max-w-[min(34rem,28vw)]">
-          <h2 className="mt-3 font-pixel-square text-h2 text-alps whitespace-nowrap">My Skills </h2>
-          <p className="mx-auto mt-4 max-w-[36ch] text-2xl text-ink/90">
+          <h2 className="mt-3 font-pixel-square text-h2 text-mauve-300 whitespace-nowrap">My Skills </h2>
+          <p className="mx-auto mt-4 max-w-[36ch] text-md text-paper/70">
             A toolkit of technologies, frameworks and creative tools I work with.
           </p>
 
