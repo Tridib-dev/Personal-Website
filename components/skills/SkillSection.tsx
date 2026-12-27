@@ -319,7 +319,7 @@ export default function SkillsSection() {
       >
         <div 
           aria-hidden
-          className="pointer-events-none absolute inset-0 overflow-hidden mask-[radial-gradient(ellipse_90%_80%_at_50%_45%,#000_55%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 overflow-hidden]"
         >
           <div data-bg className='absolute inset-y-[-6%] inset-x-0 will-change-transform'>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -329,13 +329,13 @@ export default function SkillsSection() {
         
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 -inset-y-24 z-10 bg-[radial-gradient(ellipse_70%_55%_at_50%_42%,rgba(245,242,232,0.72)_0%,rgba(245,242,232,0.42)_45%,rgba(245,242,232,0.16)_72%,transparent_100%)]"
+          className="pointer-events-none absolute inset-x-0 -inset-y-24 z-10 "
         />
 
         {/* the centre: heading and meta text */}
         <div className="relative z-20 mx-auto max-w-136 text-center lg:mx-0 lg:max-w-[min(34rem,28vw)]">
-          <h2 className="mt-3 font-pixel-square text-h2 text-alps whitespace-nowrap">My Skills </h2>
-          <p className="mx-auto mt-4 max-w-[36ch] text-2xl text-ink/90">
+          <h2 className="mt-3 font-pixel-square text-h2 text-mauve-300 whitespace-nowrap">My Skills </h2>
+          <p className="mx-auto mt-4 max-w-[36ch] text-md text-paper/70">
             A toolkit of technologies, frameworks and creative tools I work with.
           </p>
 

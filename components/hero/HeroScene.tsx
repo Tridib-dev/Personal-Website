@@ -5,20 +5,25 @@ import { COPY, REEL } from "@/components/hero/heroTimeline";
 
 const u = (n : number) => `calc(var(--u) * ${n})`;
 
-function Mark({ style } : { style : CSSProperties }) {
+type ViewfinderCorner = "top-left" | "top-right" | "bottom-left" | "bottom-right";
+
+function Mark({ style, corner } : { style : CSSProperties; corner: ViewfinderCorner }) {
+  const horizontal = corner.endsWith("left") ? "left-0" : "right-0";
+  const vertical = corner.startsWith("top") ? "top-0" : "bottom-0";
+
   return (
     <span
       data-mark
       aria-hidden
       className="absolute block opacity-0"
       style={{
-        width : u(1.7),
-        height : u(1.7),
+        width : u(2.2),
+        height : u(2.2),
         ...style,
       }}
     >
-      <i className="absolute left-1/2 top-0 h-full w-px bg-paper" />
-      <i className="absolute left-0 top-1/2 h-px w-full  bg-paper" />
+      <i className={`absolute ${horizontal} ${vertical} h-px w-full bg-paper`} />
+      <i className={`absolute ${horizontal} ${vertical} h-full w-px bg-paper`} />
     </span>
   );
 }
@@ -66,10 +71,10 @@ export default function HeroScene () {
             height : u(56.25),
           }}
         >
-          <Mark style={{ left: u(2.7) , top : u(12.1) }}/>
-          <Mark style={{ right: u(2.7) , top : u(12.1) }}/>
-          <Mark style={{ left: u(2.7) , bottom : u(12.1) }}/>
-          <Mark style={{ right: u(2.7) , bottom : u(12.1) }}/>
+          <Mark corner="top-left" style={{ left: u(0.8) , top : u(6.5) }}/>
+          <Mark corner="top-right" style={{ right: u(0.8) , top : u(6.5) }}/>
+          <Mark corner="bottom-left" style={{ left: u(0.8) , bottom : u(6.5) }}/>
+          <Mark corner="bottom-right" style={{ right: u(0.8) , bottom : u(6.5) }}/>
           
             
 
