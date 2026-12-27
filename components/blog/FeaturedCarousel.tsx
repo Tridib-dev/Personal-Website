@@ -57,16 +57,13 @@ export default function FeatureCarousel({ posts }: {posts : PostMeta[] }) {
         <div className="relative" role='region' aria-roledescription="carousel" aria-label="Featured posts">
             <ul 
                 ref={list}
-                className="flex snap-x snap-mandatory items-center overflow-x-auto gap-3 overscroll-x-contain px-[calc(50%-min(45vw,250px))] translate-y-15 py-10 scrollbar-none [&::-webkit-scrollbar]:hidden"
+                className=" blog-rail-enter flex snap-x snap-mandatory items-center overflow-x-auto gap-3 overscroll-x-contain px-[calc(50%-min(45vw,250px))] translate-y-15 py-10 scrollbar-none [&::-webkit-scrollbar]:hidden"
             >
                 {posts.map((p,i) => (
                     <li 
                         key={p.slug}
                         data-active={ i === active }
-                        className="blog-card-enter group w-[min(85vw,500px)] shrink-0 snap-center transition duration-500 ease-out data-[active=true]:-translate-y-5 data-[active=false]:scale-95 data-[active=false]:grayscale"
-                        style={{
-                            animationDelay : `${Math.min(i * 90,450)}ms`
-                        }}
+                        className="group w-[min(85vw,500px)] shrink-0 snap-center transition duration-500 ease-out data-[active=true]:-translate-y-5 data-[active=false]:scale-95 data-[active=false]:grayscale"
                     >
                         <Link
                             href={`/blog/${p.slug}`}
