@@ -326,7 +326,15 @@ export default function SkillsSection() {
             <img src="skills/bg.webp" alt="" loading='lazy' decoding='async' className='size-full object-cover object-[50%_72%] ' />
           </div>
         </div>
-        
+
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-14 bg-[#f1e5ce] drop-shadow-[0_2px_2px_rgba(32,32,29,0.12)]"
+          style={{
+            clipPath: 'polygon(0 0, 100% 0, 100% 48%, 98.4% 60%, 96.8% 44%, 94.5% 73%, 92.7% 56%, 90.3% 82%, 88.8% 62%, 86.1% 70%, 83.9% 43%, 81.7% 78%, 79.4% 55%, 77.2% 88%, 75.5% 66%, 73.1% 48%, 70.8% 76%, 68.6% 58%, 66.2% 84%, 64.7% 51%, 62.1% 72%, 59.8% 43%, 57.5% 90%, 55.4% 63%, 53.2% 76%, 50.8% 48%, 48.6% 82%, 46.1% 57%, 43.8% 70%, 41.4% 39%, 39.2% 78%, 36.9% 55%, 34.6% 91%, 32.4% 64%, 30.1% 76%, 27.8% 46%, 25.6% 83%, 23.1% 58%, 20.7% 72%, 18.4% 43%, 16.2% 88%, 13.8% 61%, 11.4% 77%, 9.1% 49%, 6.8% 81%, 4.5% 56%, 2.3% 72%, 0 52%)',
+          }}
+        />
+
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 -inset-y-24 z-10 "
