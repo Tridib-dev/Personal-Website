@@ -19,7 +19,7 @@ export default function BlogPage() {
             <Navigation />
             <BlogHero />
             <section aria-labelledby="featured-heading" className="relative z-10 isolate flex flex-1 flex-col">
-                <div className="relative z-10 flex-1 flex-col">
+                <div className="relative z-10 flex flex-1 flex-col">
                     <FeatureCarousel posts={slides} />
                 </div>
             </section>
