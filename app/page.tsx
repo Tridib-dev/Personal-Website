@@ -5,7 +5,7 @@ import SkillsSection from "@/components/skills/SkillSection";
 import Footer from "@/components/footer/Footer";
 import ScrollOutro from "@/components/footer/ScrollOutro";
 import ZoomHero from "@/components/hero/ZoomHero";
-
+import VideoShowcase from "@/components/work/VideoShowcase";
 
 
 
@@ -16,6 +16,7 @@ export default function Home() {
         <Navigation />
         <ZoomHero />
         <AboutSection />
+        <VideoShowcase />
         <WorkSection />
         <SkillsSection />
       </main>

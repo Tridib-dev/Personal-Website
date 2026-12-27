@@ -300,7 +300,7 @@ export default function ZoomHero() {
 
     const tick = (_time : number, dt : number) => {
       shown += (target - shown) * ( 1 - Math.exp((-dt / 1000) * 12));
-      if(Math.abs(target - shown) * 0.0002) shown = target;
+      if (Math.abs(target - shown) < 0.0002) shown = target;
 
       if(shown !==  last){
         last = shown;
@@ -321,6 +321,8 @@ export default function ZoomHero() {
         shown = target;
         last = -1;
         gsap.ticker.add(tick);
+      } else {
+        gsap.ticker.remove(tick);
       }
     };
 
@@ -364,7 +366,7 @@ export default function ZoomHero() {
   return (
     <section 
       ref={section} 
-      id='gate' 
+      id='home'
       aria-label="welcome" 
       className="relative bg-paper motion-safe:h-[600vh]"
     >
