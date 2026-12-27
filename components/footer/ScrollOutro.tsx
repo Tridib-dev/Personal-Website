@@ -2,7 +2,7 @@
 
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { SOCIALS } from "@/lib/socials";
-import { Fragment , useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Placeholder from "../ui/PlaceHolder";
 import SignatureAnimation from "../loading/SignatureAnimation";
 import { OUTRO_EMPHASIS, OUTRO_LINES } from "@/lib/outro-copy";
@@ -253,7 +253,7 @@ export default function ScrollOutro() {
         onStart : () => setFinalActive(true),
         onReverseComplete: () => setFinalActive(false),
       },
-      6.75,
+      6.35,
     );
 
     requestAnimationFrame(() => ScrollTrigger.refresh());

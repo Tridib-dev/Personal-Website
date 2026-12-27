@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { PostMeta } from "@/lib/posts"; 
 import { prefersReducedMotion } from "@/lib/motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRightIcon } from "lucide-react";
 
 
 function fmt(iso: string) {
@@ -104,9 +104,9 @@ export default function FeatureCarousel({ posts }: {posts : PostMeta[] }) {
 
                             <span
                                 aria-hidden
-                                className="absolute bottom-5 right-5 grid h-11 w-11 place-items-center rounded-full bg-paper text-ink opacity-0 transition-opacity duration-500 group-data-[active=true]:opacity-100"
+                                className="absolute bottom-5 right-5 grid h-11 w-11 place-items-center rounded-full bg-alps text-paper opacity-0 transition-opacity duration-500 group-data-[active=true]:opacity-100"
                             >
-                                <ArrowRight size={10}/>
+                                <ArrowUpRightIcon  size={25}/>
                             </span>
                         </Link>
                     </li>

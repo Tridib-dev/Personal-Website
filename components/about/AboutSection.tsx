@@ -52,6 +52,8 @@ export default function AboutSection() {
   const [quoteProgress , setQuoteProgress] = useState(0);
   const [paused , setPaused] = useState(false);
   const  reduceMotion = useReducedMotion();
+  const [quoteInView , setQuoteInView] = useState(false);
+
 
   const goToQuote = ( direction : -1 | 1) => {
     progressRef.current = 0;
@@ -71,8 +73,22 @@ export default function AboutSection() {
     button.style.transform = "translate3d(0, 0, 0) scale(1)";
   } ;
 
+
   useEffect(() => {
-      if(paused || reduceMotion) return;
+    const section = root.current;
+    if(!section) return;
+
+    const observer = new IntersectionObserver(([e]) => {
+      setQuoteInView(e.isIntersecting);
+    });
+
+    observer.observe(section);
+    return () =>  observer.disconnect();
+  } ,[]);
+
+
+  useEffect(() => {
+      if(paused || reduceMotion || !quoteInView ) return;
 
       let frame = 0;
       const startedAt = performance.now() - (progressRef.current / 100) * QUOTE_DURATION;
@@ -94,7 +110,7 @@ export default function AboutSection() {
       frame = requestAnimationFrame(tick);
 
       return () => cancelAnimationFrame(frame);
-    },[activeQuote,paused,reduceMotion]);
+    },[activeQuote,paused,reduceMotion , quoteInView ]);
 
     useEffect(() => {
       const section = root.current;
