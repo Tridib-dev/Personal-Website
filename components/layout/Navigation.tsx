@@ -10,6 +10,7 @@ import  {  ComponentProps , MouseEvent as ReactMouseEvent } from 'react';
 import NavDrawer from "./NavDrawer";
 import { type LinkId ,  hrefFor, LINKS } from "./nav-links";
 import { lenisRef , scrollToHash } from "@/lib/lenis";
+import ArrowFillButton from "@/components/ui/ArrowFillButton";
 
 
 const SECTION_IDS = LINKS.filter((l) => l.id !== 'blog').map((l) => l.id);
@@ -118,14 +119,19 @@ export default function Navigation() {
                         <div className="ml-auto flex items-center">
                             <div className="flex max-w-[9.5rem] items-center overflow-hidden whitespace-nowrap opacity-100 transition-[max-width,opacity] duration-[800ms] ease-drawer group-data-[open=true]/pill:max-w-0 group-data-[open=true]/pill:opacity-0">
                                 <span aria-hidden className="mr-5 h-6 w-px bg-ink/30" />
-                                <SiteLink
-                                    href={hrefFor('contact', isBlogPage)}
-                                    tabIndex={open ? -1 : undefined}
-                                    className="group/cta flex items-center gap-2 pr-4 font-serif text-[1.05rem] italic text-ink"
-                                >
-                                    Let’s talk
-                                    <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover/cta:translate-x-1" />
-                                </SiteLink>
+                                <ArrowFillButton 
+                                    href={hrefFor("contact", isBlogPage)}
+                                    btnText="Let's talk"
+                                    bgColor="#20201D"
+                                    textColor="#F8F6F1"
+                                    fillBgColor="#F2D079"
+                                    fillTextColor="#20201D"
+                                    hoverFillBgColor="#F2D079"
+                                    hoverFillTextColor="#20201D"
+                                    arrowColor="#20201D"
+                                    hoverArrowColor="#20201D"
+                                    className="nav-contact-button"
+                                />
                             </div>
                         </div>
                         <button
