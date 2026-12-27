@@ -1,6 +1,5 @@
 import BlogHero from "@/components/blog/BlogHero";
 import FeatureCarousel from "@/components/blog/FeaturedCarousel";
-import BlogFooter from "@/components/blog/BlogFooter";
 import Navigation from "@/components/layout/Navigation";
 import { getAllPosts } from "@/lib/posts";
 import type { Metadata } from "next";
@@ -19,12 +18,11 @@ export default function BlogPage() {
         <main className="relative isolate flex min-h-dvh flex-col">
             <Navigation />
             <BlogHero />
-            <section aria-labelledby="featured-heading" className="relative z-10 isolate flex-1">
-                <div className="relative z-10">
+            <section aria-labelledby="featured-heading" className="relative z-10 isolate flex flex-1 flex-col">
+                <div className="relative z-10 flex flex-1 flex-col">
                     <FeatureCarousel posts={slides} />
                 </div>
             </section>
-            <BlogFooter />
         </main> 
     );
 }
