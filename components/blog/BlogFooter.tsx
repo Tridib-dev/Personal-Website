@@ -1,6 +1,8 @@
 import PixelDissolve from "@/components/PixelDissolve";
+import type { ReactNode } from "react";
 
-export default function BlogFooter() {
+
+export default function BlogFooter({ navigation } : { navigation : ReactNode }) {
     return (
         <footer className="relative z-0 mt-auto bg-alps text-paper">
             <PixelDissolve
@@ -12,6 +14,9 @@ export default function BlogFooter() {
                 <p className="col-span-full font-pixel-square text-h3 leading-none lg:col-span-8">
                     Tridib Dey
                 </p>
+                <div className="col-span-full flex justify-center lg:col-span-4 lg:justify-end">
+                    {navigation}
+                </div>
             </div>
         </footer>
     );
