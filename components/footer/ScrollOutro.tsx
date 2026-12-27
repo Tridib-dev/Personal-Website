@@ -22,7 +22,7 @@ const Paragraphs = [
   "Next i am gonna taach mu=yself computer visiion cause i think it ould be so cool to build small projects that will help me with daily lifde activities , so iam gonna learn opencv and realted tools next. Stay tuned for more tales from me",
 ];
 
-const asciiRamp = " .:-~=+*`#%$";
+const asciiRamp = " .:-~=+*`#%";
 
 export default function ScrollOutro() {
   const root = useRef<HTMLElement>(null);
@@ -254,7 +254,7 @@ export default function ScrollOutro() {
 
     if(!section || !screen || !media || !canvas || !context ) return;
 
-    const cell = 5;
+    const cell = 15;
     const cols = Math.max(24, Math.round(screen.clientWidth / 10));
     const rows = Math.max(32, Math.round(screen.clientHeight / 10));
     const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -332,7 +332,11 @@ export default function ScrollOutro() {
       const feather = 0.035;
       context.clearRect(0, 0, canvas.width, canvas.height);
       const body = section.querySelector<HTMLElement>(".outro__text-column");
-      const fontSize = parseFloat(getComputedStyle(body ?? section).fontSize) * canvas.width/screen.clientWidth;
+      const fontSize = Math.min(
+        parseFloat(getComputedStyle(body ?? section).fontSize) *
+          (canvas.width / screen.clientWidth),
+        cell,
+      );
       context.font = `${fontSize}px ui-monospace, monospace`;
       context.textBaseline = "top";
       for(let y = 0; y < rows; y++) {
