@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Placeholder from "../ui/PlaceHolder";
-
+import { X } from "lucide-react";
 
 type VideoStep = {
     title :string;
@@ -138,11 +138,38 @@ export default function VideoShowcase() {
             >
                 {activeStep && (
                     <div className="relative bg-ink">
-                        <button></button>
+                        <button
+                            type="button"
+                            onClick={closeVideo}
+                            aria-label="Close Video"
+                            className="absolute roght-3 top-3 z-10  grid size-11 place-items-center rounded-full bg-ink/75 text-xl text-paper backdrop-blur-sm"
+                        >
+                            <X size={12}/>
+                        </button>
+
+                        {activeStep.video ? (
+                                <video
+                                    key={activeStep.video}
+                                    controls 
+                                    autoPlay
+                                    playsInline
+                                    className="max-h-[82vh] w-full bg-ink object-contain"
+                                >
+                                    <source src={activeStep.video} type="video/mp4" />
+                                </video>  
+                            ) : (
+                                <div className="grid aspect-video place-items-center p-8 text-center">
+                                    <p className="max-w-[42ch] text-paper/70">
+                                        we will add the video file for “{activeStep.title}” and set its path in
+                                        the stepss list 
+                                    </p>
+                                </div>
+                            )    
+                        }
                     </div>
                 )}
             </dialog>
         </section>
-    )
+    );
 }
 
