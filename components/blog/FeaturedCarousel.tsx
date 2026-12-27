@@ -7,7 +7,6 @@ import type { PostMeta } from "@/lib/posts";
 import { prefersReducedMotion } from "@/lib/motion";
 import { ArrowLeft, ArrowRight, ArrowUpRightIcon } from "lucide-react";
 import BlogFooter from "./BlogFooter";
-import { button } from "framer-motion/client";
 
 
 function fmt(iso: string) {
@@ -57,10 +56,10 @@ export default function FeatureCarousel({ posts }: {posts : PostMeta[] }) {
 
     return (
         <div className="relative flex flex-1 flex-col">
-            <div className="relative" role='region' aria-roledescription="carousel" aria-label="Featured posts">
+            <div className="relative flex-1" role='region' aria-roledescription="carousel" aria-label="Featured posts">
                 <ul 
                     ref={list}
-                    className=" blog-rail-enter flex snap-x snap-mandatory items-center overflow-x-auto gap-3 overscroll-x-contain px-[calc(50%-min(45vw,250px))] translate-y-15 py-10 scrollbar-none [&::-webkit-scrollbar]:hidden"
+                    className="blog-rail-enter relative z-10 flex snap-x snap-mandatory items-center gap-3 overflow-x-auto overscroll-x-contain px-[calc(50%-min(45vw,250px))] translate-y-15 py-10 scrollbar-none [&::-webkit-scrollbar]:hidden"
                 >
                     {posts.map((p,i) => (
                         <li 
@@ -115,21 +114,22 @@ export default function FeatureCarousel({ posts }: {posts : PostMeta[] }) {
                         </li>
                     ))}
                 </ul>
+            </div>
 
                 <BlogFooter
                     navigation={
                         <nav 
                             aria-label="Featured Post nav"
-                            className="flex-items-center gap-3"
+                            className="flex items-center justify-center gap-3"
                         >
                             <button
                                 type="button"
                                 aria-label="prev"
                                 disabled={active === 0}
                                 onClick={() => go(active - 1)}
-                                className="grid h-8 w-8  place-items-center text-paper/60 transition hover:text-paper disabled:opacity-30 "
+                                className="grid h-8 w-8  place-items-center text-paper transition hover:text-paper disabled:opacity-50 "
                             >
-                                <ArrowLeft size={20} />
+                                <ArrowLeft size={30} />
                             </button>
 
                             <div className="flex items-center gap-2">
@@ -140,7 +140,7 @@ export default function FeatureCarousel({ posts }: {posts : PostMeta[] }) {
                                         aria-label={`Go to post ${i + 1}`}
                                         aria-current={i === active ? "true" : undefined }
                                         onClick={() => go(i)}
-                                        className="h-2.5 w-2.5 rounded-full bg-paper/30 transition-all duration-300 aria-[current=true]:w-7 aria-[current=true]:bg-paper"
+                                        className="h-2.5 w-2.5 rounded-full bg-paper/60 transition-all duration-300 aria-[current=true]:w-7 aria-[current=true]:bg-paper"
                                     />
                                 ))}
                             </div>
@@ -150,14 +150,13 @@ export default function FeatureCarousel({ posts }: {posts : PostMeta[] }) {
                                 aria-label="nxt"
                                 disabled={posts.length === 0 || active === posts.length - 1 }
                                 onClick={() => go(active + 1)}
-                                className="grid h-8 w-8  place-items-center text-paper/60 transition hover:text-paper disabled:opacity-30 "
+                                className="grid h-8 w-8  place-items-center text-paper transition hover:text-paper disabled:opacity-50 "
                             >
-                                <ArrowRight size={20} />
+                                <ArrowRight size={30} />
                             </button>
                         </nav>
                     }
                 />
-            </div>
 
         </div>
         
