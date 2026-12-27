@@ -63,7 +63,10 @@ export default function FeatureCarousel({ posts }: {posts : PostMeta[] }) {
                     <li 
                         key={p.slug}
                         data-active={ i === active }
-                        className="group w-[min(85vw,500px)] shrink-0 snap-center transition duration-500 ease-out data-[active=true]:-translate-y-5 data-[active=false]:scale-95 data-[active=false]:grayscale"
+                        className="blog-card-enter group w-[min(85vw,500px)] shrink-0 snap-center transition duration-500 ease-out data-[active=true]:-translate-y-5 data-[active=false]:scale-95 data-[active=false]:grayscale"
+                        style={{
+                            animationDelay : `${Math.min(i * 90,450)}ms`
+                        }}
                     >
                         <Link
                             href={`/blog/${p.slug}`}

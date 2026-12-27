@@ -103,7 +103,7 @@ export default function BlogHero() {
     return (
         <section ref={root} className="relative overflow-hidden pt-24 pb-4">
             <div className="grid-editorial items-center gap-y-5 pt-4">
-                <div className="col-span-full lg:col-span-4">
+                <div className="blog-intro-enter col-span-full lg:col-span-4">
                     <p className="font-serif text-h3 leading-none">The</p>
                     <h1 className="font-pixel-square text-h1 leading-[0.8]">Blog</h1>
                     <p className="mt-6 max-w-[20ch] pt-2 font-serif text-lead italic">
