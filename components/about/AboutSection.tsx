@@ -513,7 +513,7 @@ export default function AboutSection() {
                 </p>
               </div>
 
-              <div data-github-placeholder className="col-span-10 col-start-1 lg:col-span-8 lg:col-start-1">
+              <div data-github-placeholder className="col-span-10 col-start-1 lg:col-span-8 pt-20 lg:col-start-1">
                 
                 <Image
                   src="/illustrations/github.com_Tridib-dev.png"
