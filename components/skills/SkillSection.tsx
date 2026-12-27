@@ -13,7 +13,7 @@ import { VscVscode } from 'react-icons/vsc';
 import { gsap, useGSAP } from '@/lib/gsap';
 
 type Skill = { name: string; Icon: IconType; color: string };
-type StampArt = { pos : string; zoom: number; }
+type StampArt = { src?: string , pos : string; zoom: number; }
 type Group = {
   id: string;
   title: string;
@@ -36,7 +36,7 @@ const GROUPS: Group[] = [
   {
     id: '01', title: 'Frontend',
     x: 17, y: 30, w: 'clamp(300px,25vw,440px)', cols: 5, tilt: -2, sx: -14, sy: -10, sr: -7,
-    stamp: { pos: '95% 72%', zoom: 2 },
+    stamp: { src: '/skills/stamp-1.jpg', pos: '50% 50%', zoom: 1 },
     skills: [
       { name: 'React', Icon: SiReact, color: '#61DAFB' },
       { name: 'Next.js', Icon: SiNextdotjs, color: '#000000' },
@@ -48,7 +48,7 @@ const GROUPS: Group[] = [
   {
     id: '02', title: 'Backend & data',
     x: 83, y: 30, w: 'clamp(250px,20vw,360px)', cols: 4, tilt: 2, sx: 14, sy: -6, sr: 6,
-    stamp: { pos: '72% 45%', zoom: 2 },
+    stamp: { src: '/skills/stamp-2.jpg', pos: '50% 50%', zoom: 1 },
     skills: [
       { name: 'PostgreSQL', Icon: SiPostgresql, color: '#4169E1' },
       { name: 'MongoDB', Icon: SiMongodb, color: '#47A248' },
@@ -59,7 +59,7 @@ const GROUPS: Group[] = [
   {
     id: '03', title: 'AI / ML',
     x: 17, y: 72, w: 'clamp(300px,25vw,440px)', cols: 5, tilt: 1.5, sx: -8, sy: 10, sr: 5,
-    stamp: { pos: '12% 82%', zoom: 2 },
+    stamp: { src: '/skills/stamp-3.jpg', pos: '50% 50%', zoom: 1 },
     skills: [
       { name: 'Python', Icon: SiPython, color: '#3776AB' },
       { name: 'NumPy', Icon: SiNumpy, color: '#4D77CF' },
@@ -71,7 +71,7 @@ const GROUPS: Group[] = [
   {
     id: '04', title: 'Tools',
     x: 83, y: 72, w: 'clamp(300px,25vw,440px)', cols: 5, tilt: -1.5, sx: 10, sy: 12, sr: -5,
-    stamp: { pos: '52% 78%', zoom: 2 },
+    stamp: { src: '/skills/stamp-4.jpg', pos: '50% 50%', zoom: 1 },
     skills: [
       { name: 'Git', Icon: SiGit, color: '#F05032' },
       { name: 'Linux', Icon: SiLinux, color: '#242424' },
@@ -95,7 +95,7 @@ function Stamp({ art } : {art: StampArt}) {
         <div 
           className='relative h-full w-full'
           style={{
-            backgroundImage : `url("skills/bg.webp")`,
+            backgroundImage : `url("${art.src ?? '/skills/bg.webp'}")`,
             backgroundSize :`${art.zoom * 100}% auto`,
             backgroundPosition : art.pos,
           }}
