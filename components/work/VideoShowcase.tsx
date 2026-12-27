@@ -56,7 +56,7 @@ export default function VideoShowcase() {
         <section
             id='process'
             aria-label="Selected Process Videos"
-            className="bg-paper py-section text-ink"
+            className="paper-desk py-section text-ink"
         >
             <div className="grid-editorial">
                 <div className="col-span-full mt-[30px] grid grid-cols-1 items-start gap-[30px] md:mt-[54px] md:grid-cols-3 md:gap-5">
@@ -105,14 +105,14 @@ export default function VideoShowcase() {
                                     )}
                                 </span>
 
-                                <span className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/10" />
-                                <span className="pointer-events-none absolute bottom-4 right-4 grid size-11 place-items-center rounded-full border border-paper/70 bg-ink/30 text-paper opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
+                                <span className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-500 " />
+                                <span className="pointer-events-none absolute bottom-4 right-4 grid size-11 place-items-center rounded-full border border-paper/70 bg-ink/30 text-paper opacity-0 backdrop-blur-sm transition duration-300">
                                     <span aria-hidden="true">↗</span>
                                 </span>
                             </button>
 
-                            <div className="flex fleex-col gap-3">
-                                <h3 className="font-serif font-semibold text-[22px] leading-[1.3] tracking-[-0.04em]">
+                            <div className="flex flex-col gap-3">
+                                <h3 className="font-pixel-square font-semibold text-[22px] leading-[1.3] tracking-[-0.04em]">
                                     {step.title}
                                 </h3>
                                 <p className="max-w-[38ch] text-[18px] leading-normal tracking-[-0.03em] text-stone">
