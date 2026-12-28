@@ -4,6 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence , motion , useReducedMotion } from "framer-motion";
 import Placeholder from "../ui/PlaceHolder";
 import type React from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+
+
 
 type Project = {
   id: string;
@@ -280,14 +283,13 @@ export default function WorkSection() {
                                             </motion.span>
 
                                             <span className="relative grid h-10 w-10 place-items-center rounded-full border border-ink/30">
-                                                <span className="relative block h-3 w-3">
-                                                    <span className="absolute inset-x-0 top-1/2 h-px bg-ink" />
-                                                    <motion.span
-                                                        className="absolute inset-y-0 left-1/2 w-px bg-ink"
-                                                        animate={{ scaleY: isOpen ? 0 : 1 }}
-                                                        transition={t}
-                                                    />
-                                                </span>
+                                                <motion.span
+                                                    animate={{ rotate : isOpen ? 180 : 0 }}
+                                                    transition={t}
+                                                    className="grid place-items-center"
+                                                >
+                                                    <ChevronDown aria-hidden="true" size={20} />
+                                                </motion.span>
                                             </span>
                                             
                                         </button>
