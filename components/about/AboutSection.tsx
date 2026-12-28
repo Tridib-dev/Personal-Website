@@ -279,30 +279,43 @@ export default function AboutSection() {
         }, introStart + 0.95);
 
 
+        const storyTrackStart = introStart + 1;
+        const storyTrackDuration = 2.3;
+
         timeline.to(
           track,
           {
             y : () => -(track.scrollHeight - window.innerHeight * 0.9),
-            duration : 2.3,
+            duration : storyTrackDuration,
           },
-          introStart + 1,
+          storyTrackStart,
         );
         section.querySelectorAll<HTMLElement>("[data-editorial-image]").forEach((image, index) => {
           timeline.fromTo(
             image,
             { yPercent : index % 2 === 0 ? -4 : 4 },
-            { yPercent : index % 2 === 0 ? 4 : -4 , duration : 2.3 },
-            introStart + 1,
+            { yPercent : index % 2 === 0 ? 4 : -4 , duration : storyTrackDuration },
+            storyTrackStart,
           );
         });
 
         if (!reduceMotion) {
-          storyReveals.forEach((item, index) => {
+          const trackTop = track.getBoundingClientRect().top;
+          const travelDistance = Math.max(track.scrollHeight - window.innerHeight * 0.9, 1);
+
+          storyReveals.forEach((item) => {
+            const itemTop = item.getBoundingClientRect().top - trackTop;
+            const enterProgress = gsap.utils.clamp(
+              0,
+              1,
+              (itemTop - window.innerHeight * 0.84) / travelDistance,
+            );
+
             timeline.fromTo(
               item,
               { autoAlpha: 0, y: 18 },
               { autoAlpha: 1, y: 0, duration: 0.22, ease: "power2.out" },
-              introStart + 1.05 + index * 0.27,
+              storyTrackStart + enterProgress * storyTrackDuration,
             );
           });
         }
