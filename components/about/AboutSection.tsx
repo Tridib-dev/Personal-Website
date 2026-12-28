@@ -2,9 +2,8 @@
 
 import { regGsap } from "@/lib/gsap";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { type PointerEvent as ReactPointerEvent , useEffect, useRef, useState } from "react";
-import Placeholder from "../ui/PlaceHolder";
 import Image from "next/image";
 import PixelDissolve from "../PixelDissolve";
 import { GithubBtn } from "../GitBtn";
@@ -501,8 +500,14 @@ export default function AboutSection() {
                 </div>
               </div>
 
-              <div className="mt-5 h-[24vh] shrink-0 overflow-hidden">
-                <Placeholder label="Portrait — replace with your photo" className="h-full w-full border-paper/10 bg-paper/[0.03] text-paper/40" />
+              <div className="relative mt-5 h-[24vh] shrink-0 overflow-hidden">
+                <Image
+                  src="/assets/tridib.png"
+                  alt="Portrait of Tridib Dey"
+                  fill
+                  sizes="(min-width: 1024px) 20vw, 100vw"
+                  className="object-cover object-center"
+                />
               </div>
             </aside>
 
@@ -534,14 +539,14 @@ export default function AboutSection() {
                       ))}
                     </dl>
                   </div>
-                  <div data-editorial-image className="col-span-7 col-start-6">
-                    <Placeholder label="Wide image — project, artwork, or something you made" className="aspect-[1.45] w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />
+                  <div data-editorial-image className="relative col-span-7 col-start-6 aspect-[1.45] w-full overflow-hidden">
+                    <Image src="/assets/working.png" alt="Tridib working at his computer" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
                   </div>
                 </div>
 
                 <div className="grid min-h-[64vh] grid-cols-12 items-stretch gap-x-6 gap-y-6 py-6">
-                  <div data-editorial-image className="col-span-7 col-start-1">
-                    <Placeholder label="Image — Python, RAG, data analysis, or full-stack work" className="aspect-[1.2] w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />
+                  <div data-editorial-image className="relative col-span-7 col-start-1 aspect-[1.2] w-full overflow-hidden">
+                    <Image src="/assets/ml-ai.jpg" alt="Machine learning project displayed on a computer" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
                   </div>
                   <div data-story-reveal className="col-span-5 col-start-8 flex flex-col">
                     <p className="font-blog-slab text-xs text-paper/50">{BLOCKS[1].title}</p>
@@ -569,8 +574,8 @@ export default function AboutSection() {
                     <p className="font-blog-slab text-xs text-paper/50">{BLOCKS[2].title}</p>
                     <p className="mt-5 max-w-[29ch] font-blog-slab text-md leading-snug">{BLOCKS[2].body}</p>
                   </div>
-                  <div data-editorial-image className="col-span-7 col-start-6 pt-6">
-                    <Placeholder label="Image — another shape or detail from your work" className="aspect-[1.55] w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />
+                  <div data-editorial-image className="relative col-span-7 col-start-6 aspect-[1.55] w-full overflow-hidden pt-6">
+                    <Image src="/assets/IMG_20261229_030151.jpg" alt="Tridib at a game jam" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
                   </div>
                 </div>
 
@@ -586,8 +591,8 @@ export default function AboutSection() {
                       {BLOCKS[3].body}
                     </p>
                   </div>
-                  <div data-editorial-image className="col-span-7 col-start-6">
-                    <Placeholder label="Wide image — music, school, learning, or a personal detail" className="aspect-[1.3] h-full w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />
+                  <div data-editorial-image className="relative col-span-7 col-start-6 aspect-[1.3] h-full w-full overflow-hidden">
+                    <Image src="/assets/IMG_20261229_025948.jpg" alt="Python project running in the terminal" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
                   </div>
                 </div>
               </div>
@@ -599,11 +604,8 @@ export default function AboutSection() {
             className="absolute bottom-0 left-1/2 z-40 h-[62vh] w-[58%] overflow-hidden paper-desk px-[7vw] py-[11vh] text-ink"
           >
             <div className="mx-auto grid h-full w-full grid-cols-12 content-start gap-y-10">
-              <div 
-                aria-label="Stamp or GIF placeholder"
-                className="absolute right-[7vw] top-[12vh] grid aspect-square w-[clamp(9rem,20vw,23rem)] place-items-center border border-dashed border-ink/25 bg-paper/20 font-mono text-xs text-ink/45"
-              >
-                <Placeholder label="Stamp or GIF placeholder"/>
+              <div className="absolute right-[7vw] top-[12vh] aspect-square w-[clamp(9rem,20vw,23rem)] overflow-hidden">
+                <Image src="/tridib-original-signature.svg" alt="Tridib Dey signature" fill sizes="(min-width: 1024px) 20vw, 35vw" className="object-contain" />
               </div>
               <div className="col-span-10 col-start-1 lg:col-span-8">
                 <p
