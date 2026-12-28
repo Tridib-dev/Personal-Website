@@ -7,6 +7,7 @@ import { type PointerEvent as ReactPointerEvent , useEffect, useRef, useState } 
 import Placeholder from "../ui/PlaceHolder";
 import Image from "next/image";
 import PixelDissolve from "../PixelDissolve";
+import { GithubBtn } from "../GitBtn";
 
 
 const QUOTES = [
@@ -532,7 +533,7 @@ export default function AboutSection() {
                   <div data-story-reveal className="col-span-5 col-start-8 flex flex-col">
                     <p className="font-blog-slab text-xs text-paper/50">{BLOCKS[1].title}</p>
                     <p className="mt-5 max-w-[29ch] font-blog-slab text-md leading-snug">{BLOCKS[1].body}</p>
-                    <div data-story-reveal className="mt-auto pt-8">
+                    <div data-story-reveal className="mt-auto mb-3 pt-8">
                       <p className="mb-3 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-paper/45">Tech stack</p>
                       <ul className="flex max-w-[34rem] flex-wrap gap-2" aria-label="Technologies I work with">
                         {TECH_STACK.map((technology) => (
@@ -545,9 +546,9 @@ export default function AboutSection() {
                         href="https://github.com/Tridib-dev"
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-5 inline-flex items-center gap-2 border-b border-paper/35 pb-1 text-sm text-paper transition-colors hover:border-paper hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
+                        className="mt-5 inline-flex items-center gap-2  text-paper transition-colors hover:border-paper hover:text-white "
                       >
-                        Explore my GitHub <ArrowUpRight aria-hidden="true" className="size-4" />
+                        <GithubBtn />
                       </a>
                     </div>
                   </div>
@@ -560,13 +561,20 @@ export default function AboutSection() {
                   </div>
                 </div>
 
-                <div className="grid min-h-[66vh] grid-cols-12 items-start gap-x-6 gap-y-6 py-6">
-                  <div data-story-reveal className="col-span-5 col-start-1">
-                    <p className="font-blog-slab text-xs text-paper/50">{BLOCKS[3].title}</p>
-                    <p className="mt-5 max-w-[29ch] font-blog-slab text-md leading-snug">{BLOCKS[3].body}</p>
+                <div className="grid min-h-[72vh] grid-cols-12 items-stretch gap-x-6 gap-y-6 py-6">
+                  <div className="col-span-5 col-start-1 flex flex-col pt-4 pb-4">
+                    <div data-story-reveal>
+                      <p className="font-serif font-semibold text-3xl tracking-[0.18em] text-paper/90">Always</p>
+                      <h3 className="mt-2 max-w-[7ch] font-serif text-7xl font-semibold ">
+                        Exploring.
+                      </h3>
+                    </div>
+                    <p data-story-reveal className="mt-auto ml-auto max-w-[29ch] font-blog-slab text-md leading-snug">
+                      {BLOCKS[3].body}
+                    </p>
                   </div>
                   <div data-editorial-image className="col-span-7 col-start-6">
-                    <Placeholder label="Wide image — music, school, learning, or a personal detail" className="aspect-[1.7] w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />
+                    <Placeholder label="Wide image — music, school, learning, or a personal detail" className="aspect-[1.3] h-full w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />
                   </div>
                 </div>
               </div>
