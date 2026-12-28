@@ -123,7 +123,12 @@ export default function NavDial({ shown , onHover , onGo } : Props) {
                                 data-on={ i === shown }
                                 onClick={ (e) => onGo(e , id) }
                                 onPointerEnter={() =>  onHover(id)}
-                                className="pointer-events-auto absolute grid place-items-center rounded-full bg-linear-to-b from-paper to-tundra text-ink shadow-[0_8px_14px_-6px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.95)] ring-1 ring-ink/10 transition-[scale,box-shadow] duration-500 ease-drawer data-[on=true]:scale-[1.4] data-[on=true]:shadow-[0_18px_26px_-10px_rgba(0,0,0,0.5),inset_0_1px_0_#fff] data-[on=true]:ring-2 data-[on=true]:ring-ink/70"
+                                className="pointer-events-auto absolute grid place-items-center rounded-full
+                                    bg-[linear-gradient(rgba(36,24,16,0.42),rgba(36,24,16,0.42)),url('/skills/wood.webp')]
+                                    bg-cover bg-center text-white
+                                    shadow-[0_8px_14px_-6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.2)]
+                                    ring-1 ring-black/40 transition-[scale,box-shadow] duration-500 ease-drawer
+                                    data-[on=true]:scale-[1.4] data-[on=true]:ring-2 data-[on=true]:ring-black/80"
                                 style={{
                                     left: `calc(var(--H) * ${f(p.dx)})`,
                                     top: `calc(var(--H) * ${f(p.dy)})`,
@@ -132,7 +137,7 @@ export default function NavDial({ shown , onHover , onGo } : Props) {
                                     translate: '-50% -50%',
                                 }}
                             >
-                                <Icon aria-hidden strokeWidth={1.75} className="size-[48%]"/>
+                                <Icon aria-hidden strokeWidth={1.75} className="size-[48%] text-white"/>
                             </button>
                         );
                     })}
