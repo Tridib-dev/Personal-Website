@@ -5,6 +5,7 @@ import GridOverlay from "@/components/layout/GridOverlay";
 import RouteIntro from "@/components/intro/RouteIntro";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import CustomCursor from "@/components/layout/CustomCursor";
+import UiSounds from "@/components/layout/UiSounds";
 
 
 const lora = Lora({
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <SmoothScroll />
         <CustomCursor />
+        <UiSounds />
         {children}
         <RouteIntro />
         {process.env.NODE_ENV === "development" && <GridOverlay />}

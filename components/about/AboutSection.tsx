@@ -2,11 +2,12 @@
 
 import { regGsap } from "@/lib/gsap";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { type PointerEvent as ReactPointerEvent , useEffect, useRef, useState } from "react";
 import Placeholder from "../ui/PlaceHolder";
 import Image from "next/image";
 import PixelDissolve from "../PixelDissolve";
+import { GithubBtn } from "../GitBtn";
 
 
 const QUOTES = [
@@ -18,24 +19,44 @@ const QUOTES = [
 const BLOCKS = [
   {
     id: "01",
-    title: "Love",
-    body: "I love meaningful projects that help people and stand out through thoughtful, creative design.",
+    title: "Spike",
+    body: "some people say programming should be our focus in collage, but i cat explain to them about the endavour i get after i built an CLI app or web app and its works just as i tought in my mind. Designing them is also one my best activities hat i like the most during the devolopment process.",
   },
   {
     id: "02",
     title: "Experience",
-    body: "I’m a builder, designer, and lifelong learner exploring the space where code, design, and art meet.",
+    body: "I have worked with programming languages like python [the most] , Javascript , Typescript , React , C , frameworks like FastAPI, NextJS , and for Data analysis and ml i use tools like pandas,numpy,seaborn,matplotlib,scikit-learn,pytorch  and also built some projects aaround them. They are in my github :)",
   },
   {
     id: "03",
-    title: "Approach",
-    body: "I believe in thoughtful design, building with purpose, and experimenting with ideas while keeping things simple to use.",
+    title: "outside",
+    body: "some thinks i am just a geek living a life inside a computer but except that i also am a athelatic person , i play football in the school team; i am also very extroverted person,i love talking to people especially like minded people, i got an chnace to attend the Haven Game jam in kolkata , it was one of the greatest events that i had ever attended. ",
   },
   {
     id: "04",
     title: "Exploration",
-    body: "I’m learning front-end development while exploring machine learning, deep learning, and computer vision.",
+    body: "I’m learning front-end development while exploring machine learning, deep learning, and computer vision. Althouogh i am little curous to learn about robotics too",
   },
+];
+
+const ABOUT_FACTS = [
+  { value: "02", label: "years of projects" },
+  { value: "12+", label: "Projects built" },
+  { value: "1–2 weeks", label: "avg project time" },
+];
+
+const TECH_STACK = [
+  "Python",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "FastAPI",
+  "C",
+  "Pandas",
+  "NumPy",
+  "scikit-learn",
+  "PyTorch",
 ];
 
 
@@ -130,6 +151,7 @@ export default function AboutSection() {
         const outroScene = section.querySelector<HTMLElement>("[data-about-outro]");
         const githubPlaceholder = section.querySelector<HTMLElement>("[data-github-placeholder]");
         const introPrompt = section.querySelector<HTMLElement>("[data-intro-prompt]");
+        const storyReveals = section.querySelectorAll<HTMLElement>("[data-story-reveal]");
         
 
         
@@ -166,6 +188,9 @@ export default function AboutSection() {
         gsap.set(horizontalRule, { scaleX: 0 , transformOrigin : "50% 50%" });
         gsap.set(verticalRule, { scaleY: 0 , transformOrigin : "50% 20%" });
         gsap.set(crosshair , { autoAlpha : 0, scale : 0.35 , transformOrigin : "center center"});
+        if (!reduceMotion) {
+          gsap.set(storyReveals, { autoAlpha: 0, y: 18 });
+        }
 
         const timeline = gsap.timeline({
           defaults : { ease : "none"},
@@ -254,22 +279,46 @@ export default function AboutSection() {
         }, introStart + 0.95);
 
 
+        const storyTrackStart = introStart + 1;
+        const storyTrackDuration = 2.3;
+
         timeline.to(
           track,
           {
             y : () => -(track.scrollHeight - window.innerHeight * 0.9),
-            duration : 2.3,
+            duration : storyTrackDuration,
           },
-          introStart + 1,
+          storyTrackStart,
         );
         section.querySelectorAll<HTMLElement>("[data-editorial-image]").forEach((image, index) => {
           timeline.fromTo(
             image,
             { yPercent : index % 2 === 0 ? -4 : 4 },
-            { yPercent : index % 2 === 0 ? 4 : -4 , duration : 2.3 },
-            introStart + 1,
+            { yPercent : index % 2 === 0 ? 4 : -4 , duration : storyTrackDuration },
+            storyTrackStart,
           );
         });
+
+        if (!reduceMotion) {
+          const trackTop = track.getBoundingClientRect().top;
+          const travelDistance = Math.max(track.scrollHeight - window.innerHeight * 0.9, 1);
+
+          storyReveals.forEach((item) => {
+            const itemTop = item.getBoundingClientRect().top - trackTop;
+            const enterProgress = gsap.utils.clamp(
+              0,
+              1,
+              (itemTop - window.innerHeight * 0.84) / travelDistance,
+            );
+
+            timeline.fromTo(
+              item,
+              { autoAlpha: 0, y: 18 },
+              { autoAlpha: 1, y: 0, duration: 0.22, ease: "power2.out" },
+              storyTrackStart + enterProgress * storyTrackDuration,
+            );
+          });
+        }
 
 
 
@@ -327,7 +376,7 @@ export default function AboutSection() {
       }, section);
 
       return () => ctx.revert();
-    },[]);
+    },[reduceMotion]);
 
 
   return (
@@ -460,40 +509,85 @@ export default function AboutSection() {
             {/* Right side contains  existing About blocks and varied images. */}
             <div data-about-main-pane className="absolute inset-y-0 left-[29%] right-0 z-20 overflow-hidden bg-ink">
               <div data-story-track className="px-[3.2vw] pb-[12vh] pt-[27vh]">
-                <div className="grid min-h-[58vh] grid-cols-12 items-start gap-x-6 gap-y-6 py-6">
-                  <div className="col-span-5 pt-4">
-                    <p className="font-mono text-xs text-paper/50">{BLOCKS[0].title}</p>
+                <section className="grid min-h-[58vh] grid-cols-12 items-start gap-x-6 gap-y-6 py-6" aria-labelledby="about-intro-title">
+                  <div data-story-reveal className="col-span-10 col-start-1 lg:col-span-9">
+                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-paper/50">A little about me</p>
+                    <h3 id="about-intro-title" className="mt-5 max-w-[18ch] font-serif text-[clamp(2rem,4.4vw,4.5rem)] leading-[0.98]">
+                      I build ideas into things people can use.
+                    </h3>
+                    <p className="mt-5 max-w-[53ch] text-[clamp(1rem,1.25vw,1.25rem)] leading-relaxed text-paper/75">
+                      I enjoy turning an idea into a working CLI or web app, and shaping the experience as much as writing the code.
+                    </p>
+                  </div>
+                </section>
+
+                <div className="grid min-h-[58vh] grid-cols-12 items-stretch gap-x-6 gap-y-6 py-6">
+                  <div data-story-reveal className="col-span-5 flex flex-col pt-4">
+                    <p className="font-blog-slab text-xs text-paper/50">{BLOCKS[0].title}</p>
                     <p className="mt-5 max-w-[29ch] text-sm leading-snug">{BLOCKS[0].body}</p>
+                    <dl className="mt-auto mb-4 grid grid-cols-1 gap-4 pt-4 sm:grid-cols-3 sm:gap-3">
+                      {ABOUT_FACTS.map((fact) => (
+                        <div key={fact.label} data-story-reveal className="flex flex-col">
+                          <dt className="order-2 mt-1 max-w-[18ch] text-sm leading-snug text-paper/55">{fact.label}</dt>
+                          <dd className="order-1 whitespace-nowrap font-serif text-4xl leading-none tracking-[-0.035em]">{fact.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
                   </div>
                   <div data-editorial-image className="col-span-7 col-start-6">
                     <Placeholder label="Wide image — project, artwork, or something you made" className="aspect-[1.45] w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />
                   </div>
                 </div>
 
-                <div className="grid min-h-[64vh] grid-cols-12 items-start gap-x-6 gap-y-6 py-6">
+                <div className="grid min-h-[64vh] grid-cols-12 items-stretch gap-x-6 gap-y-6 py-6">
                   <div data-editorial-image className="col-span-7 col-start-1">
                     <Placeholder label="Image — Python, RAG, data analysis, or full-stack work" className="aspect-[1.2] w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />
                   </div>
-                  <div className="col-span-5 col-start-8">
-                    <p className="font-mono text-xs text-paper/50">{BLOCKS[1].id} / {BLOCKS[1].title}</p>
-                    <p className="mt-5 max-w-[29ch] text-[clamp(1rem,1.3vw,1.3rem)] leading-snug">{BLOCKS[1].body}</p>
+                  <div data-story-reveal className="col-span-5 col-start-8 flex flex-col">
+                    <p className="font-blog-slab text-xs text-paper/50">{BLOCKS[1].title}</p>
+                    <p className="mt-5 max-w-[29ch] font-blog-slab text-md leading-snug">{BLOCKS[1].body}</p>
+                    <div data-story-reveal className="mt-auto mb-3 pt-8">
+                      <p className="mb-3 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-paper/45">Tech stack</p>
+                      <ul className="flex max-w-[34rem] flex-wrap gap-2" aria-label="Technologies I work with">
+                        {TECH_STACK.map((technology) => (
+                          <li key={technology} className="rounded-full border border-paper/20 px-3 py-1 text-xs text-paper/75 transition-colors duration-200 hover:border-paper/60 hover:text-paper">
+                            {technology}
+                          </li>
+                        ))}
+                      </ul>
+                      <a
+                        href="https://github.com/Tridib-dev"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-5 inline-flex items-center gap-2  text-paper transition-colors hover:border-paper hover:text-white "
+                      >
+                        <GithubBtn />
+                      </a>
+                    </div>
                   </div>
-                  <div className="col-span-5 col-start-1 pt-4">
-                    <p className="font-mono text-xs text-paper/50">{BLOCKS[2].id} / {BLOCKS[2].title}</p>
-                    <p className="mt-5 max-w-[29ch] text-[clamp(1rem,1.3vw,1.3rem)] leading-snug">{BLOCKS[2].body}</p>
+                  <div data-story-reveal className="col-span-5 col-start-1 pt-4">
+                    <p className="font-blog-slab text-xs text-paper/50">{BLOCKS[2].title}</p>
+                    <p className="mt-5 max-w-[29ch] font-blog-slab text-md leading-snug">{BLOCKS[2].body}</p>
                   </div>
                   <div data-editorial-image className="col-span-7 col-start-6 pt-6">
                     <Placeholder label="Image — another shape or detail from your work" className="aspect-[1.55] w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />
                   </div>
                 </div>
 
-                <div className="grid min-h-[66vh] grid-cols-12 items-start gap-x-6 gap-y-6 py-6">
-                  <div className="col-span-5 col-start-1">
-                    <p className="font-mono text-xs text-paper/50">{BLOCKS[3].id} / {BLOCKS[3].title}</p>
-                    <p className="mt-5 max-w-[29ch] text-[clamp(1rem,1.3vw,1.3rem)] leading-snug">{BLOCKS[3].body}</p>
+                <div className="grid min-h-[72vh] grid-cols-12 items-stretch gap-x-6 gap-y-6 py-6">
+                  <div className="col-span-5 col-start-1 flex flex-col pt-4 pb-4">
+                    <div data-story-reveal>
+                      <p className="font-serif font-semibold text-3xl tracking-[0.18em] text-paper/90">Always</p>
+                      <h3 className="mt-2 max-w-[7ch] font-serif text-7xl font-semibold ">
+                        Exploring.
+                      </h3>
+                    </div>
+                    <p data-story-reveal className="mt-auto ml-auto max-w-[29ch] font-blog-slab text-md leading-snug">
+                      {BLOCKS[3].body}
+                    </p>
                   </div>
                   <div data-editorial-image className="col-span-7 col-start-6">
-                    <Placeholder label="Wide image — music, school, learning, or a personal detail" className="aspect-[1.7] w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />
+                    <Placeholder label="Wide image — music, school, learning, or a personal detail" className="aspect-[1.3] h-full w-full border-paper/[0.08] bg-paper/[0.03] text-paper/40" />
                   </div>
                 </div>
               </div>
