@@ -66,3 +66,61 @@ function play(pool : SoundPool) {
 }
 
 
+function useUiSounds() {
+  useEffect(() => {
+    const tapPools = TAP_SOURCES.map((s) => createPool(s , 0.12));
+    const selectPool = createPool(SELECT_SOURCE , 0.1);
+    let previosTap = -1;
+
+    const findInterractive = (target : EventTarget | null) => {
+      if(!(target instanceof Element)) return null;
+      return target.closest<HTMLElement>(INTERACTIVE_SELCTOR);
+    };
+
+    const isDisabled = (e : HTMLElement) => e.matches(":disabled") || e.getAttribute("aria-disabled") === "true";
+
+    const onPointerOver = (e : PointerEvent) => {
+      if(e.pointerType === "touch") return;
+      const element = findInterractive(e.target);
+      if(!element || isDisabled(element)) return;
+
+      if(e.relatedTarget instanceof Node  && element.contains(e.relatedTarget)) return;
+
+
+      let tapIndex = Math.floor(Math.random() * tapPools.length);
+      if(tapPools.length > 1 && tapIndex === previosTap) {
+        tapIndex = (tapIndex + 1 + Math.floor(Math.random() * (tapPools.length - 1))) % tapPools.length;
+      } 
+      previosTap = tapIndex;
+      play(tapPools[tapIndex]);
+    };
+
+    const onClick = (e : MouseEvent) => {
+      const element = findInterractive(e.target);
+      if(!element || isDisabled(element)) return;
+      play(selectPool);
+    };
+
+    document.addEventListener("pointerover",onPointerOver);
+    document.addEventListener("click" , onClick);
+
+    return() => {
+      document.removeEventListener("pointerover",onPointerOver);
+      document.removeEventListener("click" , onClick);
+
+      [...tapPools , selectPool].forEach((p) => {
+        p.voices.forEach(({audio}) => {
+          audio.pause();
+          audio.removeAttribute("src");
+          audio.load();
+        });
+      });
+    };
+  },[]); 
+}
+
+
+export default function UiSounds() {
+  useUiSounds();
+  return null;
+}
