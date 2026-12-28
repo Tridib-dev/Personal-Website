@@ -1,17 +1,16 @@
 "use client";
 
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname , useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import  {  ComponentProps , MouseEvent as ReactMouseEvent } from 'react';
 import NavDrawer from "./NavDrawer";
 import { type LinkId ,  hrefFor, LINKS } from "./nav-links";
 import { lenisRef , scrollToHash } from "@/lib/lenis";
 import ArrowFillButton from "@/components/ui/ArrowFillButton";
-
+import { ArrowRight, AudioLines, VolumeX } from "lucide-react";
 
 const SECTION_IDS = LINKS.filter((l) => l.id !== 'blog').map((l) => l.id);
 
@@ -19,6 +18,31 @@ function SiteLink({ href , ...rest } : Omit<ComponentProps<'a'>, 'href'> & { hre
     if(href.startsWith('#')) return <a href={href} {...rest} />
     return <Link href={href} {...rest} />;
 }
+
+
+
+const SOUND_PREFERENCE_KEY = "ui-sounds-enabled";
+const SOUND_PREFERENCE_EVENT = "ui-sounds-preference";
+
+function getSoundPreference() {
+  if (typeof window === "undefined") return true;
+
+  try {
+    return localStorage.getItem(SOUND_PREFERENCE_KEY) !== "false";
+  } catch {
+    return true;
+  }
+}
+
+function getServerSoundPreference() {
+  return true;
+}
+
+function subscribeToSoundPreference(onChange: () => void) {
+  window.addEventListener(SOUND_PREFERENCE_EVENT, onChange);
+  return () => window.removeEventListener(SOUND_PREFERENCE_EVENT, onChange);
+}
+
 
 
 export default function Navigation() {
@@ -31,9 +55,29 @@ export default function Navigation() {
     const [open , setOpen] = useState(false);
     const trigger = useRef<HTMLButtonElement>(null);
     const pending = useRef<string | null>(null);
+    const soundEnabled = useSyncExternalStore(
+        subscribeToSoundPreference,
+        getSoundPreference,
+        getServerSoundPreference,
+    );
 
     const current : LinkId =isBlogPage ? 'blog' : spy;
     const shown = LINKS.findIndex((l) => l.id === (hover ?? current)) 
+
+
+    const toggleSound = () => {
+        const next = !soundEnabled;
+
+        try {
+            localStorage.setItem("ui-sounds-enabled", String(next));
+        } catch {
+            // The toggle still works for this page if storage is unavailable.
+        }
+
+        window.dispatchEvent(
+            new CustomEvent(SOUND_PREFERENCE_EVENT, { detail: next }),
+        );
+    };
 
     useEffect(() => {
         if (isBlogPage) return;
@@ -150,6 +194,23 @@ export default function Navigation() {
                             </span>
                         </button>
                     </header>
+
+                    {!open && (
+                        <button
+                            type="button"
+                            aria-label={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
+                            aria-pressed={soundEnabled}
+                            data-cursor-grow="true"
+                            onClick={toggleSound}
+                            className="pointer-events-auto absolute right-4 top-2 grid size-11 place-items-center bg-ink text-paper transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
+                        >
+                            {soundEnabled ? (
+                                <AudioLines aria-hidden="true" className="size-4" />
+                            ) : (
+                                <VolumeX aria-hidden="true" className="size-4" />
+                            )}
+                        </button>
+                    )}
                 </div>
 
                 <AnimatePresence onExitComplete={afterClose}>

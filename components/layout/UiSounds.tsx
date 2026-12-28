@@ -69,7 +69,33 @@ function play(pool : SoundPool) {
 function useUiSounds() {
   useEffect(() => {
     const tapPools = TAP_SOURCES.map((s) => createPool(s , 0.12));
+    const preferenceKey = "ui-sounds-enabled";
+    let soundsEnabled = true;
+    try {
+      soundsEnabled = localStorage.getItem(preferenceKey) !== "false";
+    } catch {
+      // keep sounds enbled if storagee unavaialabe;e
+    }
     const selectPool = createPool(SELECT_SOURCE , 0.1);
+
+    const onPreferenceChange = (e : Event) => {
+      soundsEnabled = (e as CustomEvent<boolean>).detail;
+      if (!soundsEnabled) {
+        [...tapPools, selectPool].forEach((pool) => {
+          pool.voices.forEach(({ audio }) => {
+            audio.pause();
+            try {
+              audio.currentTime = 0;
+            } catch {
+              // Metadata may not be ready yet.
+            }
+          });
+        });
+      }
+    };
+
+    window.addEventListener("ui-sounds-preference", onPreferenceChange);
+
     let previosTap = -1;
 
     const findInterractive = (target : EventTarget | null) => {
@@ -80,7 +106,7 @@ function useUiSounds() {
     const isDisabled = (e : HTMLElement) => e.matches(":disabled") || e.getAttribute("aria-disabled") === "true";
 
     const onPointerOver = (e : PointerEvent) => {
-      if(e.pointerType === "touch") return;
+      if(e.pointerType === "touch" || !soundsEnabled) return;
       const element = findInterractive(e.target);
       if(!element || isDisabled(element)) return;
 
@@ -97,7 +123,7 @@ function useUiSounds() {
 
     const onClick = (e : MouseEvent) => {
       const element = findInterractive(e.target);
-      if(!element || isDisabled(element)) return;
+      if(!element || isDisabled(element) || !soundsEnabled) return;
       play(selectPool);
     };
 
@@ -107,6 +133,7 @@ function useUiSounds() {
     return() => {
       document.removeEventListener("pointerover",onPointerOver);
       document.removeEventListener("click" , onClick);
+      window.removeEventListener("ui-sounds-preference" , onPreferenceChange);
 
       [...tapPools , selectPool].forEach((p) => {
         p.voices.forEach(({audio}) => {
