@@ -45,6 +45,11 @@ export const metadata: Metadata = {
         : "http://localhost:3000"
       ),
   ),
+  icons : {
+    icon : "/favicon.webp",
+    shortcut : "/favicon.webp",
+    apple : "/favicon.webp",
+  },
   
   title: {
     default : "Tridib Dey",
