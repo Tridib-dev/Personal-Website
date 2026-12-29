@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence , motion , useReducedMotion } from "framer-motion";
 import Placeholder from "../ui/PlaceHolder";
 import type React from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 
 

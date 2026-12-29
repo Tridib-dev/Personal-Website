@@ -1,6 +1,7 @@
 import type { CSSProperties  } from "react";
 import Placeholder from "@/components/ui/PlaceHolder";
 import { COPY, REEL } from "@/components/hero/heroTimeline";
+import Image from "next/image";
 
 
 const u = (n : number) => `calc(var(--u) * ${n})`;
@@ -124,7 +125,14 @@ export default function HeroScene () {
               transform: 'scale(0.03)'
             }}
           >
-            <Placeholder label="image" className="size-full"/>
+            <Image
+              src="/assets/tridib.png"
+              alt="Tridib Dey"
+              fill
+              priority
+              sizes="(min-width: 1024px) 34vw, 0px"
+              className="object-contain object-bottom"
+            />
           </div>
 
           {/* the lft p */}
