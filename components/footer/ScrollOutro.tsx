@@ -39,7 +39,16 @@ const EDITORIAL_IMAGES_AFTER: Partial<Record<number, string>> = {
   9: "A prev release of mine",
 };
 
-const asciiRamp = " .:-~=+*`#%";
+// Tweak these values together when tuning the outro effect.
+// Larger cells and a longer frame interval reduce GPU/CPU work.
+const DITHER_CONFIG = {
+  cellSize: 18,
+  minColumns: 24,
+  minRows: 32,
+  frameIntervalMs: 90,
+  opacity: 0.58,
+  ramp: " .:-=+*#@",
+} as const;
 
 export default function ScrollOutro() {
   const root = useRef<HTMLElement>(null);
@@ -174,6 +183,8 @@ export default function ScrollOutro() {
       { 
         autoAlpha : 1,
         duration : 0.12,
+        onStart : () => root.current?.dispatchEvent(new Event("outro:video-start")),
+        onReverseComplete : () => root.current?.dispatchEvent(new Event("outro:video-stop")),
       },
       5.45,
     );
@@ -271,9 +282,9 @@ export default function ScrollOutro() {
 
     if(!section || !screen || !media || !canvas || !context ) return;
 
-    const cell = 15;
-    const cols = Math.max(24, Math.round(screen.clientWidth / 10));
-    const rows = Math.max(32, Math.round(screen.clientHeight / 10));
+    const cell = DITHER_CONFIG.cellSize;
+    const cols = Math.max(DITHER_CONFIG.minColumns, Math.round(screen.clientWidth / cell));
+    const rows = Math.max(DITHER_CONFIG.minRows, Math.round(screen.clientHeight / cell));
     const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
     const source = document.createElement("canvas");
     const sourceContext = source.getContext("2d", {  willReadFrequently : true });
@@ -286,7 +297,16 @@ export default function ScrollOutro() {
     let lastPaint = 0;
     let inView = false;
     let painting = false;
+    let finalVideoActive = false;
     let textMask :  Uint8ClampedArray | null = null;
+
+    const syncPlayback = () => {
+      if (inView && (painting || finalVideoActive)) {
+        media.play().catch(() => undefined);
+      } else {
+        media.pause();
+      }
+    };
 
 
     const buildTextMask = () => {
@@ -338,7 +358,7 @@ export default function ScrollOutro() {
     const paint = (time : number) => {
       if(!painting || !inView) return;
       frame = requestAnimationFrame(paint);
-      if(time - lastPaint < 55 || media.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+      if(time - lastPaint < DITHER_CONFIG.frameIntervalMs || media.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
       lastPaint = time;
 
       sourceContext.drawImage(media, 0, 0, cols, rows);
@@ -374,7 +394,7 @@ export default function ScrollOutro() {
           const green = Math.max(0, Math.min(255, Math.round((data[index + 1] + threshold) / 64) * 64));
           const blue = Math.max(0, Math.min(255, Math.round((data[index + 2] + threshold) / 64) * 64));
           const luminance = (red * 0.299 + green * 0.587 + blue * 0.114) / 255;
-          const glyph = asciiRamp[Math.floor((1 - luminance) * (asciiRamp.length - 1))];
+          const glyph = DITHER_CONFIG.ramp[Math.floor((1 - luminance) * (DITHER_CONFIG.ramp.length - 1))];
 
           const px = x * cell;
           const py = y * cell;
@@ -390,11 +410,10 @@ export default function ScrollOutro() {
           const maskIndex = ((py + cell / 2) * canvas.width + px + cell / 2) * 4 + 3;
           const isText = (textMask?.[maskIndex] ?? 0) > 0;
 
-          context.globalAlpha = coverage;
-          if(isText) {
-            context.fillStyle = "#f1e5ce";
-            context.fillRect(px, py, cell, cell);
-          }
+          // Leave the editorial copy clear while the coarse dither passes behind it.
+          if(isText) continue;
+
+          context.globalAlpha = coverage * DITHER_CONFIG.opacity;
 
           if(glyph !== " "){
             context.fillStyle= `rgb(${red} ${green} ${blue})`;
@@ -408,6 +427,7 @@ export default function ScrollOutro() {
 
     const startPainting = () => {
       painting = true;
+      syncPlayback();
       if(inView && !frame) frame = requestAnimationFrame(paint); 
     };
 
@@ -415,15 +435,24 @@ export default function ScrollOutro() {
       painting = false;
       cancelAnimationFrame(frame);
       frame = 0; 
+      syncPlayback();
+    };
+
+    const startFinalVideo = () => {
+      finalVideoActive = true;
+      syncPlayback();
+    };
+    const stopFinalVideo = () => {
+      finalVideoActive = false;
+      syncPlayback();
     };
 
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
-      if(inView) {
-        media.play().catch(() =>  undefined);
-        if(painting && !frame) frame = requestAnimationFrame(paint);
-      } else {
-        media.pause();
+      syncPlayback();
+      if(inView && painting && !frame) {
+        frame = requestAnimationFrame(paint);
+      } else if(!inView) {
         cancelAnimationFrame(frame);
         frame = 0;
       }
@@ -431,12 +460,16 @@ export default function ScrollOutro() {
 
     section.addEventListener("outro:dither-start",startPainting);
     section.addEventListener("outro:dither-stop", stopPainting);
+    section.addEventListener("outro:video-start", startFinalVideo);
+    section.addEventListener("outro:video-stop", stopFinalVideo);
     observer.observe(section);
 
     return () => {
       observer.disconnect();
       section.removeEventListener("outro:dither-start", startPainting);
       section.removeEventListener("outro:dither-stop", stopPainting);
+      section.removeEventListener("outro:video-start", startFinalVideo);
+      section.removeEventListener("outro:video-stop", stopFinalVideo);
       stopPainting();
       media.pause();
     }; 
