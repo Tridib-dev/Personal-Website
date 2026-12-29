@@ -18,21 +18,21 @@ const STEPS: VideoStep[] = [
     title: "Full-stack",
     desc: "From interface to API and data, built into a product people can use.",
     poster: null,
-    video: null,
+    video: "/assets/full-stack.mp4",
     aspect: "md:aspect-[544/776]",
   },
   {
     title: "Design",
     desc: "Exploring type, colour and interaction in Figma before bringing the design to life.",
     poster: null,
-    video: null,
+    video: "/assets/design.mp4",
     aspect: "md:aspect-[544/398]",
   },
   {
     title: "ML & AI",
     desc: "Turning data and models into useful features inside real applications.",
     poster: null,
-    video: null,
+    video: "/assets/ml-ai.mp4",
     aspect: "md:aspect-[544/557]",
   },
 ];
@@ -96,11 +96,12 @@ export default function VideoShowcase() {
                                             muted
                                             loop
                                             playsInline
-                                            preload="metadata"
-                                            aria-hidden='true'
-                                            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                                            autoPlay
+                                            preload="auto"
+                                            aria-hidden="true"
+                                            className={`absolute inset-0 h-full w-full object-cover ${step.title === "Design" ? "object-top" : "object-center"} opacity-100`}
                                         >
-                                            <source src={step.video}  type="video/mp4"/>
+                                            <source src={step.video} type="video/mp4" />
                                         </video>
                                     )}
                                 </span>

@@ -502,7 +502,7 @@ export default function AboutSection() {
 
               <div className="relative mt-5 h-[24vh] shrink-0 overflow-hidden">
                 <Image
-                  src="/assets/tridib.png"
+                  src="/assets/2026-12-28T23-50-43.png"
                   alt="Portrait of Tridib Dey"
                   fill
                   sizes="(min-width: 1024px) 20vw, 100vw"
@@ -605,7 +605,13 @@ export default function AboutSection() {
           >
             <div className="mx-auto grid h-full w-full grid-cols-12 content-start gap-y-10">
               <div className="absolute right-[7vw] top-[12vh] aspect-square w-[clamp(9rem,20vw,23rem)] overflow-hidden">
-                <Image src="/tridib-original-signature.svg" alt="Tridib Dey signature" fill sizes="(min-width: 1024px) 20vw, 35vw" className="object-contain" />
+                <Image 
+                  src="/assets/image_20261229_5222.png" 
+                  alt="Tridib Dey signature" 
+                  fill 
+                  sizes="(min-width: 1024px) 20vw, 35vw" 
+                  className="object-contain" 
+                />
               </div>
               <div className="col-span-10 col-start-1 lg:col-span-8">
                 <p
