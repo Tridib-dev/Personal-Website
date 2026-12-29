@@ -1,5 +1,4 @@
 import type { CSSProperties  } from "react";
-import Placeholder from "@/components/ui/PlaceHolder";
 import { COPY, REEL } from "@/components/hero/heroTimeline";
 import Image from "next/image";
 
