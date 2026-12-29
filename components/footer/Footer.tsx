@@ -1,13 +1,13 @@
 import PixelDissolve from "../PixelDissolve";
 import { readSvg } from "@/lib/readSVG";
 import FooterStage from "./FooterStage";
-import Placeholder from "../ui/PlaceHolder";
+import Image from "next/image";
 const birds = [
-  { x: 9, y: 28, width: 6 },
-  { x: 17, y: 18, width: 3 },
-  { x: 25, y: 25, width: 3.8 },
-  { x: 36, y: 26, width: 4.2 },
-  { x: 49, y: 10, width: 5 },
+  { image: "b1.webp", x: 9, y: 28, width: 6 },
+  { image: "b2.webp", x: 17, y: 18, width: 3 },
+  { image: "b3.webp", x: 25, y: 25, width: 3.8 },
+  { image: "b4.webp", x: 36, y: 26, width: 4.2 },
+  { image: "b4.webp", x: 49, y: 10, width: 5 },
 ];
 
 export default function Footer() {
@@ -27,9 +27,16 @@ export default function Footer() {
 
         <div aria-hidden className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
           {birds.map((bird, index) => (
-            <div key={index} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${bird.x}%`, top: `${bird.y}%`, width: `${bird.width}%` }}>
-              <div data-bird-parallax className="will-change-transform">
-                <Placeholder label="dove" className="aspect-5/4 border-paper/35! bg-paper/55! p-1! text-[8px]! text-black/50!" />
+            <div key={bird.image} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${bird.x}%`, top: `${bird.y}%`, width: `${bird.width}%` }}>
+              <div data-bird-parallax className="relative aspect-5/4 will-change-transform">
+                <Image
+                  src={`/assets/birds/${bird.image}`}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  sizes="(max-width: 768px) 12vw, 6vw"
+                  className="object-contain"
+                />
               </div>
             </div>
           ))}
