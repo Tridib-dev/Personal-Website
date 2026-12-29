@@ -62,6 +62,8 @@ export default function ZoomHero() {
     const riseR = one<HTMLElement>('[data-rise-r]');
     
     const portrait = one<HTMLElement>('[data-portrait]');
+
+    const tickRing =  one<SVGSVGElement>('[data-tick-ring]')
     
     const sides = all('[data-side]');
     
@@ -267,6 +269,7 @@ export default function ZoomHero() {
 
 
       const g = ease(range(p, PHASE.gap));
+      tickRing.style.opacity = String(clamp(g * 0.7 , 0, 0.7))
       const gap= lerp(LAYOUT.gap0 * u , gapMax , g);
       wordL.style.transform = `translate3d(${-gap / 2 + leftTitleShift * g}px, 0, 0)`;
       wordR.style.transform = `translate3d(${gap / 2}px, 0, 0)`;

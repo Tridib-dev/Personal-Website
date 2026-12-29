@@ -29,6 +29,7 @@ lol
 - Contact section with social links
 - Animated footer with a Lottie cat
 - Reduced-motion support
+- UI Sounds when interracting by hovering or clicking 
 
 
 
