@@ -7,6 +7,7 @@ import Placeholder from "../ui/PlaceHolder";
 import SignatureAnimation from "../loading/SignatureAnimation";
 import { OUTRO_EMPHASIS, OUTRO_LINES } from "@/lib/outro-copy";
 import Image from "next/image";
+import Link from "next/link";
 
 
 const Paragraphs = [
@@ -31,12 +32,12 @@ const EDITORIAL_COLUMNS = [
   [8,9,10],
 ] as const;
 
-const EDITORIAL_IMAGES_AFTER: Partial<Record<number, string>> = {
-  1: "The Hack club Event",
-  4: "dame un garr",
-  5: "The price",
-  7: "hola amigo",
-  9: "A prev release of mine",
+const EDITORIAL_IMAGES_AFTER: Partial<Record<number, { src :  string; alt : string}>> = {
+  1: { src: "/assets/outro/me.webp", alt: "Me at an event" },
+  4: { src: "/assets/outro/work-1.webp", alt: "My coding setup" },
+  5: { src : "/assets/working.png" , alt : "Me workinng" },
+  7: { src: "/assets/outro/haven.webp", alt: "Hack Club event" },
+  9: { src: "/assets/outro/prize.webp", alt: "My Hack Club prize" },
 };
 
 // Tweak these values together when tuning the outro effect.
@@ -495,19 +496,24 @@ export default function ScrollOutro() {
                           <p>{Paragraphs[paragraphIndexes]}</p>
 
                           {iL && (
-                            <Placeholder
-                              label={iL}
-                              className="outro__image"
-                            />
-                          )}
+                            <div className="outro__image relative overflow-hidden">
+                              <Image 
+                                src={iL.src}
+                                alt={iL.alt}
+                                fill
+                                sizes="(max-width: 640px) 80vw, 20vw"
+                                className="object-cover"
+                              />
+                            </div>
+                          )} 
                         </Fragment>
                       )
                     })}
 
                     {columnIndex === EDITORIAL_COLUMNS.length - 1 && (
-                      <a className="outro__action" href="#about">
+                      <Link className="outro__action" href="/blog">
                         A little about me <span aria-hidden>{"\u2197"}</span>
-                      </a>
+                      </Link>
                     )}
                   </article>
                 ))}
