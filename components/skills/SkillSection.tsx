@@ -3,6 +3,7 @@
 import {  useRef } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import type { IconType } from 'react-icons';
+import Image from 'next/image';
 import {
   SiReact, SiNextdotjs, SiTypescript, SiTailwindcss, SiGsap,
   SiPostgresql, SiMongodb, SiFastapi, SiNodedotjs,
@@ -322,8 +323,14 @@ export default function SkillsSection() {
           className="pointer-events-none absolute inset-0 overflow-hidden]"
         >
           <div data-bg className='absolute inset-y-[-6%] inset-x-0 will-change-transform'>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="skills/bg.webp" alt="" loading='lazy' decoding='async' className='size-full object-cover object-[50%_72%] ' />
+            <Image
+              src="/skills/bg.webp"
+              alt=""
+              fill
+              sizes="100vw"
+              loading="eager"
+              className="object-cover object-[50%_72%]"
+            />
           </div>
         </div>
 
