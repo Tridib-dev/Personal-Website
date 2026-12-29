@@ -18,23 +18,23 @@ const QUOTES = [
 const BLOCKS = [
   {
     id: "01",
-    title: "Spike",
-    body: "some people say programming should be our focus in collage, but i cat explain to them about the endavour i get after i built an CLI app or web app and its works just as i tought in my mind. Designing them is also one my best activities hat i like the most during the devolopment process.",
+    title: "Spark",
+    body: "Some people say programming should be our focus in college, but I can’t explain the excitement I feel when I build a CLI app or web app and it works just as I imagined. Designing them is also one of my favorite parts of the development process.",
   },
   {
     id: "02",
-    title: "Experience",
-    body: "I have worked with programming languages like python [the most] , Javascript , Typescript , React , C , frameworks like FastAPI, NextJS , and for Data analysis and ml i use tools like pandas,numpy,seaborn,matplotlib,scikit-learn,pytorch  and also built some projects aaround them. They are in my github :)",
+    title: "",
+    body: "I have worked with programming languages like Python (my favorite), JavaScript, TypeScript, and C, as well as frameworks and libraries like React and FastAPI. For data analysis and machine learning, I use tools like pandas, NumPy, Seaborn, Matplotlib, scikit-learn, and PyTorch. I’ve also built projects with them—you can find them on my GitHub!",
   },
   {
     id: "03",
-    title: "outside",
-    body: "some thinks i am just a geek living a life inside a computer but except that i also am a athelatic person , i play football in the school team; i am also very extroverted person,i love talking to people especially like minded people, i got an chnace to attend the Haven Game jam in kolkata , it was one of the greatest events that i had ever attended. ",
+    title: "",
+    body: "Some people think I’m just a geek who spends life in front of a computer, but I’m also athletic: I play football on my school team, and I’m an extrovert who loves talking with like-minded people. I had the chance to attend the Haven Game Jam in Kolkata, one of the greatest events I’ve ever experienced.",
   },
   {
     id: "04",
     title: "Exploration",
-    body: "I’m learning front-end development while exploring machine learning, deep learning, and computer vision. Althouogh i am little curous to learn about robotics too",
+    body: "I’m learning front-end development while exploring machine learning, deep learning, and computer vision. I’m also curious about robotics.",
   },
 ];
 
@@ -512,11 +512,10 @@ export default function AboutSection() {
             </aside>
 
             {/* Right side contains  existing About blocks and varied images. */}
-            <div data-about-main-pane className="absolute inset-y-0 left-[29%] right-0 z-20 overflow-hidden bg-ink">
-              <div data-story-track className="px-[3.2vw] pb-[12vh] pt-[27vh]">
+            <div data-about-main-pane className="absolute inset-y-0 left-[29%] right-0 z-20 overflow-hidden bg-ink gap-3">
+              <div data-story-track className="px-[3.2vw] pb-[4vh] pt-[30vh]">
                 <section className="grid min-h-[58vh] grid-cols-12 items-start gap-x-6 gap-y-6 py-6" aria-labelledby="about-intro-title">
                   <div data-story-reveal className="col-span-10 col-start-1 lg:col-span-9">
-                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-paper/50">A little about me</p>
                     <h3 id="about-intro-title" className="mt-5 max-w-[18ch] font-serif text-[clamp(2rem,4.4vw,4.5rem)] leading-[0.98]">
                       I build ideas into things people can use.
                     </h3>
@@ -544,12 +543,11 @@ export default function AboutSection() {
                   </div>
                 </div>
 
-                <div className="grid min-h-[64vh] grid-cols-12 items-stretch gap-x-6 gap-y-6 py-6">
+                <div className="grid min-h-[64vh] grid-cols-12 items-stretch gap-x-6 gap-y-16 py-6">
                   <div data-editorial-image className="relative col-span-7 col-start-1 aspect-[1.2] w-full overflow-hidden">
                     <Image src="/assets/ml-ai.jpg" alt="Machine learning project displayed on a computer" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
                   </div>
                   <div data-story-reveal className="col-span-5 col-start-8 flex flex-col">
-                    <p className="font-blog-slab text-xs text-paper/50">{BLOCKS[1].title}</p>
                     <p className="mt-5 max-w-[29ch] font-blog-slab text-md leading-snug">{BLOCKS[1].body}</p>
                     <div data-story-reveal className="mt-auto mb-3 pt-8">
                       <p className="mb-3 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-paper/45">Tech stack</p>
@@ -571,7 +569,6 @@ export default function AboutSection() {
                     </div>
                   </div>
                   <div data-story-reveal className="col-span-5 col-start-1 pt-4">
-                    <p className="font-blog-slab text-xs text-paper/50">{BLOCKS[2].title}</p>
                     <p className="mt-5 max-w-[29ch] font-blog-slab text-md leading-snug">{BLOCKS[2].body}</p>
                   </div>
                   <div data-editorial-image className="relative col-span-7 col-start-6 aspect-[1.55] w-full overflow-hidden pt-6">
