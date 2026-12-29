@@ -6,7 +6,31 @@ import type { Metadata } from "next";
 
 export const metadata  : Metadata = {
     title : 'Blog',
-    description : 'Notes , Thoughts and some very useful & tasteful opinions btw.'
+    description : 'Notes , Thoughts and some very useful & tasteful opinions btw.',
+    alternates : {
+        canonical : "/blog",
+    },
+    openGraph : {
+        type  : "website",
+        url : "/blog",
+        title : "Blog | Tridib Dey",
+        description : 'Notes , Thoughts and some very useful & tasteful opinions btw.',
+        siteName : "Tridib Dey",
+        images : [
+            {
+                url : "/og/Demo.webp",
+                alt : "Tridib Dey's personal website blog",
+            },
+        ],
+    },
+
+    twitter : {
+        card : "summary_large_image",
+        title : "Blog | Tridib Dey",
+        description : "Notes, thoughts, and useful opinions from Tridib Dey.",
+        images : ["/og/Demo.webp"],
+        creator : "@tridib_deylabs",
+    },
 };
 
 export default function BlogPage() {
