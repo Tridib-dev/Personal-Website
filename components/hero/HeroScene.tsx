@@ -1,8 +1,19 @@
 import type { CSSProperties  } from "react";
-import Placeholder from "@/components/ui/PlaceHolder";
 import { COPY, REEL } from "@/components/hero/heroTimeline";
 import Image from "next/image";
 
+
+const REEL_IMAGES = [
+  "/illustrations/1.webp",
+  "/illustrations/2.webp",
+  "/illustrations/4.webp",
+  "/skills/bg.jpg",
+  "/skills/stamp-1.jpg",
+  "/skills/stamp-2.jpg",
+  "/skills/stamp-4.jpg",
+  "/skills/nope.webp",
+  "/skills/nope-1.webp",
+];
 
 const u = (n : number) => `calc(var(--u) * ${n})`;
 
@@ -158,16 +169,27 @@ export default function HeroScene () {
           className="absolute inset-x-0 bottom-0 z-10"
         >
           <svg data-reel-svg className="absolute left-0 top-0 overflow-visible">
-            <path data-reel-body fill="none" style={{ stroke: 'var(--color-ink)' }} />
+            <path
+              data-reel-body
+              fill="none"
+              style={{ stroke: "rgba(91, 54, 28, 0.78)" }}
+            />
             <path data-reel-holes-a fill="none" style={{ stroke: 'var(--color-alps)' }} />
             <path data-reel-holes-b fill="none" style={{ stroke: 'var(--color-alps)' }} />
           </svg> 
 
-          { Array.from({ length : REEL.tiles } , (_, i) => (
-            <div key={i} data-tile className="absolute left-0 top-0">
-              <Placeholder
-                label={`photo ${String(i + 1).padStart(2 , '0')}`}
-                className="size-full border-paper bg-amber-700 text-paper/70"
+          {Array.from({ length: REEL.tiles }, (_, i) => (
+            <div
+              key={i}
+              data-tile
+              className="absolute left-0 top-0 overflow-hidden "
+            >
+              <Image
+                src={REEL_IMAGES[i % REEL_IMAGES.length]}
+                alt=""
+                fill
+                sizes="200px"
+                className="object-cover"
               />
             </div>
           ))}

@@ -10,6 +10,7 @@ import { SkipForward } from "lucide-react";
 import "@/components/intro/intro-sequence.css";
 import { Placeholder2 } from "@/components/ui/PlaceHolder";
 import { lenisRef } from "@/lib/lenis";
+import Image from "next/image";
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -217,9 +218,11 @@ export default function IntroSequence() {
                                 width: `${a.width}px`,
                             }}
                         >
-                            <Placeholder2
-                                label={a.label}
-                                className="min-h-28"
+                            <Image 
+                                src={a.src}
+                                alt={a.src}
+                                width={a.width}
+                                height={a.width}
                             />
                         </div>
                     );

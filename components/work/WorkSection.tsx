@@ -31,9 +31,10 @@ export const PROJECTS: Project[] = [
     summary: "Adaptive event management platform for organizers covering ticketing, check-in, email marketing, event rooms, and analytics.",
     problem: "Event organizers waste time juggling separate tools for custom tickets, event pages, email campaigns, check-ins, and event rooms.",
     built: "",
+    image: "/assets/projects/lobby.webp",
     tech: ["Next.js", "TypeScript", "Python"],
-    live: "",
-    github: "",
+    live: "https://yourlobby.vercel.app",
+    github: "https://github.com/Tridib-dev/Lobby",
   },
   {
     id: "02",
@@ -43,9 +44,10 @@ export const PROJECTS: Project[] = [
     summary: "Open-source studio for customizing digital invitation cards and interactive envelopes.",
     problem: "Open-source invitation tools often lack polish and customization, making digital invites feel generic.",
     built: "",
+    image: "/assets/projects/lobbyInvitations.webp",
     tech: ["Next.js", "Three.js", "GSAP", "Tailwind CSS"],
-    live: "",
-    github: "",
+    live: "https://lobby-invitation.vercel.app/",
+    github: "https://github.com/Tridib-dev/lobby-invitation",
   },
   {
     id: "03",
@@ -55,9 +57,10 @@ export const PROJECTS: Project[] = [
     summary: "Document-grounded RAG assistant for uploading files, retrieving context, and answering multi-part questions.",
     problem: "Basic document chatbots often miss relevant passages or lack structured retrieval across uploaded files.",
     built: "",
+    image: "/assets/projects/ravida-rag.webp",
     tech: ["Python", "LangChain", "ChromaDB"],
     live: "",
-    github: "",
+    github: "https://github.com/Tridib-dev/Ravida-rag-agent",
   },
   {
     id: "04",
@@ -67,9 +70,10 @@ export const PROJECTS: Project[] = [
     summary: "LangGraph research workflow agent with web tool calling and multi-step investigation loops.",
     problem: "Single-pass prompts struggle with iterative web research and multi-step synthesis.",
     built: "",
+    image: "/assets/projects/researcher-ravida.webp",
     tech: ["Python", "LangChain", "ChromaDB", "LangGraph"],
     live: "",
-    github: "",
+    github: "https://github.com/Tridib-dev/Reasercher-Ravida-",
   },
   {
     id: "05",
@@ -79,9 +83,10 @@ export const PROJECTS: Project[] = [
     summary: "Lightweight terminal utility with timestamped local text logging—confirm whether it drafts play scripts or logs two-user chat, and confirm C vs. Python.",
     problem: "Heavyweight tools use excessive storage for small, focused terminal workflows.",
     built: "",
-    tech: [], 
+    image: "/assets/projects/scriptmaker.webp",
+    tech: ["python"], 
     live: "",
-    github: "",
+    github: "https://github.com/Tridib-dev/Script_Maker---v1.0.0-",
   },
   {
     id: "06",
@@ -93,9 +98,10 @@ export const PROJECTS: Project[] = [
     problem:
       "Minimalist hardware and terminal setups benefit from fast, local notes or task lists without heavy apps.",
     built: "",
+    image: "/assets/projects/cliNote.webp",
     tech: ["Python", "JSON"],
     live: "",
-    github: "",
+    github: "https://github.com/Tridib-dev/CLI-note-taking-app",
   },
 ];
 
@@ -263,7 +269,7 @@ export default function WorkSection() {
                                             aria-expanded={isOpen}
                                             aria-controls={`panel-${p.id}`}
                                             onClick={() => setOpen(isOpen ? null : p.id)}
-                                            className="grid w-full grid-cols-[2rem_1fr_2.5rem] items-center gap-4 px-4 py-6 text-left md:grid-cols-[3rem_1.1fr_1.4fr_9rem_2.5rem]"
+                                            className="grid w-full grid-cols-[2rem_1fr_2.5rem] items-center gap-4 px-4 py-6 text-left md:grid-cols-[3rem_1.1fr_1.4fr_2.5rem]"
                                         >
                                             <span className="font-mono text-small text-stone">{p.id}</span>
                                             <span>
@@ -273,14 +279,6 @@ export default function WorkSection() {
                                                 </span>
                                             </span>
                                             <span className="line-clamp-2 hidden text-small md:block">{p.summary}</span>
-
-                                            <motion.span
-                                                className="hidden md:block"
-                                                animate={{ opacity : isOpen ? 0 : 1 }}
-                                                transition={t}
-                                            >
-                                                <Placeholder label="thumb" className="aspect-16/10 w-full" />
-                                            </motion.span>
 
                                             <span className="relative grid h-10 w-10 place-items-center rounded-full border border-ink/30">
                                                 <motion.span
@@ -309,7 +307,20 @@ export default function WorkSection() {
                                                 className="overflow-hidden"
                                             >
                                                 <div className="grid gap-8 px-4 pb-8 md:grid-cols-12">
-                                                    <Placeholder label={`${p.name} screenshot`} className="aspect-16/10 w-full md:col-span-5" />
+                                                    {p.image ? (
+                                                            // eslint-disable-next-line @next/next/no-img-element
+                                                            <img    
+                                                                src={p.image}
+                                                                alt={`${p.name} screenshot`}
+                                                                className="aspect-16/10 w-full object-cover md:col-span-5"
+                                                            />
+                                                        ) : (
+                                                            <Placeholder
+                                                                label={`${p.name} screenshot`}
+                                                                className="aspect-16/10 w-full md:col-span-5"
+                                                            />
+                                                        )
+                                                    }
 
                                                     <div className="md:col-span-7">
                                                         {p.problem && (
