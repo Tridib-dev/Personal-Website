@@ -38,8 +38,47 @@ const pixel = Geist_Pixel({
 
 
 export const metadata: Metadata = {
-  title: "Tridib Dey",
+  metadataBase : new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? 
+      (process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000"
+      ),
+  ),
+  
+  title: {
+    default : "Tridib Dey",
+    template : "%s | Tridib Dey",
+  },
   description: "Just a curious seeker who lover building stuffs and optimize their design for better use",
+  applicationName : "Tridib Dey",
+  authors : [{ name : "Tridib Dey"}],
+  creator : "Tridib Dey",
+  publisher : "Tridib Dey",
+  alternates : {
+    canonical : "/",
+  },
+  openGraph : {
+    type : "website",
+    locale : 'en_US',
+    siteName : "Tridib Dey",
+    title : "Tridib Dey",
+    description : "A personal corner of the web for things I build, ideas I explore, and stories I write.",
+    url : "/",
+    images : [
+      { url : "/og/Demo.webp", alt : "Tridib's Personal website" },
+    ],
+  },
+
+  twitter : {
+    card : "summary_large_image",
+    title : "Tridib's Personal Website",
+    description : "A personal corner of the web for things I build, ideas I explore, and stories I write.",
+    images : [
+      "/og/Demo.webp",
+    ],
+    creator : "@tridib_deylabs",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
