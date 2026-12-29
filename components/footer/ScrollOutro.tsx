@@ -6,6 +6,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import Placeholder from "../ui/PlaceHolder";
 import SignatureAnimation from "../loading/SignatureAnimation";
 import { OUTRO_EMPHASIS, OUTRO_LINES } from "@/lib/outro-copy";
+import Image from "next/image";
 
 
 const Paragraphs = [
@@ -516,7 +517,7 @@ export default function ScrollOutro() {
         <div className="outro__video">
           <video 
             ref={video} 
-            src="/temp/video.mp4" 
+            src="/assets/footer.mp4" 
             className="outro__footage" 
             muted 
             loop 
@@ -529,7 +530,14 @@ export default function ScrollOutro() {
           <div className="outro__bottom-shade" aria-hidden />
           <div className="outro__closing" >
             <div className="outro__final-media">
-              <Placeholder label="Dithered loop / GIF" className="outro__media-frame" />
+              <div className="outro__media-frame relative overflow-hidden">
+                <Image
+                  src="/assets/image_20261229_5222.png"
+                  alt="Tridib"
+                  fill
+                  className="object-cover"
+                />
+              </div>
             </div>
             <div className="outro__contact">
               <p className="outro__eyebrow">Thnx for staying till the end </p>
