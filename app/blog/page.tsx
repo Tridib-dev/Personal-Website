@@ -18,7 +18,7 @@ export const metadata  : Metadata = {
         siteName : "Tridib Dey",
         images : [
             {
-                url : "/og/Demo.webp",
+                url : "/og/blogDemo.webp",
                 alt : "Tridib Dey's personal website blog",
             },
         ],
@@ -28,7 +28,7 @@ export const metadata  : Metadata = {
         card : "summary_large_image",
         title : "Blog | Tridib Dey",
         description : "Notes, thoughts, and useful opinions from Tridib Dey.",
-        images : ["/og/Demo.webp"],
+        images : ["/og/blogDemo.webp"],
         creator : "@tridib_deylabs",
     },
 };

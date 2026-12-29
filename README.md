@@ -87,11 +87,15 @@ github button[21st.dev]
   
 both ethe buttons  are taken for refernce and built by me as we needed for the project
 
+also for painterly style painting we used free liscened painting collection fir m artvee
+
 ### Ai usage :
 
 As per the AI usage  we built the whole app without using ai except calculating value for te zoom intro animation to clamps
 and and i used gemini outside my ide so that i get the idea what values to use
 so that i can tweak the values my slef to get  expected result
+
+we slightly used for the cutom buttons fr ahck club buttosn in scrolloutro 
 
 
 ### Rule followed :

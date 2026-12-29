@@ -31,7 +31,7 @@ export async function generateMetadata({
 
     if(!post) return {};
 
-    const image = post.meta.cover ?? "/og/Demo.webp";
+    const image = post.meta.cover ?? "/og/blogDemo.webp";
     const description = post.meta.description ?? `Read "${post.meta.title}" by Tridib Dey.`;
 
 
