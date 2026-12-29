@@ -7,6 +7,7 @@ import { mdxComponents } from '@/components/mdx/mdx-components';
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { Metadata } from "next";
 
 
 
@@ -21,14 +22,51 @@ export function generateStaticParams() {
     }));
 }
 
-export async function generateMetaData({ params } : Props) {
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
+
     const { slug } = await params;
     const post = getPost(slug);
 
-    return post ? {
+    if(!post) return {};
+
+    const image = post.meta.cover ?? "/og/blogDemo.webp";
+    const description = post.meta.description ?? `Read "${post.meta.title}" by Tridib Dey.`;
+
+
+    return {
         title : post.meta.title,
-        description : post.meta.description
-    } : {};
+        description,
+        alternates : {
+            canonical: `/blog/${post.meta.slug}`,
+        },
+
+        openGraph : {
+            type: "article",
+            url : `/blog/${post.meta.slug}`,
+            title : post.meta.title,
+            description,
+            siteName : "Tridib Dey",
+            publishedTime : post.meta.date || undefined,
+            tags : post.meta.tags,
+            images : [
+                {
+                    url : image,
+                    alt : post.meta.coverAlt || post.meta.title,
+                },
+            ],
+        },
+
+        twitter : {
+            card : "summary_large_image",
+            title : post.meta.title,
+            description,
+            images : [image],
+            creator : "@tridib_deylabs",
+        },
+
+    };
 }
 
 function PostSkeleton() {

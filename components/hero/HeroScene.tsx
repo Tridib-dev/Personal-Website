@@ -19,6 +19,8 @@ const u = (n : number) => `calc(var(--u) * ${n})`;
 
 type ViewfinderCorner = "top-left" | "top-right" | "bottom-left" | "bottom-right";
 
+const roundSvg = (value: number) => Number(value.toFixed(3));
+
 function Mark({ style, corner } : { style : CSSProperties; corner: ViewfinderCorner }) {
   const horizontal = corner.endsWith("left") ? "left-0" : "right-0";
   const vertical = corner.startsWith("top") ? "top-0" : "bottom-0";
@@ -104,9 +106,37 @@ export default function HeroScene () {
 
           <span className="sr-only">{COPY.typed}</span>
 
+          <svg
+            data-tick-ring
+            aria-hidden="true"
+            viewBox="0 0 100 100"
+            className="pointer-events-none absolute left-1/2 top-[44%] z-0 -translate-x-1/2 -translate-y-1/2 opacity-0"
+            style={{ width: u(44), height: u(44) }}
+          >
+            {Array.from({ length: 60 }, (_, i) => {
+              const angle = ((i * 6 - 90) * Math.PI) / 180;
+              const major = i % 5 === 0;
+              const innerRadius = major ? 42 : 45;
+              const outerRadius = 48;
+
+              return (
+                <line
+                  key={i}
+                  x1={roundSvg(50 + Math.cos(angle) * innerRadius)}
+                  y1={roundSvg(50 + Math.sin(angle) * innerRadius)}
+                  x2={roundSvg(50 + Math.cos(angle) * outerRadius)}
+                  y2={roundSvg(50 + Math.sin(angle) * outerRadius)}
+                  stroke="rgba(245, 242, 234, 0.22)"
+                  strokeWidth={major ? 0.55 : 0.35}
+                  strokeLinecap="round"
+                />
+              );
+            })}
+          </svg>
+
           <h1 
             aria-label="Tridib Dey"
-            className="absolute inset-x-0 font-serif font-medium  leading-none text-paper"
+            className="absolute z-10 inset-x-0 font-serif font-medium  leading-none text-paper"
             style={{
               top : u(19.5),
               height : u(13),
@@ -128,7 +158,7 @@ export default function HeroScene () {
           {/* the image fornow placeholder */}
           <div 
             data-portrait
-            className="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 overflow-hidden opacity-0 [&>img]:h-full [&>img]:w-full [&>img]:object-cover"
+            className="absolute z-20 left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 overflow-hidden opacity-0 [&>img]:h-full [&>img]:w-full [&>img]:object-cover"
             style={{
               width : 'min(22.5vw, 370px)',
               maxWidth : 370,

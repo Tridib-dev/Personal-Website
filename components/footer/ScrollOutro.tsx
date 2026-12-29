@@ -3,7 +3,6 @@
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { SOCIALS } from "@/lib/socials";
 import { Fragment, useEffect, useRef, useState } from "react";
-import Placeholder from "../ui/PlaceHolder";
 import SignatureAnimation from "../loading/SignatureAnimation";
 import { OUTRO_EMPHASIS, OUTRO_LINES } from "@/lib/outro-copy";
 import Image from "next/image";
@@ -40,8 +39,31 @@ const EDITORIAL_IMAGES_AFTER: Partial<Record<number, { src :  string; alt : stri
   9: { src: "/assets/outro/prize.webp", alt: "My Hack Club prize" },
 };
 
-// Tweak these values together when tuning the outro effect.
-// Larger cells and a longer frame interval reduce GPU/CPU work.
+const OUTRO_EVENTS = [
+  {
+    label: "Haven",
+    href: "https://haven.hackclub.com/",
+    image: "/buttons/haven.webp",
+  },
+  {
+    label: "Campfire",
+    href: "https://campfire.hackclub.com/",
+    image: "/buttons/campfire.webp",
+  },
+  {
+    label: "Crossroads",
+    href: "https://crossroads.hackclub.com/",
+    image: "/buttons/crossroads.webp",
+  },
+  {
+    label: "Boba Bash",
+    href: "https://fallen.hackclub.com/",
+    image: "/buttons/fallen.webp",
+  },
+] as const;
+
+
+
 const DITHER_CONFIG = {
   cellSize: 18,
   minColumns: 24,
@@ -611,19 +633,34 @@ export default function ScrollOutro() {
                 showReplay={false} 
               />
               <div className="outro__credits">&copy; Tridib Dey 2026</div>
-              <div className="outro__ticker" aria-hidden>
+              <nav className="outro__ticker" aria-label="Hack Club events">
                 <div className="outro__ticker-track">
-                  {
-                    ["Haven" , "CampFire" , "CrossRoads" , "BobaBash"].map((l , i) => (
-                      <Placeholder 
-                        key={`${l}-${i}`} 
-                        label={l} 
-                        className="outro__ticker-card" 
-                      />
-                    ))
-                  }
+                  {[...OUTRO_EVENTS, ...OUTRO_EVENTS].map(({ label, href , image }, i) => {
+                    const isDuplicate = i >= OUTRO_EVENTS.length;
+
+                    return (
+                      <a
+                        key={`${label}-${i}`}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={isDuplicate ? undefined : `Visit ${label} event website`}
+                        aria-hidden={isDuplicate ? true : undefined}
+                        tabIndex={isDuplicate ? -1 : undefined}
+                        className="outro__ticker-card group inline-flex h-10 w-auto flex-none items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
+                      >
+                        <Image
+                          src={image}
+                          alt=""
+                          width={320}
+                          height={100}
+                          className="h-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </a>
+                    );
+                  })}
                 </div>
-              </div>
+              </nav>
             </footer>
           </div>
         </div>
