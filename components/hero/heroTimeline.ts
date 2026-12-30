@@ -7,7 +7,7 @@ export const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export const COPY = {
   typed: 'hey folks',
-  left: 'just a guy who loves codinng and building webaspps and working with data and ml passionate about deep learning.',
+  left: 'just a guy who loves coding and building webapps and working with data and ml passionate about deep learning.',
 };
 
 export const PHASE = {

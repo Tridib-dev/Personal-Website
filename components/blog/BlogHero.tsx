@@ -27,13 +27,13 @@ const ITEMS: Item[] = [
     id: "me",
     label: "Portrait of me",
     image: "/assets/me.png",
-    x: 32, y: 2, w: 35, r: 0, z: 30,
+    x: 32, y: 0, w : 35, r: 0, z: 30,
     depth: 0.6, ar: "aspect-[4/5]",
   },
   {
     id: "bubble",
     label: "",
-    x: 50, y: 12, w: 30, r: 0, z: 40,
+    x: 45, y: 20, w: 30, r: 0, z: 40,
     depth: 1, ar: "", kind: "bubble",
   },
   {
@@ -61,7 +61,7 @@ const ITEMS: Item[] = [
     id: "guitar",
     label: "Guitar",
     image: "/assets/guitar.webp",
-    x: 65, y: 23, w: 20, r: 8, z: 60,
+    x: 65, y: 26, w: 20, r: 35, z: 60,
     depth: 1.3, ar: "aspect-[3/4]",
   },
 ];

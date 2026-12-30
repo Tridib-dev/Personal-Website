@@ -167,7 +167,7 @@ export default function HeroScene () {
             }}
           >
             <Image
-              src="/assets/tridib.png"
+              src="/assets/image_20261230_192323.png"
               alt="Tridib Dey"
               fill
               priority

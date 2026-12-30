@@ -34,7 +34,7 @@ const EDITORIAL_COLUMNS = [
 const EDITORIAL_IMAGES_AFTER: Partial<Record<number, { src :  string; alt : string}>> = {
   1: { src: "/assets/outro/me.webp", alt: "Me at an event" },
   4: { src: "/assets/outro/work-1.webp", alt: "My coding setup" },
-  5: { src : "/assets/working.png" , alt : "Me workinng" },
+  5: { src : "/assets/working.webp" , alt : "Me workinng" },
   7: { src: "/assets/outro/haven.webp", alt: "Hack Club event" },
   9: { src: "/assets/outro/prize.webp", alt: "My Hack Club prize" },
 };
@@ -593,7 +593,7 @@ export default function ScrollOutro() {
             <div className="outro__final-media">
               <div className="outro__media-frame relative overflow-hidden">
                 <Image
-                  src="/assets/image_20261229_5222.png"
+                  src="/assets/image_20261230_192323.png"
                   alt="Tridib"
                   fill
                   className="object-cover"

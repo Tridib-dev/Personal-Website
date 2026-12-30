@@ -26,14 +26,14 @@ const STEPS: VideoStep[] = [
     desc: "Exploring type, colour and interaction in Figma before bringing the design to life.",
     poster: null,
     video: "/assets/design.mp4",
-    aspect: "md:aspect-[544/398]",
+    aspect: "md:aspect-[544/590]",
   },
   {
     title: "ML & AI",
     desc: "Turning data and models into useful features inside real applications.",
     poster: null,
     video: "/assets/ml-ai.mp4",
-    aspect: "md:aspect-[544/557]",
+    aspect: "md:aspect-[544/670]",
   },
 ];
 
@@ -99,7 +99,7 @@ export default function VideoShowcase() {
                                             autoPlay
                                             preload="auto"
                                             aria-hidden="true"
-                                            className={`absolute inset-0 h-full w-full object-cover ${step.title === "Design" ? "object-top" : "object-center"} opacity-100`}
+                                            className="absolute inset-0 h-full w-full object-cover object-center scale-110"
                                         >
                                             <source src={step.video} type="video/mp4" />
                                         </video>
@@ -154,7 +154,7 @@ export default function VideoShowcase() {
                                     controls 
                                     autoPlay
                                     playsInline
-                                    className="max-h-[82vh] w-full bg-ink object-contain"
+                                    className="max-h-[82vh] w-full bg-ink object-cover"
                                 >
                                     <source src={activeStep.video} type="video/mp4" />
                                 </video>  
