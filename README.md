@@ -107,8 +107,13 @@ and for the github contribution png i used github-contribution.vercel.com
 
 ### Ai usage :
 
-As per the AI usage  we built the whole app without using ai except calculating value for te zoom intro animation to clamps
-and and i used gemini outside my ide so that i get the idea what values to use
+As per the AI usage  we built the whole app without using ai except, 
+
+calculating value for te zoom intro animation to clamps
+and,
+For the signature svg animation i first used lottifies animator and took help from brainstoerming the timeline fote intro animation [no code gneration with ai] 
+
+and i used gemini outside my ide so that i get the idea what values to use
 so that i can tweak the values my slef to get  expected result
 
 
