@@ -27,7 +27,7 @@ export default function Footer() {
 
         <div aria-hidden className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
           {birds.map((bird, index) => (
-            <div key={bird.image} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${bird.x}%`, top: `${bird.y}%`, width: `${bird.width}%` }}>
+            <div key={`${bird.image} - ${index}`} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${bird.x}%`, top: `${bird.y}%`, width: `${bird.width}%` }}>
               <div data-bird-parallax className="relative aspect-5/4 will-change-transform">
                 <Image
                   src={`/assets/birds/${bird.image}`}

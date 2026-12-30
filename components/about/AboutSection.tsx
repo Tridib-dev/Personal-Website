@@ -539,7 +539,7 @@ export default function AboutSection() {
                     </dl>
                   </div>
                   <div data-editorial-image className="relative col-span-7 col-start-6 aspect-[1.45] w-full overflow-hidden">
-                    <Image src="/assets/working.png" alt="Tridib working at his computer" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
+                    <Image src="/assets/working.webp" alt="Tridib working at his computer" fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
                   </div>
                 </div>
 
@@ -603,7 +603,7 @@ export default function AboutSection() {
             <div className="mx-auto grid h-full w-full grid-cols-12 content-start gap-y-10">
               <div className="absolute right-[7vw] top-[12vh] aspect-square w-[clamp(9rem,20vw,23rem)] overflow-hidden">
                 <Image 
-                  src="/assets/image_20261229_5222.png" 
+                  src="/assets/image_20261230_192323.png" 
                   alt="Tridib Dey signature" 
                   fill 
                   sizes="(min-width: 1024px) 20vw, 35vw" 
