@@ -13,10 +13,16 @@ thats why i crreated this website to get my property and my story a place in thi
 
 ## Usage
 
-As this is an MIT liscenced project, anyone can use this as a template,
+This project is licensed under CC BY 4.0.
 
-"with the existence of Amighty i am vouching i will not cross the depriving limit of my tempor of thy use my code as a template"
-lol  
+You are free to use, modify, and redistribute this project, including commercially, provided that you:
+
+- Give appropriate credit to the original author (Tridib Dey).
+- Include a link to the CC BY 4.0 license.
+- Indicate whether changes were made.
+
+
+
 
 ## Features
 
@@ -105,25 +111,15 @@ As per the AI usage  we built the whole app without using ai except calculating 
 and and i used gemini outside my ide so that i get the idea what values to use
 so that i can tweak the values my slef to get  expected result
 
-we slightly used for the cutom buttons fr ahck club buttosn in scrolloutro 
 
-
-and for some images i tried to use ai to ypscael the images like :
-
-tridib.png
-working.png 
-
-and the effects i addded in tridib.png ,i did it with artkit website  tools ...
-for the grid and galftone effects 
-
-and fro the event buttons i generaated teh buttons arts for:
-
-haven, fallen, campfire , crossroads for the retro button art...
 
 
 ### Rule followed :
 
 I tried to commit as often as possible [ in  every  runnable step / chnages , by that i mean  after some meaningful change when the project seemed runnable ]
+
+
+all assets inclidning those the event specific btns are hand crafted using photopea using key components form the event specific site...
 
 
 this projects time span is  70 or 70+ hours 
