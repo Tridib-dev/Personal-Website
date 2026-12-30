@@ -89,6 +89,16 @@ both ethe buttons  are taken for refernce and built by me as we needed for the p
 
 also for painterly style painting we used free liscened painting collection fir m artvee
 
+also for small stuffs i used magnific free liscened assets in this website .. 
+
+
+and for music/ sounds i used :
+
+piabay free liscenced musics...
+
+and for the github contribution png i used github-contribution.vercel.com
+
+
 ### Ai usage :
 
 As per the AI usage  we built the whole app without using ai except calculating value for te zoom intro animation to clamps
@@ -96,6 +106,19 @@ and and i used gemini outside my ide so that i get the idea what values to use
 so that i can tweak the values my slef to get  expected result
 
 we slightly used for the cutom buttons fr ahck club buttosn in scrolloutro 
+
+
+and for some images i tried to use ai to ypscael the images like :
+
+tridib.png
+working.png 
+
+and the effects i addded in tridib.png ,i did it with artkit website  tools ...
+for the grid and galftone effects 
+
+and fro the event buttons i generaated teh buttons arts for:
+
+haven, fallen, campfire , crossroads for the retro button art...
 
 
 ### Rule followed :
