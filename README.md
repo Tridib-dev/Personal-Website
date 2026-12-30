@@ -13,10 +13,16 @@ thats why i crreated this website to get my property and my story a place in thi
 
 ## Usage
 
-As this is an MIT liscenced project, anyone can use this as a template,
+This project is licensed under CC BY 4.0.
 
-"with the existence of Amighty i am vouching i will not cross the depriving limit of my tempor of thy use my code as a template"
-lol  
+You are free to use, modify, and redistribute this project, including commercially, provided that you:
+
+- Give appropriate credit to the original author (Tridib Dey).
+- Include a link to the CC BY 4.0 license.
+- Indicate whether changes were made.
+
+
+
 
 ## Features
 
@@ -114,7 +120,7 @@ I tried to commit as often as possible [ in  every  runnable step / chnages , by
 
 
 all assets inclidning those the event specific btns are hand crafted using photopea using key components form the event specific site...
- 
+
 
 this projects time span is  70 or 70+ hours 
 
